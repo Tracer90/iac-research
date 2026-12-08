@@ -348,3 +348,17 @@ The initial memory graph stored typed edges but did not yet expose a clear opera
 
 ### Next gate
 Run CI for the new persistence test. If it passes, build a small held-out fixture and evaluator before connecting this memory prototype to the packaged IAC core.
+
+
+## 24. Structured A/B/C scorer — 2026-12-08
+
+### Implemented on branch `feat/memory-abcs-scorer`
+- Extended the synthetic 12-case fixture with `forbidden_record_ids` and `expected_statuses` so citation and status behavior can be scored reproducibly.
+- Added `benchmarks/score_memory_abcs.py` to validate response coverage and calculate evidence-ID recall/precision, forbidden retrieval rate, unknown citation count, abstention accuracy, and explicit status accuracy.
+- Added `tests/test_memory_abcs_scorer.py` for perfect-trace arithmetic, forbidden/unknown citations, missing/duplicate responses, and incorrect status labels.
+- Documented the JSONL response contract and the scorer's boundary: it does not judge free-text semantic correctness, which still requires blinded human review.
+- Added an explicit `benchmarks` package marker for reliable test imports.
+
+### Verification status
+- Changes are on the feature branch; CI has not yet been observed for this scorer. Treat as **PENDING CI**.
+- A passing synthetic perfect-output test would validate scoring arithmetic only. It would not be an A/B/C model benchmark or evidence that memory C performs better.
