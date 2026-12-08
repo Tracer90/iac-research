@@ -293,5 +293,5 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 
 ### Verification status
 - Code and tests have been committed to the feature branch.
-- CI execution is **PENDING** until the workflow runs; no test count or pass claim is made in this entry before the run.
+- CI verification: **PASS** in [memory workflow run 48004774790](https://github.com/Tracer90/iac-research/actions/runs/48004774790): syntax compilation, all 7 `unittest` contract tests, and the 4-record/3-edge Poincaré fixture validation passed. The repository's broader archive audit also passed in [run 48004774757](https://github.com/Tracer90/iac-research/actions/runs/48004774757). These results verify the prototype's contracts only, not factual accuracy or memory effectiveness.
 - This is a minimal executable memory contract, not yet the A/B/C memory effectiveness experiment. The next step is inspect the CI results, fix any failures, then add adversarial propagation cases and a deterministic A/B/C retrieval benchmark with fixed labels and equal context/token budgets.
