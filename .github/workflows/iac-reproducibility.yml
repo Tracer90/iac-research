@@ -8,11 +8,13 @@ on:
       - ".github/workflows/iac-reproducibility.yml"
       - "RESEARCH_STATE.md"
       - "tests/test_cognitive_filter_regression.py"
+      - "tests/benchmark_cognitive_filter.py"
   push:
     branches:
       - "main"
       - "setup/reproducible-iac-ci"
       - "fix/cognitive-filter-verdicts"
+      - "perf/cognitive-filter-load-smoke"
     paths:
       - "axis_of_transition/iac_core_v8.zip"
       - ".github/workflows/iac-reproducibility.yml"
@@ -415,6 +417,24 @@ jobs:
             echo "UNVERIFIED: extracted core unavailable; project-level regression tests were not run."
           fi
 
+
+
+      - name: Repeated Cognitive Filter load smoke
+        id: load_benchmark
+        if: steps.regression.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/benchmark_cognitive_filter.py | tee .audit/cognitive-filter-benchmark.json
+
+      - name: Upload benchmark report
+        if: always() && hashFiles('.audit/cognitive-filter-benchmark.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: cognitive-filter-load-smoke
+          path: .audit/cognitive-filter-benchmark.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Commit patched archive on isolated fix branch
         if: always() && steps.patch_core.outcome == 'success' && steps.regression.outcome == 'success' && github.ref == 'refs/heads/fix/cognitive-filter-verdicts'

@@ -173,3 +173,18 @@ The next audit, [run 48001933729](https://github.com/Tracer90/iac-research/actio
 To clear the static import defect without inventing compatibility classes, the unreferenced `skills/presentation_engine.py` was quarantined as `legacy/presentation_engine.py.disabled` inside the packaged ZIP. The audit found no references to `PresentationEngine` or its missing classes elsewhere in the bundled Python files, and the module defined no `tool_*` functions. Its source is preserved, but the dynamic skills loader no longer imports it. This is a conservative packaging repair; if the presentation feature is needed later, it must be reimplemented against real available APIs and receive its own tests.
 
 The corrected archive and research-state update remain on `fix/cognitive-filter-verdicts` under [PR #2](https://github.com/Tracer90/iac-research/pull/2). No changes have been merged to `main`.
+
+
+## 17. Repeated-call Cognitive Filter load smoke — 2026-12-08
+
+The deterministic smoke benchmark in [CI run 48002202439](https://github.com/Tracer90/iac-research/actions/runs/48002202439) completed successfully on GitHub Actions, Python 3.12.16:
+- 7 synthetic cases × 500 repetitions = **3,500 calls**.
+- Contract matrix: **3,500/3,500 expected verdicts**, no contract failures.
+- Latency: mean **0.0696 ms**, p50 **0.0645 ms**, p95 **0.1090 ms**, p99 **0.1533 ms**, max **3.8624 ms**.
+- Reported sequential call throughput: **14,369.17 calls/s**.
+- The JSON report was uploaded as the `cognitive-filter-load-smoke` workflow artifact.
+
+Interpretation limits:
+- These are local runner measurements for a small synthetic matrix, not phone/Termux performance, concurrent load, sustained throughput, memory growth, or end-to-end LLM latency.
+- The false claim about the Moon also returns `UNVERIFIED`, because no independent verifier or evidence is supplied. This is the intended fail-closed behavior; it does **not** show that the system can detect the false claim.
+- The next benchmark should compare baseline and context/provenance-aware verification against a labelled dataset, with explicit false-positive/false-negative rates, abstention coverage, and independent source evidence.
