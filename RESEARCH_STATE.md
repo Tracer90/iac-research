@@ -121,6 +121,12 @@ Candidate correction, to implement only with regression coverage:
 - Keep `SUSPECT` distinct from `UNVERIFIED`; do not use severity as a substitute for evidence status.
 - Add regression cases for a supported factual claim, a false claim with a cited counterexample, a subjective preference, a metaphor, explicit uncertainty, and missing predictions. Preserve the raw output and expected label for every case.
 
-## 13. Immediate blocker
+## 13. Regression suite status
+
+A repository-level test file, `tests/test_cognitive_filter_regression.py`, is now run by the workflow. In [run 48000830761](https://github.com/Tracer90/iac-research/actions/runs/48000830761), six tests ran: three smoke contracts passed (critical tools registered, structure classifier returns JSON, sync score is numeric); three epistemic regression tests are marked **expected failure** because the current `negative_check` wrongly returns `FALSIFIED` for subjective preference, metaphor, and explicit uncertainty. This makes the defect visible without pretending it is fixed.
+
+The overall workflow remains **failed by design** because the static import audit detects the missing `core` package. The safe startup probe and runtime smoke checks pass. No change has yet been made to the packaged IAC source; the existing behavior is preserved while regression evidence is collected.
+
+## 14. Immediate blocker
 
 The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so pytest execution is **UNVERIFIED**. The latest audit run [48000582253](https://github.com/Tracer90/iac-research/actions/runs/48000582253) includes a bounded safe startup probe, module registry check, and smoke calls; see Sections 8–10.
