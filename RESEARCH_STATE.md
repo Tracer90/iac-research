@@ -317,14 +317,33 @@ The hash chain detects an edited event when the existing chain/head is trusted. 
 ### Self-application finding
 The initial memory graph stored typed edges but did not yet expose a clear operation for finding records that must be reconsidered when a source changes. The supersession contract was also ambiguous: the original test encoded `old_version -supersedes-> new_version`, opposite to the natural reading that the new record supersedes the old one. This was a real semantic contract gap found by inspecting the implementation and tests, not a factual-accuracy failure.
 
-### Change on branch `fix/memory-dependency-direction`
+### Change merged via [PR #8](https://github.com/Tracer90/iac-research/pull/8)
 - Standardized supersession direction: `new_version -supersedes-> old_version`.
 - Added `superseded_by(record_id)`, which follows reverse supersession links to find newer versions.
 - Added `dependents(record_id)`, which follows `derived_from` links in reverse to find claims/decisions transitively dependent on a source.
-- Kept status mutation separate: finding an affected record does not automatically mark it false, stale, or verified. The caller should queue it for review and record the eventual decision as a new event.
+- Kept status mutation separate: finding an affected record does not automatically mark it false, stale, or verified.
 - Added tests for transitive dependent discovery, unchanged epistemic statuses, and multi-version supersession chains.
 
 ### Verification status
-- Changes are committed to the feature branch.
-- CI has **not yet been observed for this change** at the time this note was authored. Treat behavior as **PENDING CI**, not verified.
+- Memory workflow passed: [run 48006671292](https://github.com/Tracer90/iac-research/actions/runs/48006671292). The run covered the graph/store contracts and Poincaré fixture on the tested PR commit.
+- A later commit corrected historical wording in `RESEARCH_STATE.md`; that documentation-only commit has no observed CI status yet.
+- A follow-up persistence test is now being added to ensure dependency traversal survives reload; see Section 23.
 - This remains a structural prototype. It does not yet calculate freshness, automatically enqueue review tasks, resolve conflicting evidence, or integrate with the packaged IAC core.
+
+
+## 23. Controlled memory evaluation preparation — 2026-12-08
+
+### Durable dependency traversal test
+- Added a persistence regression test to `tests/test_memory_store.py`: a source → claim → decision dependency chain is saved, reopened from JSONL, and queried with `dependents()`.
+- The test also asserts that impact discovery does not silently rewrite epistemic statuses.
+- Verification status: **PENDING CI** for this new test.
+
+### A/B/C evaluation protocol
+- Added `benchmarks/memory_abcs_protocol.md`.
+- Conditions: A = compact conversation summary; B = structured facts with status/source fields; C = provenance graph with events, versions, and typed dependencies.
+- The protocol requires equal evidence and context budgets, frozen prompts/model versions, held-out cases, independent gold labels, raw retrieval traces, and reporting of unsupported claims, stale-memory use, provenance accuracy, conflict preservation, impact recall/precision, abstention quality, and context efficiency.
+- Includes 12 task families, including negative controls and recovery after interruption.
+- This is an evaluation protocol only. No A/B/C model benchmark has been run and no performance improvement is claimed.
+
+### Next gate
+Run CI for the new persistence test. If it passes, build a small held-out fixture and evaluator before connecting this memory prototype to the packaged IAC core.
