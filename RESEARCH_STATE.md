@@ -78,6 +78,21 @@ A separate branch, `setup/reproducible-iac-ci`, has been created. It contains:
 5. Record dataset version, seed, environment, exact command, counts, false-positive/false-negative rates, abstention coverage, calibration, runtime, and raw outputs.
 6. Run load tests only after correctness and reproducibility are established. Never extrapolate synthetic results to real-world performance without external evaluation.
 
-## 7. Immediate blocker
+## 7. Cross-repository context recovered
 
-The ZIP is available in GitHub. A real GitHub Actions runner has now executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). Observed results: ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. This confirms archive integrity and syntax only, not runtime behavior, semantic correctness, or scientific validity. The workflow has been extended to print bundled docs and an AST-based module/import/symbol inventory without executing project modules; inspect the next run before designing tests.
+A second public repository, `Tracer90/synchronization-theory`, describes the wider research project under the name **NOESIS** and contains `research/INDEX.md`, eleven research-domain folders, papers, and a second `metrics/metrics_master.json`. Its README makes strong claims such as "zero hallucination by construction" and formal stability; these are project claims, not independently established by the repository structure alone.
+
+The two `metrics_master.json` files have overlapping categories but differing values (for example, reported sync latency/throughput and brain latency differ). Until their generation scripts, inputs, seeds, and run logs are tied to each file, treat both metric sets as **UNVERIFIED**. This may reflect different runs, but the provenance is not documented in the inspected files.
+
+## 8. First actionable defect found
+
+The second CI audit, [run 47999962552](https://github.com/Tracer90/iac-research/actions/runs/47999962552), confirmed ZIP integrity and Python syntax, then failed the project-local import check:
+- `skills/presentation_engine.py:1` imports `core.structure_classifier`
+- `skills/presentation_engine.py:2` imports `core.statistical_verifier`
+- `skills/presentation_engine.py:3` imports `core.somatic`
+
+No `core/` package is present in the 41-entry archive inventory; equivalent-named modules are under `skills/`. This is a confirmed static packaging/import inconsistency, but whether it breaks normal startup depends on whether `presentation_engine.py` is imported dynamically. Do not patch blindly: inspect the file and loader first. No pytest-style test files were found in the archive.
+
+## 9. Immediate blocker
+
+The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. A follow-up audit prints bundled docs and an AST-based module/import/symbol inventory without executing project modules. The latest static import check exposed three unresolved `core.*` imports in `skills/presentation_engine.py`; see Section 8.
