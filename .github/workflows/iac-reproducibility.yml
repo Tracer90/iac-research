@@ -197,6 +197,7 @@ jobs:
 
 
       - name: Inspect unresolved import site
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
@@ -204,6 +205,8 @@ jobs:
           sed -n '1,260p' .audit/extracted/skills/presentation_engine.py
           echo "=== skills/__init__.py ==="
           sed -n '1,220p' .audit/extracted/skills/__init__.py
+          echo "=== live.py CLI / startup tail ==="
+          tail -180 .audit/extracted/live.py
           echo "=== related module definitions ==="
           grep -nE '^(class |def |async def )' .audit/extracted/skills/structure_classifier.py .audit/extracted/skills/statistical_verifier.py .audit/extracted/skills/somatic.py | head -180
 
