@@ -279,7 +279,7 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 
 ## 20. First executable provenance-memory prototype — 2026-12-08
 
-### Implemented on branch `feat/provenance-memory-prototype`
+### Implemented and merged via [PR #6](https://github.com/Tracer90/iac-research/pull/6); originating branch `feat/provenance-memory-prototype`
 - `memory/evidence_graph.py`: dependency-free Python prototype with typed records, explicit trust statuses, typed provenance/dependency edges, append-only record IDs, zero-state labels, structural validation, and dependency traversal.
 - `tests/test_memory_evidence_graph.py`: contract tests for source-to-claim status isolation, absence-vs-conflict zero distinction, overwrite rejection, supersession history, invalid edge endpoints, invalid zero labels, and independent verification as a separate record.
 - `tests/fixtures/poincare_memory_graph.json`: scoped fixture separates the existence of a press report, the formal theorem's status as not independently reproduced by IAC, the existence of a third-party audit report, and the unresolved human-review status. This fixture is about memory structure, not a new mathematical verification.
@@ -292,13 +292,13 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 - The prototype does not yet implement persistence, retrieval ranking, automatic source checking, temporal decay, semantic embeddings, concurrent access, or integration into the archived IAC core.
 
 ### Verification status
-- Code and tests have been committed to the feature branch.
+- Code and tests were committed on the feature branch and merged into `main` via PR #6.
 - CI verification: **PASS** in [memory workflow run 48004774790](https://github.com/Tracer90/iac-research/actions/runs/48004774790): syntax compilation, all 7 `unittest` contract tests, and the 4-record/3-edge Poincaré fixture validation passed. The repository's broader archive audit also passed in [run 48004774757](https://github.com/Tracer90/iac-research/actions/runs/48004774757). These results verify the prototype's contracts only, not factual accuracy or memory effectiveness.
 - This is a minimal executable memory contract, not yet the A/B/C memory effectiveness experiment. The next step is inspect the CI results, fix any failures, then add adversarial propagation cases and a deterministic A/B/C retrieval benchmark with fixed labels and equal context/token budgets.
 
 ## 21. Durable append-only memory log — 2026-12-08
 
-### Implemented on branch `feat/append-only-memory-store`
+### Implemented and merged via [PR #7](https://github.com/Tracer90/iac-research/pull/7); originating branch `feat/append-only-memory-store`
 - `memory/store.py` persists graph mutations as JSONL events with sequence numbers, previous-hash links, and SHA-256 entry hashes.
 - Reload validates sequence continuity, hash continuity, envelope shape, event types, and graph constraints before returning memory.
 - Failed duplicate-record validation must not append a corrupt event; tests cover reopen-and-append, graph round-trip, duplicate rejection, payload tampering, and malformed/truncated JSON.
@@ -308,7 +308,7 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 The hash chain detects an edited event when the existing chain/head is trusted. It is not a digital signature and cannot detect an attacker rewriting the entire file and recomputing every hash. External head-hash anchoring, file locking, crash-safe fsync/atomicity, concurrent writers, encryption, and integration into the packaged IAC core are not implemented.
 
 ### Verification status
-- Implementation and tests are committed to the feature branch.
+- Implementation and tests were committed on the feature branch and merged into `main` via PR #7.
 - CI verification: **PASS** in [memory workflow run 48005089611](https://github.com/Tracer90/iac-research/actions/runs/48005089611): syntax compilation, all 12 memory contract tests (7 graph + 5 persistence), and the Poincaré fixture validation passed. The repository archive audit also passed in [run 48005089694](https://github.com/Tracer90/iac-research/actions/runs/48005089694). These are implementation-contract results, not evidence of improved semantic memory or factual accuracy.
 
 
