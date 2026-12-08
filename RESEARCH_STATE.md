@@ -352,7 +352,7 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 
 ## 24. Structured A/B/C scorer — 2026-12-08
 
-### Implemented on branch `feat/memory-abcs-scorer`
+### Implemented and merged via [PR #11](https://github.com/Tracer90/iac-research/pull/11); originating branch `feat/memory-abcs-scorer-clean`
 - Extended the synthetic 12-case fixture with `forbidden_record_ids` and `expected_statuses` so citation and status behavior can be scored reproducibly.
 - Added `benchmarks/score_memory_abcs.py` to validate response coverage and calculate evidence-ID recall/precision, forbidden retrieval rate, unknown citation count, abstention accuracy, and explicit status accuracy.
 - Added `tests/test_memory_abcs_scorer.py` for perfect-trace arithmetic, forbidden/unknown citations, missing/duplicate responses, and incorrect status labels.
@@ -369,11 +369,17 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 - First scorer CI run failed in three scorer tests because case M08 listed `claim_calibrated` as both required and forbidden evidence. This was a real rubric contradiction, not a production-code or factual-memory failure.
 - Corrected M08 to require only the newer recheck claim/source while forbidding the stale claim.
 - Added fail-closed validation in the scorer and tests ensuring a case cannot label the same record as both required and forbidden.
-- The initial CI failure is preserved as evidence of the validation process; corrected run is **PENDING CI**.
+- The initial CI failure is preserved as evidence of the validation process; the corrected run passed in [memory workflow run 48008460390](https://github.com/Tracer90/iac-research/actions/runs/48008460390).
 
 
 ### Test-fixture aliasing defect found on rerun — 2026-12-08
 - After correcting the M08 rubric overlap, CI still failed because the test helper reused the fixture's `required_record_ids` list by reference. A negative test appended a forbidden ID to its response and inadvertently mutated the shared gold fixture, causing later tests to observe a false contradiction.
 - Fixed the helper to copy evidence-ID lists and status maps when constructing responses.
 - This is a test isolation / shared-mutable-state defect. The prior failures are preserved rather than rewritten as passing results.
-- Fresh CI for the isolated fix is **PENDING**.
+- Fresh CI for the isolated fix passed in [memory workflow run 48008460390](https://github.com/Tracer90/iac-research/actions/runs/48008460390), with 24 tests passing.
+
+
+### Merge record
+- PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
+- Merge commit post-push run lookup did not return a workflow run at the time this note was updated; the PR's passing CI is the observed verification for the merged code. The latest main-branch workflow status should be checked before further integration.
+- The A/B/C model comparison itself remains **NOT RUN**.
