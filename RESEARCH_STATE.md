@@ -1,0 +1,83 @@
+# IAC Research State — recovery and reproducibility log
+
+**Last updated:** 2026-12-08  
+**Purpose:** Preserve project invariants across conversations and prevent plans, claims, code, and verified results from being conflated.
+
+## 1. Working rules
+
+- Recover from repository artifacts and conversation evidence; do not treat the public article as the complete source of truth.
+- Separate **observation**, **interpretation/hypothesis**, **implementation**, **test result**, and **independently verified result**.
+- Mark tests that have not actually run as `UNVERIFIED`. Never invent benchmark results or claim semantic effectiveness from contract tests alone.
+- Keep the existing default branch unchanged until an isolated proposal has been inspected.
+- Apply the Cognitive Filter to our own reasoning: flag missing context, provenance loss, contradictions, unsupported certainty, and out-of-scope inference.
+- Avoid turning metaphors into established laws. Analogies are candidate generators; experiments decide whether they generalize.
+- Do not collapse distinct states into a single zero: record whether zero means absent, balanced/compensated, conflicting, transitioning, or deliberate no-op, and preserve the underlying signal provenance.
+
+## 2. Current research direction from conversation recovery
+
+The user's core intuition is **synchronization with reality**: a system degrades when its internal model loses contact with external feedback. The project is a research architecture / living-systems assistant, not simply the old trading bot or Strata OS.
+
+Recent conceptual observations (hypotheses, not established scientific findings):
+- Uneven snow seen while driving triggered new associations during the dialogue; the human–AI loop may amplify useful connections by translating attention and environmental cues into explicit structure.
+- Mycelium-like growth suggests branching exploration, merging useful paths, pruning weak paths, and reallocating resources. This is a design analogy to test, not proof that cognition follows fungal growth.
+- Spiral/Fibonacci, contraction–expansion, phase transitions, and time-dependent correction are candidate structural analogies. Do not force them into every problem.
+- Human–AI–AI can be treated as a resonator: the human supplies real-world correction and embodied context; AI supplies transformations, search, and explicit structure. The assistant must be part of the filter, not an unquestioned authority.
+- Preserve the user's free-flowing thought stream, then compress it into concepts, complex concepts, principles, processes/actions, and results. Do not interrupt every idea with forms or premature code.
+- A past location/triangle exercise was explicitly an invariant test, not the research objective; do not return focus to the addresses.
+
+## 3. Cognitive Filter: current testable core
+
+Use the compact pipeline:
+
+**Validate → Verify → Decide**
+
+Required distinctions:
+1. **Syntactic/input validity:** empty, placeholder, truncated, malformed, or missing fields.
+2. **Semantic verification:** plausible statements that may be false; check independent evidence rather than fluency.
+3. **Uncertainty handling:** separate unchecked, contradictory, low-evidence, and likely fabricated claims.
+4. **Decision behavior:** answer, qualify, request evidence, or abstain / return `OUT_OF_SCOPE`.
+5. **Provenance:** preserve source identity, context, timestamps, and evidence dependencies; do not treat repeated copies of one source as independent corroboration.
+6. **Feedback:** update rules only after observable results; do not reward confidence or self-consistency alone.
+
+Candidate ternary notation `{-1, 0, +1}` is a representation to test, not a universal truth. A zero needs a state label and context; aggregation must not erase the signals that produced it.
+
+## 4. Prior reported results — not independently re-run here
+
+These are historical notes recovered from prior assistant outputs. They are **not current verified results** until artifacts, test definitions, data, and execution logs are recovered and reproduced.
+
+- A previous report described a 14/14 contract-scenario pilot for a `LiveAssistant` with `require_fact_check=True`; the intended fail-closed behavior was to block when a trusted verifier/evidence was absent. Contract compliance does not establish semantic accuracy.
+- A previous report described a hardened Cognitive Filter v4, a 26-scenario benchmark, and test counts of 88 pytest / 42 unittest / 33 filter tests. The original source artifacts are not present in the current repository listing checked so far; exact provenance and execution state remain **UNVERIFIED**.
+- A previous synthetic comparison reported 20,000 episodes with 25% cross-context and 18% noise: context-aware 97.80%; context+abstention 90.96% overall and approximately 99.8% among answered cases; ternary without context 80.78%; summation 86.31%. Treat as a historical reported simulation, not external evidence or a general performance claim, until code, labels, random seeds, and logs are recovered.
+- The repository's `metrics_master.json` contains numerous metrics (including filter, sync, geometry, bias, temporal memory, feedback, and dreaming), but the file itself does not establish dataset provenance, implementation, measurement procedure, or reproducibility. Every metric is currently **UNVERIFIED**.
+- Earlier conversation mentioned `cognitive_filter_eval_v1.zip` and hardened v3/v4 artifacts. Their availability in this repository has not yet been confirmed.
+
+## 5. Repository/environment audit — 2026-12-08
+
+Repository: `Tracer90/iac-research`  
+Default branch: `main`  
+Repository purpose as described in GitHub metadata: research portal for Axis of Transition, Voynich, PTE, and multiple research domains.
+
+Observed repository layout on `main`:
+- Static portal files: `index.html`, `ru/index.html`, `en/index.html`, and research papers.
+- `axis_of_transition/iac_core_v8.zip` (176,080 bytes) is the packaged core linked from the portal.
+- `metrics_master.json` is present.
+- No root `README.md`, `pyproject.toml`, `requirements.txt`, or `.github` directory was found in the inspected root listing. This does not prove that no tests exist inside the ZIP.
+- Existing Actions history showed six successful/cancelled GitHub Pages deployment runs from 2026-07-15; these are site-deployment runs, not IAC code tests.
+
+A separate branch, `setup/reproducible-iac-ci`, has been created. It contains:
+- `.github/workflows/iac-reproducibility.yml`: a proposed workflow to validate ZIP integrity, reject unsafe archive paths/symlinks, safely extract the archive, compile Python sources, and run discovered pytest-style tests.
+- This workflow has **not yet been observed running**. The GitHub connector can read/write repository files and branches but does not expose a direct arbitrary-terminal command or workflow-dispatch action in the tools inspected. No run appeared for the branch during this audit.
+- No merge into `main` has been performed.
+
+## 6. Next reproducible steps
+
+1. Inspect the core ZIP contents in a real runner and save a file inventory; determine whether it contains Python code, tests, dependencies, and test documentation.
+2. Recover any previous evaluation archives/source artifacts and compare them against the ZIP and this repository.
+3. Build a minimal independent test set with labelled cases: clean input, malformed/truncated input, plausible falsehood, contradictory sources, duplicated-source illusion, missing context, abstention, and state-labelled zero.
+4. Compare at least: baseline, context/provenance-aware filter, filter + trusted verification + abstention, and feedback-enabled version.
+5. Record dataset version, seed, environment, exact command, counts, false-positive/false-negative rates, abstention coverage, calibration, runtime, and raw outputs.
+6. Run load tests only after correctness and reproducibility are established. Never extrapolate synthetic results to real-world performance without external evaluation.
+
+## 7. Immediate blocker
+
+The ZIP is available in GitHub, but this assistant's current connector cannot execute arbitrary shell commands or download binary artifacts into the active analysis runtime. The proposed GitHub Actions workflow is the route to a real execution environment, but its first run is still pending. Do not claim setup or tests are complete until a run URL and logs are available.
