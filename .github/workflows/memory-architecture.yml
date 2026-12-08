@@ -1,5 +1,7 @@
 name: Memory architecture prototype
 
+# Covers graph contracts, persistence, and evaluation-rubric integrity.
+
 on:
   pull_request:
     paths:
