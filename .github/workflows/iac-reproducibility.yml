@@ -217,6 +217,7 @@ jobs:
         run: |
           set -o pipefail
           echo "Running the documented non-looping probe only; no --once, --loop, --llm, or --write flags."
+          cd .audit/extracted
           timeout 30s python live.py --probe
 
       - name: State audit limitations
