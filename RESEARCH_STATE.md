@@ -342,8 +342,9 @@ The initial memory graph stored typed edges but did not yet expose a clear opera
 - Added `benchmarks/memory_abcs_protocol.md`.
 - Conditions: A = compact conversation summary; B = structured facts with status/source fields; C = provenance graph with events, versions, and typed dependencies.
 - The protocol requires equal evidence and context budgets, frozen prompts/model versions, held-out cases, independent gold labels, raw retrieval traces, and reporting of unsupported claims, stale-memory use, provenance accuracy, conflict preservation, impact recall/precision, abstention quality, and context efficiency.
-- Includes 12 task families, including negative controls and recovery after interruption.
-- This is an evaluation protocol only. No A/B/C model benchmark has been run and no performance improvement is claimed.
+- Added a synthetic 12-case fixture at `benchmarks/memory_abcs_cases.json` covering recall, attribution, stale status, contradiction, supersession, dependency impact, zero-state distinctions, freshness, unanswerable control, irrelevant retrieval, interruption recovery, and claim scope.
+- Added `tests/test_memory_benchmark_fixture.py` to validate the fixture schema, graph relations, negative control, and status distinctions. CI paths include the fixture and its tests.
+- This is evaluation infrastructure only. No A/B/C model benchmark has been run and no performance improvement is claimed.
 
 ### Next gate
 Run CI for the new persistence test. If it passes, build a small held-out fixture and evaluator before connecting this memory prototype to the packaged IAC core.
