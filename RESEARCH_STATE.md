@@ -66,7 +66,7 @@ Observed repository layout on `main`:
 
 A separate branch, `setup/reproducible-iac-ci`, was used to introduce `.github/workflows/iac-reproducibility.yml`. The workflow was subsequently integrated into `main` and has run on GitHub-hosted runners. It validates ZIP integrity, rejects unsafe archive paths/symlinks, safely extracts the archive, compiles Python sources, checks project-local imports, performs a bounded startup probe, and runs regression contracts. The current connector still does not expose arbitrary local terminal access; the GitHub-hosted runner is the execution environment.
 - The initial audit and follow-up runs are linked in Sections 8–15.
-- The current Cognitive Filter verdict correction is isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It has not been merged into `main`.
+- Historical status at the time of this audit: the Cognitive Filter verdict correction was isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It was subsequently merged into `main`; see Section 15 and the PR record.
 
 ## 6. Next reproducible steps
 
@@ -279,7 +279,7 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 
 ## 20. First executable provenance-memory prototype — 2026-12-08
 
-### Implemented on branch `feat/provenance-memory-prototype`
+### Implemented and merged via [PR #6](https://github.com/Tracer90/iac-research/pull/6); originating branch `feat/provenance-memory-prototype`
 - `memory/evidence_graph.py`: dependency-free Python prototype with typed records, explicit trust statuses, typed provenance/dependency edges, append-only record IDs, zero-state labels, structural validation, and dependency traversal.
 - `tests/test_memory_evidence_graph.py`: contract tests for source-to-claim status isolation, absence-vs-conflict zero distinction, overwrite rejection, supersession history, invalid edge endpoints, invalid zero labels, and independent verification as a separate record.
 - `tests/fixtures/poincare_memory_graph.json`: scoped fixture separates the existence of a press report, the formal theorem's status as not independently reproduced by IAC, the existence of a third-party audit report, and the unresolved human-review status. This fixture is about memory structure, not a new mathematical verification.
@@ -292,13 +292,13 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 - The prototype does not yet implement persistence, retrieval ranking, automatic source checking, temporal decay, semantic embeddings, concurrent access, or integration into the archived IAC core.
 
 ### Verification status
-- Code and tests have been committed to the feature branch.
+- Code and tests were committed on the feature branch and merged into `main` via PR #6.
 - CI verification: **PASS** in [memory workflow run 48004774790](https://github.com/Tracer90/iac-research/actions/runs/48004774790): syntax compilation, all 7 `unittest` contract tests, and the 4-record/3-edge Poincaré fixture validation passed. The repository's broader archive audit also passed in [run 48004774757](https://github.com/Tracer90/iac-research/actions/runs/48004774757). These results verify the prototype's contracts only, not factual accuracy or memory effectiveness.
 - This is a minimal executable memory contract, not yet the A/B/C memory effectiveness experiment. The next step is inspect the CI results, fix any failures, then add adversarial propagation cases and a deterministic A/B/C retrieval benchmark with fixed labels and equal context/token budgets.
 
 ## 21. Durable append-only memory log — 2026-12-08
 
-### Implemented on branch `feat/append-only-memory-store`
+### Implemented and merged via [PR #7](https://github.com/Tracer90/iac-research/pull/7); originating branch `feat/append-only-memory-store`
 - `memory/store.py` persists graph mutations as JSONL events with sequence numbers, previous-hash links, and SHA-256 entry hashes.
 - Reload validates sequence continuity, hash continuity, envelope shape, event types, and graph constraints before returning memory.
 - Failed duplicate-record validation must not append a corrupt event; tests cover reopen-and-append, graph round-trip, duplicate rejection, payload tampering, and malformed/truncated JSON.
@@ -308,5 +308,23 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 The hash chain detects an edited event when the existing chain/head is trusted. It is not a digital signature and cannot detect an attacker rewriting the entire file and recomputing every hash. External head-hash anchoring, file locking, crash-safe fsync/atomicity, concurrent writers, encryption, and integration into the packaged IAC core are not implemented.
 
 ### Verification status
-- Implementation and tests are committed to the feature branch.
+- Implementation and tests were committed on the feature branch and merged into `main` via PR #7.
 - CI verification: **PASS** in [memory workflow run 48005089611](https://github.com/Tracer90/iac-research/actions/runs/48005089611): syntax compilation, all 12 memory contract tests (7 graph + 5 persistence), and the Poincaré fixture validation passed. The repository archive audit also passed in [run 48005089694](https://github.com/Tracer90/iac-research/actions/runs/48005089694). These are implementation-contract results, not evidence of improved semantic memory or factual accuracy.
+
+
+## 22. Adversarial audit: dependency direction and impact discovery — 2026-12-08
+
+### Self-application finding
+The initial memory graph stored typed edges but did not yet expose a clear operation for finding records that must be reconsidered when a source changes. The supersession contract was also ambiguous: the original test encoded `old_version -supersedes-> new_version`, opposite to the natural reading that the new record supersedes the old one. This was a real semantic contract gap found by inspecting the implementation and tests, not a factual-accuracy failure.
+
+### Change on branch `fix/memory-dependency-direction`
+- Standardized supersession direction: `new_version -supersedes-> old_version`.
+- Added `superseded_by(record_id)`, which follows reverse supersession links to find newer versions.
+- Added `dependents(record_id)`, which follows `derived_from` links in reverse to find claims/decisions transitively dependent on a source.
+- Kept status mutation separate: finding an affected record does not automatically mark it false, stale, or verified. The caller should queue it for review and record the eventual decision as a new event.
+- Added tests for transitive dependent discovery, unchanged epistemic statuses, and multi-version supersession chains.
+
+### Verification status
+- Changes are committed to the feature branch.
+- CI has **not yet been observed for this change** at the time this note was authored. Treat behavior as **PENDING CI**, not verified.
+- This remains a structural prototype. It does not yet calculate freshness, automatically enqueue review tasks, resolve conflicting evidence, or integrate with the packaged IAC core.

@@ -105,6 +105,58 @@ class EvidenceGraph:
                     pending.append(edge.target_id)
         return tuple(found)
 
+    def dependents(self, record_id: str, relations: Iterable[str] = ("derived_from",)) -> tuple[str, ...]:
+        """Return records that transitively depend on this record.
+
+        Dependency edges point from the dependent record to the record it uses:
+        e.g. claim_v2 -derived_from-> source_v1. This method walks those edges
+        in reverse so a changed source can identify claims that need review.
+        It does not change any record's epistemic status.
+        """
+        if record_id not in self._records:
+            raise KeyError(record_id)
+        allowed = set(relations)
+        unknown = allowed - RELATIONS
+        if unknown:
+            raise ValueError(f"unknown relations: {sorted(unknown)}")
+        found: list[str] = []
+        seen = {record_id}
+        pending = [record_id]
+        while pending:
+            current = pending.pop()
+            for edge in self._edges:
+                if edge.target_id == current and edge.relation in allowed and edge.source_id not in seen:
+                    seen.add(edge.source_id)
+                    found.append(edge.source_id)
+                    pending.append(edge.source_id)
+        return tuple(found)
+
+    def superseded_by(self, record_id: str) -> tuple[str, ...]:
+        """Return newer records that supersede this record, oldest to newest.
+
+        Supersession edges point from the new record to the old record:
+        new_version -supersedes-> old_version. This is separate from evidence
+        dependency traversal because a replacement is not necessarily a claim
+        derived from the replaced record.
+        """
+        if record_id not in self._records:
+            raise KeyError(record_id)
+        found: list[str] = []
+        seen = {record_id}
+        pending = [record_id]
+        while pending:
+            current = pending.pop()
+            newer = [
+                edge.source_id for edge in self._edges
+                if edge.target_id == current and edge.relation == "supersedes"
+                and edge.source_id not in seen
+            ]
+            for newer_id in newer:
+                seen.add(newer_id)
+                found.append(newer_id)
+                pending.append(newer_id)
+        return tuple(found)
+
     def validate(self) -> tuple[str, ...]:
         """Return structural integrity errors; do not make semantic truth claims."""
         errors: list[str] = []
