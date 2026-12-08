@@ -99,6 +99,14 @@ The bounded command `python live.py --probe` ran successfully from the extracted
 
 The same run correctly ended as **failed overall** because the project-local import audit found the three unresolved `core.*` references. That is the desired fail-visible behavior: a successful smoke probe does not hide a separate static defect.
 
-## 10. Immediate blocker
+## 10. First Cognitive Filter behavior probe
+
+In [run 48000465134](https://github.com/Tracer90/iac-research/actions/runs/48000465134), the runtime registry loaded 29 modules, recorded 3 failures, and registered 138 tools. Three functions returned non-empty output: `structure_classify`, `sync_score`, and `negative_check`. These are smoke observations, not accuracy scores.
+
+The exploratory matrix called `negative_check` on five different types of input: a testable factual claim, an obviously false claim, a subjective preference, the project metaphor "Synchronization is life", and explicit uncertainty. All five returned the same verdict `FALSIFIED`, one finding `empirical/no_predictions`, severity 1.0. This is a concrete warning sign: the current tool appears to collapse "not currently falsifiable / no predictions detected" into "falsified", rather than distinguishing false, unverified, subjective, and metaphorical statements. The next step is to inspect the exact rule and build a regression test; do not treat this single probe as a full benchmark.
+
+In the same run, `sync_score` returned `{"score":0.0,"score_source":"text_heuristic","interpretation":"synced"}` for a generic synthetic sentence. One case cannot establish a defect, but it does not demonstrate factual synchronization either. The score needs a documented definition and calibrated test cases against independent outcomes.
+
+## 11. Immediate blocker
 
 The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. A follow-up audit prints bundled docs and an AST-based module/import/symbol inventory without executing project modules. The latest static import check exposed three unresolved `core.*` imports in `skills/presentation_engine.py`; see Section 8.
