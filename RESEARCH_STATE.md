@@ -381,5 +381,5 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 
 ### Merge record
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
-- Merge commit post-push run lookup did not return a workflow run at the time this note was updated; the PR's passing CI is the observed verification for the merged code. The latest main-branch workflow status should be checked before further integration.
+- Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
