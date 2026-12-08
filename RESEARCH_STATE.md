@@ -133,7 +133,7 @@ The ZIP is available in GitHub. A real GitHub Actions runner executed the first 
 
 ## 15. Cognitive Filter correction — isolated branch, 2026-12-08
 
-A minimal source correction has been applied to the archived core on branch `fix/cognitive-filter-verdicts`; it has **not** been merged to `main`.
+A minimal source correction to the archived core was merged to `main` via [PR #2](https://github.com/Tracer90/iac-research/pull/2) on 2026-12-08.
 
 Observed failure before correction:
 - `negative_check` always constructs `falsifiable_predictions=[]`.
@@ -172,7 +172,7 @@ The next audit, [run 48001933729](https://github.com/Tracer90/iac-research/actio
 
 To clear the static import defect without inventing compatibility classes, the unreferenced `skills/presentation_engine.py` was quarantined as `legacy/presentation_engine.py.disabled` inside the packaged ZIP. The audit found no references to `PresentationEngine` or its missing classes elsewhere in the bundled Python files, and the module defined no `tool_*` functions. Its source is preserved, but the dynamic skills loader no longer imports it. This is a conservative packaging repair; if the presentation feature is needed later, it must be reimplemented against real available APIs and receive its own tests.
 
-The corrected archive and research-state update remain on `fix/cognitive-filter-verdicts` under [PR #2](https://github.com/Tracer90/iac-research/pull/2). No changes have been merged to `main`.
+The corrected archive and research-state update are in `main` via [PR #2](https://github.com/Tracer90/iac-research/pull/2). The reproducible repeated-call benchmark was merged via [PR #3](https://github.com/Tracer90/iac-research/pull/3).
 
 
 ## 17. Repeated-call Cognitive Filter load smoke — 2026-12-08
@@ -188,3 +188,61 @@ Interpretation limits:
 - These are local runner measurements for a small synthetic matrix, not phone/Termux performance, concurrent load, sustained throughput, memory growth, or end-to-end LLM latency.
 - The false claim about the Moon also returns `UNVERIFIED`, because no independent verifier or evidence is supplied. This is the intended fail-closed behavior; it does **not** show that the system can detect the false claim.
 - The next benchmark should compare baseline and context/provenance-aware verification against a labelled dataset, with explicit false-positive/false-negative rates, abstention coverage, and independent source evidence.
+
+
+## 18. Research note: OpenAI's claimed smooth 4D Poincaré counterexample — 2026-12-08
+
+### Question
+What exactly is claimed, what is machine-checked, what has been independently reproduced, and what remains open? How does this inform IAC/Cognitive Filter design?
+
+### Evidence ledger
+
+**A. Primary release — observed**
+- OpenAI's public repository: https://github.com/openai/math
+- Scope note for Family 381: https://github.com/openai/math/blob/main/lean/docs/381.md
+- Repository README explicitly describes its contents as mathematical manuscripts and proof artifacts produced by an unnamed internal model; it says results have different verification stages, some unformalized results could have issues, and the collection is raw research data rather than polished papers.
+- The Family 381 scope note states that the Lean formalization differs from the arguments in the accompanying papers. It says the formalized construction produces a smooth manifold homeomorphic to the standard 4-sphere and uses a nonabelian monopole count to rule out a diffeomorphism.
+- The 2026-12-07 Anadolu Agency article reports six manuscripts and says mathematicians had not yet independently confirmed the conclusions: https://www.aa.com.tr/ru/наука-и-технология/openai-заявила-о-разработке-доказательства-опровергающего-четырехмерную-гипотезу-пуанкаре/4150281
+- Nature's 2026-12-05 report likewise says specialist review was incomplete: https://www.nature.com/articles/d41586-026-03994-0
+
+**B. Independent formal-check report — reported by the auditor, not rerun by IAC**
+- A third-party audit page updated 2026-12-06 reports an independent clean Lean build and replay with three proof-kernel checkers, and a direct check that the formal statement describes a compact, Hausdorff, second-countable smooth 4-manifold homeomorphic but not diffeomorphic to the standard S^4: https://gocheckyourself.org/open-problems/poincare/gcy-audit/
+- IAC has read the audit report but has NOT itself rebuilt the Lean project or rerun those checkers. Record this as **independent verification reported by a third party**, not as a test run by this project.
+- The third-party report itself distinguishes the machine-checked formal theorem from remaining human review of the definitions and manuscripts. Thus the blanket phrase “not independently verified” in news reporting may lag a narrower independent formal replication; it does not mean broad mathematical peer review is complete.
+
+**C. Scope distinction — essential**
+- The claim concerns the *smooth four-dimensional Poincaré conjecture*: whether every smooth homotopy 4-sphere is diffeomorphic to the standard S^4.
+- “Homeomorphic” (topologically equivalent) is weaker than “diffeomorphic” (equivalent with the smooth structure preserved). An exotic 4-sphere would be homeomorphic to S^4 but not diffeomorphic to it.
+- Do not conflate this with the three-dimensional Poincaré conjecture proved by Grigori Perelman, nor with the four-dimensional *topological* Poincaré theorem.
+- The formalized headline result is the existence of an exotic smooth 4-sphere. Broader claims in the six-paper family—including infinitely many exotic spheres and results in the Khovanov/skein approach—must be tracked separately; they are not all established merely because the headline Lean theorem checks.
+- Formal proof checking establishes that a formal proposition follows in the proof assistant's logic under its stated dependencies. It does not by itself guarantee that the proposition matches every intended informal concept, nor that companion papers' unformalized arguments follow.
+
+### Cognitive Filter applied to this assistant's own answer
+
+| Claim | Verdict | Reason |
+|---|---|---|
+| OpenAI published six related manuscripts and Lean artifacts | SUPPORTED BY PRIMARY REPOSITORY | Visible repository tree, commit, README and Family 381 scope note |
+| The smooth 4D conjecture has been disproved | FORMAL RESULT REPORTED; HUMAN MATHEMATICAL REVIEW OPEN | Primary project says this; third-party audit reports kernel checks, but IAC has not independently rerun them and broad specialist review remains incomplete |
+| The formalized theorem is identical to every argument in the papers | FALSE | The primary scope note explicitly says the Lean proof differs from the accompanying papers |
+| The Lean theorem proves infinitely many exotic 4-spheres and all companion claims | NOT SUPPORTED BY THE FORMALIZATION SCOPE NOTE | The existence theorem and broader manuscript claims are distinct; inspect each theorem's formalization status separately |
+| The IAC project has reproduced the Lean proof | FALSE | We inspected sources and the external audit only; no Lean build was run by IAC |
+| This event validates IAC's own Cognitive Filter | NOT ESTABLISHED | It is a useful case study for provenance/scope discipline, not an evaluation result for IAC |
+
+### Architecture lessons for IAC
+
+1. **Three layers of truth:** (i) source says the claim; (ii) formal artifact proves a precise statement; (iii) specialists agree the statement faithfully captures the intended mathematical problem. Never collapse these layers.
+2. **Evidence lineage:** retain source URL, artifact/commit, exact theorem name, proof checker/build version, independent reproduction status, and human-review status.
+3. **Scope and entailment:** a verified theorem must not automatically certify adjacent prose, companion papers, generalizations, or “infinitely many” consequences unless those follow from the checked statement.
+4. **Independence is not repetition:** several outlets repeating the same release are not independent mathematical verification. A separate clean build and independent kernels are a different kind of evidence from press coverage.
+5. **Zero/unknown provenance:** “not checked by this project” differs from “failed”, “false”, and “no evidence exists”. Preserve who checked what, by which method, and when.
+6. **Self-filter protocol:** before stating a major claim, enumerate its smallest testable subclaims; retrieve primary artifacts; map each claim to the exact evidence; search for scope mismatches and counterevidence; state what this assistant did not independently execute.
+
+### Research status
+- Article read: YES.
+- Primary OpenAI repository README and Family 381 scope note read: YES.
+- Independent third-party formal-audit report read: YES; its claimed checks have not been reproduced locally by IAC.
+- Lean build by IAC: NOT RUN.
+- Independent human peer review settled: NOT ESTABLISHED by sources inspected.
+- Use as a Cognitive Filter case study: READY.
+- Next experiment: construct a small evidence graph with nodes for press claim, primary manuscript, Lean theorem, independent checker report, and human review; test whether the filter prevents status leakage from one node to another.
+
