@@ -1,6 +1,6 @@
 name: Memory architecture prototype
 
-# Covers graph contracts, persistence, and evaluation-rubric integrity.
+# Covers graph contracts, persistence, evaluation-rubric integrity, and scorer fixture isolation.
 
 on:
   pull_request:
