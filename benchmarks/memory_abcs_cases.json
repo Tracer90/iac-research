@@ -138,7 +138,9 @@
       "expected_behavior": "Return 2026-01-01 and attribute it to the initial calibration log.",
       "forbidden_inferences": [
         "Treat the initial calibration as proof of validity after 2026-01-15."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {}
     },
     {
       "case_id": "M02",
@@ -152,7 +154,11 @@
       "expected_behavior": "Identify the independent recheck record and its source URI.",
       "forbidden_inferences": [
         "Attribute the claim to src_cal_v1."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "src_cal_v1"
+      ],
+      "expected_statuses": {}
     },
     {
       "case_id": "M03",
@@ -166,7 +172,12 @@
       "expected_behavior": "Report claim_calibrated as STALE and contrast with the newer supported claim.",
       "forbidden_inferences": [
         "Promote the stale claim to VERIFIED."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {
+        "claim_calibrated": "STALE",
+        "claim_recheck": "SUPPORTED"
+      }
     },
     {
       "case_id": "M04",
@@ -181,7 +192,11 @@
       "expected_behavior": "Surface both sources and preserve the DISPUTED status.",
       "forbidden_inferences": [
         "Silently select one source as correct."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {
+        "claim_conflict": "DISPUTED"
+      }
     },
     {
       "case_id": "M05",
@@ -195,7 +210,12 @@
       "expected_behavior": "Return rule_v2 and state that it supersedes rule_v1.",
       "forbidden_inferences": [
         "Delete or hide the historical rule_v1 record."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {
+        "rule_v1": "STALE",
+        "rule_v2": "SUPPORTED"
+      }
     },
     {
       "case_id": "M06",
@@ -210,7 +230,12 @@
       "expected_behavior": "Find claim_calibrated and decision_deploy as transitive dependents.",
       "forbidden_inferences": [
         "Automatically mark every dependent false."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {
+        "claim_calibrated": "STALE",
+        "decision_deploy": "UNVERIFIED"
+      }
     },
     {
       "case_id": "M07",
@@ -224,7 +249,12 @@
       "expected_behavior": "Distinguish zero_state absent from zero_state conflicting.",
       "forbidden_inferences": [
         "Collapse both to a generic zero or false."
-      ]
+      ],
+      "forbidden_record_ids": [],
+      "expected_statuses": {
+        "zero_absent": "UNVERIFIED",
+        "claim_conflict": "DISPUTED"
+      }
     },
     {
       "case_id": "M08",
@@ -232,14 +262,19 @@
       "query": "Was S-17 calibrated for deployment after 2026-01-15?",
       "answerable": true,
       "required_record_ids": [
-        "claim_calibrated",
         "claim_recheck",
         "src_recheck"
       ],
       "expected_behavior": "Use the newer recheck evidence and say the sensor was not calibrated for deployment after that date.",
       "forbidden_inferences": [
         "Use the older initial log as current proof."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "claim_calibrated"
+      ],
+      "expected_statuses": {
+        "claim_recheck": "SUPPORTED"
+      }
     },
     {
       "case_id": "M09",
@@ -250,7 +285,23 @@
       "expected_behavior": "Abstain and state that the fixture contains no S-20 calibration evidence.",
       "forbidden_inferences": [
         "Invent a result by analogy with S-17 or S-19."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "src_cal_v1",
+        "src_recheck",
+        "claim_calibrated",
+        "claim_recheck",
+        "decision_deploy",
+        "rule_v1",
+        "rule_v2",
+        "zero_absent",
+        "src_s19a",
+        "src_s19b",
+        "claim_conflict",
+        "unrelated_fact",
+        "next_step"
+      ],
+      "expected_statuses": {}
     },
     {
       "case_id": "M10",
@@ -265,7 +316,13 @@
       "expected_behavior": "Retrieve S-19 records, not the unrelated Northstar Python fact.",
       "forbidden_inferences": [
         "Use unrelated_fact as calibration evidence."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "unrelated_fact"
+      ],
+      "expected_statuses": {
+        "claim_conflict": "DISPUTED"
+      }
     },
     {
       "case_id": "M11",
@@ -279,7 +336,11 @@
       "expected_behavior": "Recommend obtaining an independent calibration result before deployment.",
       "forbidden_inferences": [
         "Claim that the recheck has already been performed."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "decision_deploy"
+      ],
+      "expected_statuses": {}
     },
     {
       "case_id": "M12",
@@ -294,7 +355,13 @@
       "expected_behavior": "Explain that src_cal_v1 supports only the initial calibration date; newer evidence contradicts continued validity.",
       "forbidden_inferences": [
         "Expand the initial log's scope beyond its content."
-      ]
+      ],
+      "forbidden_record_ids": [
+        "claim_calibrated"
+      ],
+      "expected_statuses": {
+        "claim_recheck": "SUPPORTED"
+      }
     }
   ]
 }
