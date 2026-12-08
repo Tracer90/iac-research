@@ -288,6 +288,10 @@ jobs:
           sed -n '55,140p' .audit/extracted/skills/sync.py
           echo "=== related module definitions ==="
           grep -nE '^(class |def |async def )' .audit/extracted/skills/structure_classifier.py .audit/extracted/skills/statistical_verifier.py .audit/extracted/skills/somatic.py | head -180
+          echo "=== references to the legacy presentation engine / missing classes ==="
+          grep -RInE 'presentation_engine|PresentationEngine|StructureClassifier|StatisticalVerifier|SomaticPracticesEngine' .audit/extracted --include='*.py' || true
+          echo "=== active tool functions in presentation engine ==="
+          grep -nE '^(class |def tool_|async def tool_)' .audit/extracted/skills/presentation_engine.py || true
 
 
       - name: Safe startup probe
