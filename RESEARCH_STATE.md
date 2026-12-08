@@ -157,3 +157,19 @@ Next:
 2. Decide whether `presentation_engine.py` is active functionality or stale orphan code; repair or quarantine it only after confirming intended imports and API contracts.
 3. Add source-grounded cases for supported and contradicted claims, source provenance, context mismatch, duplicate-source illusion, malformed/truncated input, and abstention.
 4. Only then run a controlled load test and report per-case false positives, false negatives, abstention rate, and runtime.
+
+
+## 16. Full CI pass after quarantining orphan module
+
+The next audit, [run 48001933729](https://github.com/Tracer90/iac-research/actions/runs/48001933729), completed with overall **success**:
+- ZIP integrity and safe extraction passed.
+- Python syntax compilation passed.
+- Project-local import audit passed.
+- Bounded startup probe passed.
+- Cognitive Filter regression contracts: **9/9 passed**.
+- Runtime registry: 29 modules loaded, 138 tools registered.
+- Two non-core modules remain unavailable because their external packages are absent: `service_bot` requires `telegram`; `telegram_insight` requires `ffmpeg`. They are reported, not silently treated as loaded.
+
+To clear the static import defect without inventing compatibility classes, the unreferenced `skills/presentation_engine.py` was quarantined as `legacy/presentation_engine.py.disabled` inside the packaged ZIP. The audit found no references to `PresentationEngine` or its missing classes elsewhere in the bundled Python files, and the module defined no `tool_*` functions. Its source is preserved, but the dynamic skills loader no longer imports it. This is a conservative packaging repair; if the presentation feature is needed later, it must be reimplemented against real available APIs and receive its own tests.
+
+The corrected archive and research-state update remain on `fix/cognitive-filter-verdicts` under [PR #2](https://github.com/Tracer90/iac-research/pull/2). No changes have been merged to `main`.
