@@ -9,6 +9,7 @@ on:
       - "RESEARCH_STATE.md"
   push:
     branches:
+      - "main"
       - "setup/reproducible-iac-ci"
     paths:
       - "axis_of_transition/iac_core_v8.zip"
