@@ -300,6 +300,18 @@ jobs:
                       print(json.dumps({"case": label, "raw": str(raw)[:500]}, ensure_ascii=False))
           PY
 
+
+      - name: Run project-level regression contracts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -d .audit/extracted; then
+            python -m unittest discover -s tests -v
+          else
+            echo "UNVERIFIED: extracted core unavailable; project-level regression tests were not run."
+          fi
+
       - name: State audit limitations
         if: always()
         run: |
