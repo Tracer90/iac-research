@@ -295,3 +295,18 @@ The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party che
 - Code and tests have been committed to the feature branch.
 - CI verification: **PASS** in [memory workflow run 48004774790](https://github.com/Tracer90/iac-research/actions/runs/48004774790): syntax compilation, all 7 `unittest` contract tests, and the 4-record/3-edge Poincaré fixture validation passed. The repository's broader archive audit also passed in [run 48004774757](https://github.com/Tracer90/iac-research/actions/runs/48004774757). These results verify the prototype's contracts only, not factual accuracy or memory effectiveness.
 - This is a minimal executable memory contract, not yet the A/B/C memory effectiveness experiment. The next step is inspect the CI results, fix any failures, then add adversarial propagation cases and a deterministic A/B/C retrieval benchmark with fixed labels and equal context/token budgets.
+
+## 21. Durable append-only memory log — 2026-12-08
+
+### Implemented on branch `feat/append-only-memory-store`
+- `memory/store.py` persists graph mutations as JSONL events with sequence numbers, previous-hash links, and SHA-256 entry hashes.
+- Reload validates sequence continuity, hash continuity, envelope shape, event types, and graph constraints before returning memory.
+- Failed duplicate-record validation must not append a corrupt event; tests cover reopen-and-append, graph round-trip, duplicate rejection, payload tampering, and malformed/truncated JSON.
+- The memory workflow now runs both graph and persistence contract tests.
+
+### Security/epistemic limit
+The hash chain detects an edited event when the existing chain/head is trusted. It is not a digital signature and cannot detect an attacker rewriting the entire file and recomputing every hash. External head-hash anchoring, file locking, crash-safe fsync/atomicity, concurrent writers, encryption, and integration into the packaged IAC core are not implemented.
+
+### Verification status
+- Implementation and tests are committed to the feature branch.
+- CI is **PENDING** for this extension; do not report persistence tests as passing until the workflow run completes.
