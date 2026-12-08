@@ -64,3 +64,18 @@ Do not claim C is better because it recalls more text. C should only be promoted
 ## Current limitations
 
 This protocol is not an experiment result. No A/B/C model comparison, human-scored held-out evaluation, or production integration has been completed. The graph/store unit tests only test software contracts.
+
+
+## Structured scoring input
+
+For each condition, collect one JSONL response per case with these fields:
+
+- `case_id`: fixture case identifier.
+- `answer_text`: the model's natural-language answer, retained for blinded review.
+- `used_record_ids`: memory record IDs the model explicitly relied on.
+- `abstained`: whether it declined to answer due to insufficient evidence.
+- `status_assertions`: object mapping record IDs to statuses asserted by the model.
+
+Run `python benchmarks/score_memory_abcs.py responses.jsonl --output report.json`. The scorer calculates evidence-ID recall/precision, forbidden retrieval, unknown citation count, abstention accuracy, and explicit status accuracy. It rejects missing/duplicate case responses and malformed fields.
+
+Important: the scorer **does not evaluate free-text semantic correctness**. Human reviewers blinded to condition must assess answer text against the prewritten rubric; do not treat the automated report as a complete model score. A synthetic perfect-output test only verifies the scorer's arithmetic, not the model or memory architecture.
