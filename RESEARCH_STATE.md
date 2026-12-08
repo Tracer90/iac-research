@@ -80,4 +80,4 @@ A separate branch, `setup/reproducible-iac-ci`, has been created. It contains:
 
 ## 7. Immediate blocker
 
-The ZIP is available in GitHub, but this assistant's current connector cannot execute arbitrary shell commands or download binary artifacts into the active analysis runtime. The proposed GitHub Actions workflow is the route to a real execution environment, but its first run is still pending. Do not claim setup or tests are complete until a run URL and logs are available.
+The ZIP is available in GitHub. A real GitHub Actions runner has now executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). Observed results: ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. This confirms archive integrity and syntax only, not runtime behavior, semantic correctness, or scientific validity. The workflow has been extended to print bundled docs and an AST-based module/import/symbol inventory without executing project modules; inspect the next run before designing tests.
