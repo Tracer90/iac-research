@@ -250,6 +250,29 @@ jobs:
               raise SystemExit("FAIL: structure classifier returned an empty/non-string result")
           print(f"PASS: structure_classify({inspect.signature(fn)}) returned a non-empty result.")
           print("Result preview:", result[:300])
+
+          for tool_name, sample_text in (
+              ("sync_score", "Synthetic smoke-test statement; no external factual claim."),
+              ("negative_check", "Synthetic smoke-test statement; test whether the claim has an evidence gap."),
+          ):
+              tool = skills.REGISTRY.get(tool_name)
+              if tool is None:
+                  print(f"UNVERIFIED: tool {tool_name!r} is not registered.")
+                  continue
+              sig = inspect.signature(tool)
+              required = [
+                  p for p in sig.parameters.values()
+                  if p.default is inspect.Parameter.empty
+                  and p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+              ]
+              print(f"Testing {tool_name}{sig}")
+              if len(required) == 1:
+                  out = tool(sample_text)
+                  if not isinstance(out, str) or not out.strip():
+                      raise SystemExit(f"FAIL: {tool_name} returned empty/non-string output")
+                  print(f"PASS: {tool_name} returned non-empty output: {out[:240]}")
+              else:
+                  print(f"UNVERIFIED: smoke call skipped because required signature has {len(required)} positional parameters.")
           PY
 
       - name: State audit limitations
