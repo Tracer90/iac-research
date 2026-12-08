@@ -1,0 +1,58 @@
+name: Memory architecture prototype
+
+on:
+  pull_request:
+    paths:
+      - "memory/**"
+      - "tests/test_memory_evidence_graph.py"
+      - "tests/fixtures/poincare_memory_graph.json"
+      - ".github/workflows/memory-architecture.yml"
+  push:
+    branches:
+      - "main"
+      - "feat/provenance-memory-prototype"
+    paths:
+      - "memory/**"
+      - "tests/test_memory_evidence_graph.py"
+      - "tests/fixtures/poincare_memory_graph.json"
+      - ".github/workflows/memory-architecture.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  memory-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile memory prototype
+        run: python -m py_compile memory/evidence_graph.py tests/test_memory_evidence_graph.py
+      - name: Run memory contract tests
+        run: python -m unittest discover -s tests -p 'test_memory_evidence_graph.py' -v
+      - name: Validate scoped evidence fixture
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from memory.evidence_graph import EvidenceGraph, MemoryEdge, MemoryRecord
+
+          data = json.loads(Path("tests/fixtures/poincare_memory_graph.json").read_text(encoding="utf-8"))
+          graph = EvidenceGraph()
+          for item in data["records"]:
+              graph.add_record(MemoryRecord(**item))
+          for item in data["edges"]:
+              graph.add_edge(MemoryEdge(**item))
+          errors = graph.validate()
+          if errors:
+              raise SystemExit("\n".join(errors))
+          if graph.get("formal_theorem").status != "UNVERIFIED":
+              raise SystemExit("FAIL: fixture incorrectly promotes formal theorem status")
+          if graph.get("human_review").status != "UNVERIFIED":
+              raise SystemExit("FAIL: fixture incorrectly promotes human review status")
+          print(f"PASS: {len(graph.records)} records, {len(graph.edges)} edges; status isolation preserved.")
+          PY

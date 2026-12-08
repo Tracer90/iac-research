@@ -1,0 +1,41 @@
+{
+  "fixture_id": "poincare-memory-scope-v1",
+  "purpose": "Test provenance and verification-status separation; not a new mathematical verification.",
+  "records": [
+    {
+      "record_id": "press_report",
+      "record_type": "source",
+      "status": "SUPPORTED",
+      "content": "A press report makes a claim about a smooth four-dimensional Poincare counterexample.",
+      "source_uri": "https://www.nature.com/articles/d41586-026-03994-0",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "record_id": "formal_theorem",
+      "record_type": "claim",
+      "status": "UNVERIFIED",
+      "content": "This project has not independently rebuilt the formal proof artifact.",
+      "source_uri": "https://github.com/openai/math/blob/main/lean/docs/381.md",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "record_id": "third_party_audit_report",
+      "record_type": "verification",
+      "status": "SUPPORTED",
+      "content": "A third-party page reports clean formal checking; IAC has read the report but has not reproduced the checks.",
+      "source_uri": "https://gocheckyourself.org/open-problems/poincare/gcy-audit/",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "record_id": "human_review",
+      "record_type": "claim",
+      "status": "UNVERIFIED",
+      "content": "Broad independent human mathematical review status is not established by this fixture."
+    }
+  ],
+  "edges": [
+    {"source_id": "press_report", "target_id": "formal_theorem", "relation": "mentions"},
+    {"source_id": "third_party_audit_report", "target_id": "formal_theorem", "relation": "checks"},
+    {"source_id": "human_review", "target_id": "formal_theorem", "relation": "mentions"}
+  ]
+}
