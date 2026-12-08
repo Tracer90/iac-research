@@ -362,3 +362,10 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 ### Verification status
 - Changes are on the feature branch; CI has not yet been observed for this scorer. Treat as **PENDING CI**.
 - A passing synthetic perfect-output test would validate scoring arithmetic only. It would not be an A/B/C model benchmark or evidence that memory C performs better.
+
+
+### Adversarial fixture correction — 2026-12-08
+- First scorer CI run failed in three scorer tests because case M08 listed `claim_calibrated` as both required and forbidden evidence. This was a real rubric contradiction, not a production-code or factual-memory failure.
+- Corrected M08 to require only the newer recheck claim/source while forbidding the stale claim.
+- Added fail-closed validation in the scorer and tests ensuring a case cannot label the same record as both required and forbidden.
+- The initial CI failure is preserved as evidence of the validation process; corrected run is **PENDING CI**.
