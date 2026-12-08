@@ -93,6 +93,12 @@ The second CI audit, [run 47999962552](https://github.com/Tracer90/iac-research/
 
 No `core/` package is present in the 41-entry archive inventory; equivalent-named modules are under `skills/`. This is a confirmed static packaging/import inconsistency, but whether it breaks normal startup depends on whether `presentation_engine.py` is imported dynamically. Do not patch blindly: inspect the file and loader first. No pytest-style test files were found in the archive.
 
-## 9. Immediate blocker
+## 9. Runtime smoke probe
+
+The bounded command `python live.py --probe` ran successfully from the extracted core directory in [run 48000216869](https://github.com/Tracer90/iac-research/actions/runs/48000216869). It printed OS/host information and exited; it was run without `--once`, `--loop`, `--llm`, or `--write`. This is a startup smoke test only, not a functional or semantic test.
+
+The same run correctly ended as **failed overall** because the project-local import audit found the three unresolved `core.*` references. That is the desired fail-visible behavior: a successful smoke probe does not hide a separate static defect.
+
+## 10. Immediate blocker
 
 The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. A follow-up audit prints bundled docs and an AST-based module/import/symbol inventory without executing project modules. The latest static import check exposed three unresolved `core.*` imports in `skills/presentation_engine.py`; see Section 8.
