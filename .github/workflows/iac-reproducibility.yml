@@ -1,0 +1,113 @@
+name: IAC reproducibility audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "axis_of_transition/iac_core_v8.zip"
+      - ".github/workflows/iac-reproducibility.yml"
+      - "RESEARCH_STATE.md"
+  push:
+    branches:
+      - "main"
+      - "setup/reproducible-iac-ci"
+    paths:
+      - "axis_of_transition/iac_core_v8.zip"
+      - ".github/workflows/iac-reproducibility.yml"
+      - "RESEARCH_STATE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate archive and safely extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import stat
+
+          archive = Path("axis_of_transition/iac_core_v8.zip")
+          target = Path(".audit/extracted").resolve()
+          if not archive.is_file():
+              raise SystemExit("FAIL: core archive is missing")
+          with ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise SystemExit(f"FAIL: corrupt ZIP member: {bad}")
+              members = zf.infolist()
+              for info in members:
+                  name = info.filename
+                  p = PurePosixPath(name)
+                  mode = info.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or (mode and stat.S_ISLNK(mode)):
+                      raise SystemExit(f"FAIL: unsafe ZIP member: {name}")
+              target.mkdir(parents=True, exist_ok=True)
+              for info in members:
+                  dest = (target / info.filename).resolve()
+                  if dest != target and target not in dest.parents:
+                      raise SystemExit(f"FAIL: ZIP path escapes extraction directory: {info.filename}")
+                  if info.is_dir():
+                      dest.mkdir(parents=True, exist_ok=True)
+                  else:
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, dest.open("wb") as dst:
+                          dst.write(src.read())
+              print(f"PASS: ZIP integrity; {len(members)} archive entries.")
+              print(f"Regular files: {sum(1 for x in target.rglob('*') if x.is_file())}")
+          PY
+          find .audit/extracted -maxdepth 4 -type f | sort | head -200
+
+      - name: Python syntax check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import py_compile
+          files = list(Path(".audit/extracted").rglob("*.py"))
+          errors = []
+          for path in files:
+              try:
+                  py_compile.compile(str(path), doraise=True, cfile="/tmp/iac-compile.pyc")
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          if files:
+              print(f"PASS: syntax compiled for {len(files)} Python files.")
+          else:
+              print("UNVERIFIED: no Python source files found in archive.")
+          PY
+
+      - name: Run discovered tests when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find .audit/extracted -type f \( -name 'test_*.py' -o -name '*_test.py' \) | grep -q .; then
+            python -m pip install --disable-pip-version-check pytest
+            python -m pytest -q .audit/extracted
+          else
+            echo "UNVERIFIED: no pytest-style test files found in the bundled archive."
+          fi
+
+      - name: State audit limitations
+        if: always()
+        run: |
+          echo "This audit checks ZIP integrity, safe extraction, Python syntax, and discovered pytest tests."
+          echo "It does not prove semantic correctness, scientific validity, or load/performance characteristics."
