@@ -19,6 +19,7 @@ on:
       - "memory/**"
       - "tests/test_memory_evidence_graph.py"
       - "tests/test_memory_store.py"
+      - "tests/test_memory_benchmark_fixture.py"
       - "tests/fixtures/poincare_memory_graph.json"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
