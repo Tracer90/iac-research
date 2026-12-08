@@ -19,9 +19,9 @@ class MemoryABCSScorerTests(unittest.TestCase):
             {
                 "case_id": case["case_id"],
                 "answer_text": "synthetic expected answer",
-                "used_record_ids": case["required_record_ids"],
+                "used_record_ids": list(case["required_record_ids"]),
                 "abstained": not case["answerable"],
-                "status_assertions": case.get("expected_statuses", {}),
+                "status_assertions": dict(case.get("expected_statuses", {})),
             }
             for case in self.fixture["cases"]
         ]
