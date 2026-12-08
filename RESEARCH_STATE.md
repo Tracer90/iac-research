@@ -369,3 +369,10 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 - Corrected M08 to require only the newer recheck claim/source while forbidding the stale claim.
 - Added fail-closed validation in the scorer and tests ensuring a case cannot label the same record as both required and forbidden.
 - The initial CI failure is preserved as evidence of the validation process; corrected run is **PENDING CI**.
+
+
+### Test-fixture aliasing defect found on rerun — 2026-12-08
+- After correcting the M08 rubric overlap, CI still failed because the test helper reused the fixture's `required_record_ids` list by reference. A negative test appended a forbidden ID to its response and inadvertently mutated the shared gold fixture, causing later tests to observe a false contradiction.
+- Fixed the helper to copy evidence-ID lists and status maps when constructing responses.
+- This is a test isolation / shared-mutable-state defect. The prior failures are preserved rather than rewritten as passing results.
+- Fresh CI for the isolated fix is **PENDING**.
