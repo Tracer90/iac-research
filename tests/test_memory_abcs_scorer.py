@@ -61,6 +61,14 @@ class MemoryABCSScorerTests(unittest.TestCase):
         self.assertLess(report["explicit_status_accuracy"], 1.0)
         self.assertIn("Free-text answer correctness is not scored", report["limitations"][0])
 
+    def test_contradictory_rubric_labels_fail_closed(self):
+        responses = self.perfect_responses()
+        fixture = json.loads(json.dumps(self.fixture))
+        case = next(item for item in fixture["cases"] if item["case_id"] == "M01")
+        case["forbidden_record_ids"] = list(case["required_record_ids"])
+        with self.assertRaisesRegex(ValueError, "both required and forbidden"):
+            score(responses, fixture)
+
 
 if __name__ == "__main__":
     unittest.main()
