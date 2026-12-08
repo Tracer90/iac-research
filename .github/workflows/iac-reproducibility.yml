@@ -106,6 +106,43 @@ jobs:
             echo "UNVERIFIED: no pytest-style test files found in the bundled archive."
           fi
 
+
+      - name: Summarize code surface and bundled documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== Bundled project docs ==="
+          for f in AGENTS.md ARCHITECTURE.md MEMORY.md MEMORY_ANCHOR.md architectural_invariants.json; do
+            if test -f ".audit/extracted/$f"; then
+              echo "===== $f ====="
+              sed -n '1,220p' ".audit/extracted/$f"
+            fi
+          done
+          echo "=== Python module surface (AST; modules are not executed) ==="
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          root = Path(".audit/extracted")
+          for path in sorted(root.rglob("*.py")):
+              try:
+                  tree = ast.parse(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  print(f"AST_ERROR {path}: {exc}")
+                  continue
+              imports = []
+              symbols = []
+              for node in tree.body:
+                  if isinstance(node, ast.Import):
+                      imports.extend(alias.name for alias in node.names)
+                  elif isinstance(node, ast.ImportFrom):
+                      imports.append("." * node.level + (node.module or ""))
+                  elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                      symbols.append(f"{type(node).__name__}:{node.name}@{node.lineno}")
+              print(f"MODULE {path.relative_to(root)}")
+              print("  IMPORTS:", ", ".join(imports[:30]) or "(none)")
+              print("  SYMBOLS:", ", ".join(symbols[:50]) or "(none)")
+          PY
+
       - name: State audit limitations
         if: always()
         run: |
