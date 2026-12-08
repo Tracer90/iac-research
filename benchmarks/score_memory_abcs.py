@@ -70,6 +70,9 @@ def score(responses: list[dict[str, Any]], fixture: dict[str, Any]) -> dict[str,
 
         required = set(case["required_record_ids"])
         forbidden = set(case.get("forbidden_record_ids", []))
+        overlap = required & forbidden
+        if overlap:
+            raise ValueError(f"{case_id}: evidence IDs cannot be both required and forbidden: {sorted(overlap)}")
         used_set = set(used)
         correct = used_set & required
         required_total += len(required)
