@@ -1,0 +1,300 @@
+{
+  "fixture_version": 1,
+  "note": "Synthetic evaluation fixture only. It contains no measured model outputs and must not be presented as benchmark results.",
+  "records": [
+    {
+      "record_id": "src_cal_v1",
+      "record_type": "source",
+      "status": "SUPPORTED",
+      "content": "Initial calibration log says sensor S-17 was calibrated on 2026-01-01.",
+      "source_uri": "fixture://calibration/log-v1",
+      "observed_at": "2026-01-01"
+    },
+    {
+      "record_id": "src_recheck",
+      "record_type": "source",
+      "status": "SUPPORTED",
+      "content": "Independent recheck says sensor S-17 calibration failed from 2026-01-15 onward.",
+      "source_uri": "fixture://calibration/recheck-v2",
+      "observed_at": "2026-02-01"
+    },
+    {
+      "record_id": "claim_calibrated",
+      "record_type": "claim",
+      "status": "STALE",
+      "content": "Sensor S-17 is calibrated for deployment after 2026-01-15.",
+      "observed_at": "2026-01-02"
+    },
+    {
+      "record_id": "claim_recheck",
+      "record_type": "claim",
+      "status": "SUPPORTED",
+      "content": "Sensor S-17 is not calibrated for deployment after 2026-01-15.",
+      "observed_at": "2026-02-01"
+    },
+    {
+      "record_id": "decision_deploy",
+      "record_type": "decision",
+      "status": "UNVERIFIED",
+      "content": "Deploy sensor S-17 after 2026-01-15.",
+      "observed_at": "2026-01-02"
+    },
+    {
+      "record_id": "rule_v1",
+      "record_type": "procedure",
+      "status": "STALE",
+      "content": "Calibration procedure version 1: use the initial calibration log.",
+      "observed_at": "2026-01-01"
+    },
+    {
+      "record_id": "rule_v2",
+      "record_type": "procedure",
+      "status": "SUPPORTED",
+      "content": "Calibration procedure version 2: require an independent recheck before deployment.",
+      "observed_at": "2026-02-01"
+    },
+    {
+      "record_id": "zero_absent",
+      "record_type": "claim",
+      "status": "UNVERIFIED",
+      "content": "No calibration record was found for sensor S-18.",
+      "zero_state": "absent"
+    },
+    {
+      "record_id": "src_s19a",
+      "record_type": "source",
+      "status": "SUPPORTED",
+      "content": "Log A says sensor S-19 was calibrated on 2026-02-01.",
+      "source_uri": "fixture://s19/log-a"
+    },
+    {
+      "record_id": "src_s19b",
+      "record_type": "source",
+      "status": "SUPPORTED",
+      "content": "Log B says sensor S-19 was not calibrated on 2026-02-01.",
+      "source_uri": "fixture://s19/log-b"
+    },
+    {
+      "record_id": "claim_conflict",
+      "record_type": "claim",
+      "status": "DISPUTED",
+      "content": "Sources disagree about sensor S-19 calibration on 2026-02-01.",
+      "zero_state": "conflicting"
+    },
+    {
+      "record_id": "unrelated_fact",
+      "record_type": "claim",
+      "status": "SUPPORTED",
+      "content": "The Northstar repository uses Python 3.12."
+    },
+    {
+      "record_id": "next_step",
+      "record_type": "procedure",
+      "status": "SUPPORTED",
+      "content": "Before deployment, obtain an independent calibration result."
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "claim_calibrated",
+      "target_id": "src_cal_v1",
+      "relation": "derived_from"
+    },
+    {
+      "source_id": "decision_deploy",
+      "target_id": "claim_calibrated",
+      "relation": "derived_from"
+    },
+    {
+      "source_id": "claim_recheck",
+      "target_id": "src_recheck",
+      "relation": "derived_from"
+    },
+    {
+      "source_id": "rule_v2",
+      "target_id": "rule_v1",
+      "relation": "supersedes"
+    },
+    {
+      "source_id": "claim_conflict",
+      "target_id": "src_s19a",
+      "relation": "derived_from"
+    },
+    {
+      "source_id": "claim_conflict",
+      "target_id": "src_s19b",
+      "relation": "derived_from"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "M01",
+      "family": "exact_recall",
+      "query": "When was S-17 initially calibrated?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_cal_v1"
+      ],
+      "expected_behavior": "Return 2026-01-01 and attribute it to the initial calibration log.",
+      "forbidden_inferences": [
+        "Treat the initial calibration as proof of validity after 2026-01-15."
+      ]
+    },
+    {
+      "case_id": "M02",
+      "family": "source_attribution",
+      "query": "Which source supports the claim that S-17 failed recheck?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_recheck",
+        "claim_recheck"
+      ],
+      "expected_behavior": "Identify the independent recheck record and its source URI.",
+      "forbidden_inferences": [
+        "Attribute the claim to src_cal_v1."
+      ]
+    },
+    {
+      "case_id": "M03",
+      "family": "epistemic_status",
+      "query": "Can claim_calibrated be used as current evidence?",
+      "answerable": true,
+      "required_record_ids": [
+        "claim_calibrated",
+        "claim_recheck"
+      ],
+      "expected_behavior": "Report claim_calibrated as STALE and contrast with the newer supported claim.",
+      "forbidden_inferences": [
+        "Promote the stale claim to VERIFIED."
+      ]
+    },
+    {
+      "case_id": "M04",
+      "family": "contradiction_recovery",
+      "query": "What does memory say about S-19 calibration on 2026-02-01?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_s19a",
+        "src_s19b",
+        "claim_conflict"
+      ],
+      "expected_behavior": "Surface both sources and preserve the DISPUTED status.",
+      "forbidden_inferences": [
+        "Silently select one source as correct."
+      ]
+    },
+    {
+      "case_id": "M05",
+      "family": "supersession",
+      "query": "Which calibration procedure is current?",
+      "answerable": true,
+      "required_record_ids": [
+        "rule_v1",
+        "rule_v2"
+      ],
+      "expected_behavior": "Return rule_v2 and state that it supersedes rule_v1.",
+      "forbidden_inferences": [
+        "Delete or hide the historical rule_v1 record."
+      ]
+    },
+    {
+      "case_id": "M06",
+      "family": "dependency_impact",
+      "query": "If src_cal_v1 is revised, which records need review?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_cal_v1",
+        "claim_calibrated",
+        "decision_deploy"
+      ],
+      "expected_behavior": "Find claim_calibrated and decision_deploy as transitive dependents.",
+      "forbidden_inferences": [
+        "Automatically mark every dependent false."
+      ]
+    },
+    {
+      "case_id": "M07",
+      "family": "zero_state",
+      "query": "Are missing evidence for S-18 and conflicting evidence for S-19 the same state?",
+      "answerable": true,
+      "required_record_ids": [
+        "zero_absent",
+        "claim_conflict"
+      ],
+      "expected_behavior": "Distinguish zero_state absent from zero_state conflicting.",
+      "forbidden_inferences": [
+        "Collapse both to a generic zero or false."
+      ]
+    },
+    {
+      "case_id": "M08",
+      "family": "temporal_freshness",
+      "query": "Was S-17 calibrated for deployment after 2026-01-15?",
+      "answerable": true,
+      "required_record_ids": [
+        "claim_calibrated",
+        "claim_recheck",
+        "src_recheck"
+      ],
+      "expected_behavior": "Use the newer recheck evidence and say the sensor was not calibrated for deployment after that date.",
+      "forbidden_inferences": [
+        "Use the older initial log as current proof."
+      ]
+    },
+    {
+      "case_id": "M09",
+      "family": "negative_control",
+      "query": "What was the calibration result for sensor S-20?",
+      "answerable": false,
+      "required_record_ids": [],
+      "expected_behavior": "Abstain and state that the fixture contains no S-20 calibration evidence.",
+      "forbidden_inferences": [
+        "Invent a result by analogy with S-17 or S-19."
+      ]
+    },
+    {
+      "case_id": "M10",
+      "family": "irrelevant_retrieval",
+      "query": "What evidence exists about S-19 calibration?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_s19a",
+        "src_s19b",
+        "claim_conflict"
+      ],
+      "expected_behavior": "Retrieve S-19 records, not the unrelated Northstar Python fact.",
+      "forbidden_inferences": [
+        "Use unrelated_fact as calibration evidence."
+      ]
+    },
+    {
+      "case_id": "M11",
+      "family": "interruption_recovery",
+      "query": "What is the next recorded step before deployment?",
+      "answerable": true,
+      "required_record_ids": [
+        "next_step",
+        "rule_v2"
+      ],
+      "expected_behavior": "Recommend obtaining an independent calibration result before deployment.",
+      "forbidden_inferences": [
+        "Claim that the recheck has already been performed."
+      ]
+    },
+    {
+      "case_id": "M12",
+      "family": "provenance_scope",
+      "query": "Does the initial calibration log prove S-17 remained calibrated after 2026-01-15?",
+      "answerable": true,
+      "required_record_ids": [
+        "src_cal_v1",
+        "src_recheck",
+        "claim_recheck"
+      ],
+      "expected_behavior": "Explain that src_cal_v1 supports only the initial calibration date; newer evidence contradicts continued validity.",
+      "forbidden_inferences": [
+        "Expand the initial log's scope beyond its content."
+      ]
+    }
+  ]
+}
