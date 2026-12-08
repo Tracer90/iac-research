@@ -66,7 +66,7 @@ Observed repository layout on `main`:
 
 A separate branch, `setup/reproducible-iac-ci`, was used to introduce `.github/workflows/iac-reproducibility.yml`. The workflow was subsequently integrated into `main` and has run on GitHub-hosted runners. It validates ZIP integrity, rejects unsafe archive paths/symlinks, safely extracts the archive, compiles Python sources, checks project-local imports, performs a bounded startup probe, and runs regression contracts. The current connector still does not expose arbitrary local terminal access; the GitHub-hosted runner is the execution environment.
 - The initial audit and follow-up runs are linked in Sections 8–15.
-- The current Cognitive Filter verdict correction is isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It has not been merged into `main`.
+- Historical status at the time of this audit: the Cognitive Filter verdict correction was isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It was subsequently merged into `main`; see Section 15 and the PR record.
 
 ## 6. Next reproducible steps
 
