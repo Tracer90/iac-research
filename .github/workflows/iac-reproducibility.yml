@@ -143,6 +143,58 @@ jobs:
               print("  SYMBOLS:", ", ".join(symbols[:50]) or "(none)")
           PY
 
+
+      - name: Check project-local imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          root = Path(".audit/extracted")
+          known = set()
+          for path in root.rglob("*.py"):
+              rel = path.relative_to(root).with_suffix("")
+              parts = list(rel.parts)
+              if parts[-1] == "__init__":
+                  parts.pop()
+              if parts:
+                  known.add(".".join(parts))
+          missing = []
+          for path in sorted(root.rglob("*.py")):
+              rel = path.relative_to(root).with_suffix("")
+              parts = list(rel.parts)
+              if parts[-1] == "__init__":
+                  parts.pop()
+              current = ".".join(parts)
+              try:
+                  tree = ast.parse(path.read_text(encoding="utf-8"))
+              except Exception:
+                  continue
+              for node in ast.walk(tree):
+                  targets = []
+                  if isinstance(node, ast.Import):
+                      targets = [a.name for a in node.names]
+                  elif isinstance(node, ast.ImportFrom):
+                      if node.level:
+                          base = parts[:-node.level]
+                          if node.module:
+                              base += node.module.split(".")
+                          target = ".".join(base)
+                      else:
+                          target = node.module or ""
+                      targets = [target] if target else []
+                  for target in targets:
+                      if target and target.split(".")[0] in {"skills", "core", "mycelium"}:
+                          if not any(target == k or target.startswith(k + ".") or k.startswith(target + ".") for k in known):
+                              missing.append(f"{path.relative_to(root)}:{node.lineno}: {target}")
+          if missing:
+              print("FAIL: unresolved project-local imports:")
+              print("\\n".join(sorted(set(missing))))
+              raise SystemExit(1)
+          print("PASS: all detected project-local imports resolve to bundled Python modules.")
+          PY
+
       - name: State audit limitations
         if: always()
         run: |
