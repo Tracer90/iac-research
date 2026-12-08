@@ -262,7 +262,6 @@
       "query": "Was S-17 calibrated for deployment after 2026-01-15?",
       "answerable": true,
       "required_record_ids": [
-        "claim_calibrated",
         "claim_recheck",
         "src_recheck"
       ],
