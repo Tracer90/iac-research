@@ -310,3 +310,21 @@ The hash chain detects an edited event when the existing chain/head is trusted. 
 ### Verification status
 - Implementation and tests are committed to the feature branch.
 - CI verification: **PASS** in [memory workflow run 48005089611](https://github.com/Tracer90/iac-research/actions/runs/48005089611): syntax compilation, all 12 memory contract tests (7 graph + 5 persistence), and the Poincaré fixture validation passed. The repository archive audit also passed in [run 48005089694](https://github.com/Tracer90/iac-research/actions/runs/48005089694). These are implementation-contract results, not evidence of improved semantic memory or factual accuracy.
+
+
+## 22. Adversarial audit: dependency direction and impact discovery — 2026-12-08
+
+### Self-application finding
+The initial memory graph stored typed edges but did not yet expose a clear operation for finding records that must be reconsidered when a source changes. The supersession contract was also ambiguous: the original test encoded `old_version -supersedes-> new_version`, opposite to the natural reading that the new record supersedes the old one. This was a real semantic contract gap found by inspecting the implementation and tests, not a factual-accuracy failure.
+
+### Change on branch `fix/memory-dependency-direction`
+- Standardized supersession direction: `new_version -supersedes-> old_version`.
+- Added `superseded_by(record_id)`, which follows reverse supersession links to find newer versions.
+- Added `dependents(record_id)`, which follows `derived_from` links in reverse to find claims/decisions transitively dependent on a source.
+- Kept status mutation separate: finding an affected record does not automatically mark it false, stale, or verified. The caller should queue it for review and record the eventual decision as a new event.
+- Added tests for transitive dependent discovery, unchanged epistemic statuses, and multi-version supersession chains.
+
+### Verification status
+- Changes are committed to the feature branch.
+- CI has **not yet been observed for this change** at the time this note was authored. Treat behavior as **PENDING CI**, not verified.
+- This remains a structural prototype. It does not yet calculate freshness, automatically enqueue review tasks, resolve conflicting evidence, or integrate with the packaged IAC core.
