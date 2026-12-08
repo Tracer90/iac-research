@@ -62,6 +62,21 @@ class JsonlMemoryStoreTests(unittest.TestCase):
             self.assertEqual([r.record_id for r in final.graph.records], ["r1", "r2"])
             self.assertEqual(len(path.read_text(encoding="utf-8").splitlines()), 2)
 
+    def test_reverse_dependency_traversal_survives_reload(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "memory.jsonl"
+            store = JsonlMemoryStore(path)
+            store.add_record(MemoryRecord("source_v1", "source", "SUPPORTED", "Initial source"))
+            store.add_record(MemoryRecord("claim_v1", "claim", "SUPPORTED", "Claim based on source"))
+            store.add_record(MemoryRecord("decision_v1", "decision", "UNVERIFIED", "Decision based on claim"))
+            store.add_edge(MemoryEdge("claim_v1", "source_v1", "derived_from"))
+            store.add_edge(MemoryEdge("decision_v1", "claim_v1", "derived_from"))
+
+            reopened = JsonlMemoryStore(path)
+            self.assertEqual(set(reopened.graph.dependents("source_v1")), {"claim_v1", "decision_v1"})
+            self.assertEqual(reopened.graph.get("claim_v1").status, "SUPPORTED")
+            self.assertEqual(reopened.graph.get("decision_v1").status, "UNVERIFIED")
+
 
 if __name__ == "__main__":
     unittest.main()
