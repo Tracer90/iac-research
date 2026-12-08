@@ -207,6 +207,11 @@ jobs:
           sed -n '1,220p' .audit/extracted/skills/__init__.py
           echo "=== live.py CLI / startup tail ==="
           tail -180 .audit/extracted/live.py
+          echo "=== negative-check implementation ==="
+          sed -n '70,140p' .audit/extracted/skills/negative.py
+          sed -n '450,640p' .audit/extracted/skills/negative.py
+          echo "=== sync-score implementation ==="
+          sed -n '55,140p' .audit/extracted/skills/sync.py
           echo "=== related module definitions ==="
           grep -nE '^(class |def |async def )' .audit/extracted/skills/structure_classifier.py .audit/extracted/skills/statistical_verifier.py .audit/extracted/skills/somatic.py | head -180
 
