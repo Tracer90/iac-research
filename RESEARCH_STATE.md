@@ -360,8 +360,9 @@ Run CI for the new persistence test. If it passes, build a small held-out fixtur
 - Added an explicit `benchmarks` package marker for reliable test imports.
 
 ### Verification status
-- Changes are on the feature branch; CI has not yet been observed for this scorer. Treat as **PENDING CI**.
-- A passing synthetic perfect-output test would validate scoring arithmetic only. It would not be an A/B/C model benchmark or evidence that memory C performs better.
+- CI **PASS** in [memory workflow run 48008460390](https://github.com/Tracer90/iac-research/actions/runs/48008460390): 24 tests passed, including scorer arithmetic, fail-closed rubric validation, fixture integrity, and persistent dependency traversal; the Poincaré status-isolation fixture also passed. The IAC reproducibility audit passed in [run 48008460371](https://github.com/Tracer90/iac-research/actions/runs/48008460371).
+- The first failed runs are retained in history: one exposed contradictory M08 labels; a second exposed shared mutable-list aliasing in the test helper. Both were corrected and the clean rerun passed.
+- These results validate scoring code and fixtures only. They are not an A/B/C model benchmark and do not show that memory C performs better.
 
 
 ### Adversarial fixture correction — 2026-12-08
