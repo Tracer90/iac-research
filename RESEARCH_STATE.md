@@ -246,3 +246,33 @@ What exactly is claimed, what is machine-checked, what has been independently re
 - Use as a Cognitive Filter case study: READY.
 - Next experiment: construct a small evidence graph with nodes for press claim, primary manuscript, Lean theorem, independent checker report, and human review; test whether the filter prevents status leakage from one node to another.
 
+
+
+## 19. Memory architecture research — 2026-12-08
+
+### Sources inspected
+- CoALA, *Cognitive Architectures for Language Agents* (Sumers et al., 2023): https://arxiv.org/abs/2309.02427. Conceptual framework for working memory, episodic/semantic/procedural long-term memory, internal retrieval/reasoning/learning, and external grounding/action.
+- Pink et al., *Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents* (2025 preprint): https://arxiv.org/abs/2502.06975. Argues for episodic memory properties that support instance-specific, context-sensitive adaptation; this is a position paper, not proof that one implementation is best.
+- Xiong et al., *How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior* (ACL 2026): https://aclanthology.org/2026.acl-long.27.pdf. Reports that agents tend to imitate retrieved similar experiences; inaccurate memories can propagate, and superficially successful experiences may mislead future behavior.
+- Huang et al., *Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents* (2026 preprint): https://arxiv.org/abs/2608.15008. Reports no single memory substrate dominates all regimes; broader retrieval may help long-context QA but can hurt sequential decisions by displacing action-critical context. Treat as a preprint result, not a universal rule.
+
+### Working design hypothesis for IAC — not yet implemented or benchmarked
+Keep the memory *types* separate from the memory *trust state*. A record may be episodic, semantic, or procedural while independently being VERIFIED, SUPPORTED, DISPUTED, UNVERIFIED, STALE, or SUPERSEDED.
+
+1. **Working memory:** small active state for the current task — objective, current hypothesis, unresolved questions, immediate next action.
+2. **Episodic log:** append-only record of what was observed, which tool was used, input/output, timestamp, failures, and what changed. Do not silently rewrite old episodes.
+3. **Semantic/project memory:** compact, curated invariants and decisions with links back to the episodes and sources from which they were derived.
+4. **Procedural memory:** version-controlled skills, test protocols, and known-good workflows. A repeated pattern becomes a rule only after replay/test/review; do not promote one lucky outcome automatically.
+5. **Evidence/provenance envelope (orthogonal metadata):** source/artifact URI, source timestamp, retrieval timestamp, exact claim supported, verification method, verifier identity/type, independent-reproduction status, confidence/uncertainty, contradiction links, freshness, and supersession link.
+6. **Retrieval and consolidation:** retrieve narrowly for the current goal; use lexical and semantic retrieval where available; consolidate only high-value lessons, while retaining the original trace. Surface stale or conflicting memory rather than choosing silently.
+7. **Memory mutation gate:** a new observation can append evidence; changing a durable invariant or procedure requires a reason and a test. Preserve old versions and the reason for change.
+
+### Why this fits the current Poincaré case
+The news claim, OpenAI's manuscript, the exact Lean theorem, the third-party checker report, and human expert review are related but are not interchangeable memory items. A summary such as “OpenAI disproved Poincaré” loses the exact dimension, smooth-vs-topological distinction, formalized scope, and verification state. The evidence graph should retain each item separately and link it to the claims it supports.
+
+### Self-application and limits
+- I used CoALA as a taxonomy, not as a ready-made implementation.
+- The ACL 2026 study provides evidence that memory quality and replay policies matter, which supports adding a provenance/quality gate; it does not prove that the proposed IAC schema will improve performance.
+- This architecture proposal is a **DESIGN HYPOTHESIS**. No comparative IAC memory experiment has been run yet.
+- Next measurable test: seed matched agents with (A) raw conversation summary, (B) structured facts only, (C) episodic + semantic + procedural records with provenance/freshness, then measure exact recall, source attribution, stale-memory use, contradiction handling, and false-confidence rate on held-out questions. Avoid using the same model to both generate the gold labels and score its own memory without independent checks.
+
