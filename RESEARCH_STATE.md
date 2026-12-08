@@ -64,10 +64,9 @@ Observed repository layout on `main`:
 - No root `README.md`, `pyproject.toml`, `requirements.txt`, or `.github` directory was found in the inspected root listing. This does not prove that no tests exist inside the ZIP.
 - Existing Actions history showed six successful/cancelled GitHub Pages deployment runs from 2026-07-15; these are site-deployment runs, not IAC code tests.
 
-A separate branch, `setup/reproducible-iac-ci`, has been created. It contains:
-- `.github/workflows/iac-reproducibility.yml`: a proposed workflow to validate ZIP integrity, reject unsafe archive paths/symlinks, safely extract the archive, compile Python sources, and run discovered pytest-style tests.
-- This workflow has **not yet been observed running**. The GitHub connector can read/write repository files and branches but does not expose a direct arbitrary-terminal command or workflow-dispatch action in the tools inspected. No run appeared for the branch during this audit.
-- No merge into `main` has been performed.
+A separate branch, `setup/reproducible-iac-ci`, was used to introduce `.github/workflows/iac-reproducibility.yml`. The workflow was subsequently integrated into `main` and has run on GitHub-hosted runners. It validates ZIP integrity, rejects unsafe archive paths/symlinks, safely extracts the archive, compiles Python sources, checks project-local imports, performs a bounded startup probe, and runs regression contracts. The current connector still does not expose arbitrary local terminal access; the GitHub-hosted runner is the execution environment.
+- The initial audit and follow-up runs are linked in Sections 8–15.
+- The current Cognitive Filter verdict correction is isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It has not been merged into `main`.
 
 ## 6. Next reproducible steps
 
@@ -130,3 +129,47 @@ The overall workflow remains **failed by design** because the static import audi
 ## 14. Immediate blocker
 
 The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so pytest execution is **UNVERIFIED**. The latest audit run [48000582253](https://github.com/Tracer90/iac-research/actions/runs/48000582253) includes a bounded safe startup probe, module registry check, and smoke calls; see Sections 8–10.
+
+
+## 15. Cognitive Filter correction — isolated branch, 2026-12-08
+
+A minimal source correction has been applied to the archived core on branch `fix/cognitive-filter-verdicts`; it has **not** been merged to `main`.
+
+Observed failure before correction:
+- `negative_check` always constructs `falsifiable_predictions=[]`.
+- `_empirical_attack` converted missing predictions into severity 1.0.
+- `attack()` mapped any mean severity above 0.7 to `FALSIFIED`.
+- This made a factual claim, an obviously false claim, a subjective preference, a metaphor, and explicit uncertainty all return the same `FALSIFIED` verdict without evidence.
+
+Correction tested in the isolated CI runner:
+- Directly detected contradiction markers (`contradiction_found`, `liar_paradox`, `affirmation_negation_mix`) retain `FALSIFIED`.
+- If there are no falsifiable predictions and no direct contradiction marker, verdict is `UNVERIFIED`.
+- Other heuristic-only high-severity results become `SUSPECT`, not automatic falsification.
+- The original `axis_of_transition/iac_core_v8.zip` was rebuilt with the changed `skills/negative.py` and committed to the isolated branch by CI after regression tests passed.
+
+Verification:
+- [CI run 48001536790](https://github.com/Tracer90/iac-research/actions/runs/48001536790): ZIP extraction/rebuild and syntax check passed; **9/9 unittest regression contracts passed** against the patched extracted core; the corrected ZIP was committed to `fix/cognitive-filter-verdicts`.
+- The overall workflow remains failed because of a separate unresolved static import in `skills/presentation_engine.py` (`core.structure_classifier`, `core.statistical_verifier`, `core.somatic`). Runtime module loading also reports missing optional dependencies `telegram` and `ffmpeg`. Do not hide these failures or conflate them with the passing Cognitive Filter regression contracts.
+- This is a narrow correction to verdict semantics, not evidence that the Cognitive Filter is generally accurate. In particular, a false claim without a verifier/evidence is correctly marked `UNVERIFIED`, not magically detected as false. External verification, contradiction-source provenance, context, and duplicate-source tests remain to be built.
+
+Next:
+1. Inspect the PR diff and merge only after reviewing the archive/workflow changes.
+2. Decide whether `presentation_engine.py` is active functionality or stale orphan code; repair or quarantine it only after confirming intended imports and API contracts.
+3. Add source-grounded cases for supported and contradicted claims, source provenance, context mismatch, duplicate-source illusion, malformed/truncated input, and abstention.
+4. Only then run a controlled load test and report per-case false positives, false negatives, abstention rate, and runtime.
+
+
+## 16. Full CI pass after quarantining orphan module
+
+The next audit, [run 48001933729](https://github.com/Tracer90/iac-research/actions/runs/48001933729), completed with overall **success**:
+- ZIP integrity and safe extraction passed.
+- Python syntax compilation passed.
+- Project-local import audit passed.
+- Bounded startup probe passed.
+- Cognitive Filter regression contracts: **9/9 passed**.
+- Runtime registry: 29 modules loaded, 138 tools registered.
+- Two non-core modules remain unavailable because their external packages are absent: `service_bot` requires `telegram`; `telegram_insight` requires `ffmpeg`. They are reported, not silently treated as loaded.
+
+To clear the static import defect without inventing compatibility classes, the unreferenced `skills/presentation_engine.py` was quarantined as `legacy/presentation_engine.py.disabled` inside the packaged ZIP. The audit found no references to `PresentationEngine` or its missing classes elsewhere in the bundled Python files, and the module defined no `tool_*` functions. Its source is preserved, but the dynamic skills loader no longer imports it. This is a conservative packaging repair; if the presentation feature is needed later, it must be reimplemented against real available APIs and receive its own tests.
+
+The corrected archive and research-state update remain on `fix/cognitive-filter-verdicts` under [PR #2](https://github.com/Tracer90/iac-research/pull/2). No changes have been merged to `main`.
