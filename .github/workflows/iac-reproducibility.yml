@@ -106,7 +106,7 @@ jobs:
                   '    result = {',
                   '        "hypothesis_id": hypothesis.get("id", "unknown"),',
               ]
-              text = text.replace(marker, "\\n".join(inserted), 1)
+              text = text.replace(marker, "\n".join(inserted), 1)
           old = '''        "verdict": (
               "FALSIFIED" if total_severity > 0.7 else
               "SUSPECT" if total_severity > 0.4 else
