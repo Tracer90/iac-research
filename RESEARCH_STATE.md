@@ -107,6 +107,20 @@ The exploratory matrix called `negative_check` on five different types of input:
 
 In the same run, `sync_score` returned `{"score":0.0,"score_source":"text_heuristic","interpretation":"synced"}` for a generic synthetic sentence. One case cannot establish a defect, but it does not demonstrate factual synchronization either. The score needs a documented definition and calibrated test cases against independent outcomes.
 
-## 11. Immediate blocker
+## 11. Existing packaged memory is stale
 
-The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so test execution is **UNVERIFIED**. A follow-up audit prints bundled docs and an AST-based module/import/symbol inventory without executing project modules. The latest static import check exposed three unresolved `core.*` imports in `skills/presentation_engine.py`; see Section 8.
+The ZIP's `MEMORY.md` and `MEMORY_ANCHOR.md` contain useful architectural constraints, but their stated update date is 2026-07-02 and they also include environment-specific operational notes from July. Treat them as historical project artifacts, not the current research state. This file is the current recovery log for the December 2026 audit; preserve the distinction rather than overwriting the old memory inside the archive without a controlled migration.
+
+## 12. Confirmed root cause and proposed correction
+
+The source-level inspection confirms why `negative_check` gives the same verdict for every input: `tool_negative_check(text)` always creates a hypothesis with `"falsifiable_predictions": []`; `_empirical_attack()` then emits `no_predictions` at severity 1.0; `attack()` averages severity and labels any score above 0.7 as `FALSIFIED`. This is a **logic/design defect**, not a meaningful empirical test of the statement.
+
+Candidate correction, to implement only with regression coverage:
+- Separate epistemic state from truth verdict: no prediction/evidence should mean `UNVERIFIED` (or an explicit `OUT_OF_SCOPE` for non-factual/metaphorical inputs), not `FALSIFIED`.
+- Reserve `FALSIFIED` for an actual contradiction, logical inconsistency, or independently evidenced counterexample.
+- Keep `SUSPECT` distinct from `UNVERIFIED`; do not use severity as a substitute for evidence status.
+- Add regression cases for a supported factual claim, a false claim with a cited counterexample, a subjective preference, a metaphor, explicit uncertainty, and missing predictions. Preserve the raw output and expected label for every case.
+
+## 13. Immediate blocker
+
+The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so pytest execution is **UNVERIFIED**. The latest audit run [48000582253](https://github.com/Tracer90/iac-research/actions/runs/48000582253) includes a bounded safe startup probe, module registry check, and smoke calls; see Sections 8–10.
