@@ -347,7 +347,7 @@ The initial memory graph stored typed edges but did not yet expose a clear opera
 - This is evaluation infrastructure only. No A/B/C model benchmark has been run and no performance improvement is claimed.
 
 ### Next gate
-Run CI for the new persistence test. If it passes, build a small held-out fixture and evaluator before connecting this memory prototype to the packaged IAC core.
+The persistence test, synthetic 12-case fixture, and structured scorer are now implemented and CI-verified. Next: run the same 12 cases under A/B/C memory conditions with the same model/version and equal context budget, retain raw retrieval traces, and obtain blinded human review of free-text correctness. Do not connect this prototype to the packaged IAC core until the actual comparison reports quality, stale-use, unsupported-claim, and conflict-handling results.
 
 
 ## 24. Structured A/B/C scorer — 2026-12-08
