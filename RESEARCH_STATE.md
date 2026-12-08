@@ -336,7 +336,7 @@ The initial memory graph stored typed edges but did not yet expose a clear opera
 ### Durable dependency traversal test
 - Added a persistence regression test to `tests/test_memory_store.py`: a source → claim → decision dependency chain is saved, reopened from JSONL, and queried with `dependents()`.
 - The test also asserts that impact discovery does not silently rewrite epistemic statuses.
-- Verification: **PASS** in [memory workflow run 48007621762](https://github.com/Tracer90/iac-research/actions/runs/48007621762): all 19 memory tests passed, including persistent dependency traversal and the synthetic fixture checks. The workflow also validated the Poincaré scope fixture (4 records, 3 edges; status isolation preserved).
+- Verification: **PASS** in [PR memory workflow run 48007621762](https://github.com/Tracer90/iac-research/actions/runs/48007621762) and [main-branch run 48007663243](https://github.com/Tracer90/iac-research/actions/runs/48007663243): all 19 memory tests passed, including persistent dependency traversal and synthetic fixture checks. The workflow also validated the Poincaré scope fixture (4 records, 3 edges; status isolation preserved). The IAC reproducibility audit also passed on the merge commit in [run 48007663126](https://github.com/Tracer90/iac-research/actions/runs/48007663126).
 
 ### A/B/C evaluation protocol
 - Added `benchmarks/memory_abcs_protocol.md`.
