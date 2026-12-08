@@ -195,6 +195,18 @@ jobs:
           print("PASS: all detected project-local imports resolve to bundled Python modules.")
           PY
 
+
+      - name: Inspect unresolved import site
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== skills/presentation_engine.py ==="
+          sed -n '1,260p' .audit/extracted/skills/presentation_engine.py
+          echo "=== skills/__init__.py ==="
+          sed -n '1,220p' .audit/extracted/skills/__init__.py
+          echo "=== related module definitions ==="
+          grep -nE '^(class |def |async def )' .audit/extracted/skills/structure_classifier.py .audit/extracted/skills/statistical_verifier.py .audit/extracted/skills/somatic.py | head -180
+
       - name: State audit limitations
         if: always()
         run: |
