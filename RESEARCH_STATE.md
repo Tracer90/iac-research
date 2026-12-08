@@ -348,3 +348,32 @@ The initial memory graph stored typed edges but did not yet expose a clear opera
 
 ### Next gate
 Run CI for the new persistence test. If it passes, build a small held-out fixture and evaluator before connecting this memory prototype to the packaged IAC core.
+
+
+## 24. Structured A/B/C scorer — 2026-12-08
+
+### Implemented on branch `feat/memory-abcs-scorer`
+- Extended the synthetic 12-case fixture with `forbidden_record_ids` and `expected_statuses` so citation and status behavior can be scored reproducibly.
+- Added `benchmarks/score_memory_abcs.py` to validate response coverage and calculate evidence-ID recall/precision, forbidden retrieval rate, unknown citation count, abstention accuracy, and explicit status accuracy.
+- Added `tests/test_memory_abcs_scorer.py` for perfect-trace arithmetic, forbidden/unknown citations, missing/duplicate responses, and incorrect status labels.
+- Documented the JSONL response contract and the scorer's boundary: it does not judge free-text semantic correctness, which still requires blinded human review.
+- Added an explicit `benchmarks` package marker for reliable test imports.
+
+### Verification status
+- CI **PASS** in [memory workflow run 48008460390](https://github.com/Tracer90/iac-research/actions/runs/48008460390): 24 tests passed, including scorer arithmetic, fail-closed rubric validation, fixture integrity, and persistent dependency traversal; the Poincaré status-isolation fixture also passed. The IAC reproducibility audit passed in [run 48008460371](https://github.com/Tracer90/iac-research/actions/runs/48008460371).
+- The first failed runs are retained in history: one exposed contradictory M08 labels; a second exposed shared mutable-list aliasing in the test helper. Both were corrected and the clean rerun passed.
+- These results validate scoring code and fixtures only. They are not an A/B/C model benchmark and do not show that memory C performs better.
+
+
+### Adversarial fixture correction — 2026-12-08
+- First scorer CI run failed in three scorer tests because case M08 listed `claim_calibrated` as both required and forbidden evidence. This was a real rubric contradiction, not a production-code or factual-memory failure.
+- Corrected M08 to require only the newer recheck claim/source while forbidding the stale claim.
+- Added fail-closed validation in the scorer and tests ensuring a case cannot label the same record as both required and forbidden.
+- The initial CI failure is preserved as evidence of the validation process; corrected run is **PENDING CI**.
+
+
+### Test-fixture aliasing defect found on rerun — 2026-12-08
+- After correcting the M08 rubric overlap, CI still failed because the test helper reused the fixture's `required_record_ids` list by reference. A negative test appended a forbidden ID to its response and inadvertently mutated the shared gold fixture, causing later tests to observe a false contradiction.
+- Fixed the helper to copy evidence-ID lists and status maps when constructing responses.
+- This is a test isolation / shared-mutable-state defect. The prior failures are preserved rather than rewritten as passing results.
+- Fresh CI for the isolated fix is **PENDING**.
