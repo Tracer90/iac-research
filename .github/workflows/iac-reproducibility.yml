@@ -90,20 +90,23 @@ jobs:
           if marker not in text:
               raise SystemExit("FAIL: expected attack() result block not found; source drift requires review")
           if "has_direct_contradiction = any(" not in text:
-              text = text.replace(marker, '''    has_direct_contradiction = any(
-              f.get("subtype") in {
-                  "contradiction_found",
-                  "liar_paradox",
-                  "affirmation_negation_mix",
-              }
-              for f in all_findings
-          )
-          has_no_predictions = any(
-              f.get("subtype") == "no_predictions" for f in all_findings
-          )
-
-          result = {
-                  "hypothesis_id": hypothesis.get("id", "unknown"),''', 1)
+              inserted = [
+                  "    has_direct_contradiction = any(",
+                  "        f.get('subtype') in {",
+                  "            'contradiction_found',",
+                  "            'liar_paradox',",
+                  "            'affirmation_negation_mix',",
+                  "        }",
+                  "        for f in all_findings",
+                  "    )",
+                  "    has_no_predictions = any(",
+                  "        f.get('subtype') == 'no_predictions' for f in all_findings",
+                  "    )",
+                  "",
+                  '    result = {',
+                  '        "hypothesis_id": hypothesis.get("id", "unknown"),',
+              ]
+              text = text.replace(marker, "\\n".join(inserted), 1)
           old = '''        "verdict": (
               "FALSIFIED" if total_severity > 0.7 else
               "SUSPECT" if total_severity > 0.4 else
