@@ -1,0 +1,61 @@
+name: IAC reproducibility audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "setup/reproducible-iac-ci"
+    paths:
+      - "axis_of_transition/iac_core_v8.zip"
+      - ".github/workflows/iac-reproducibility.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate bundled archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f axis_of_transition/iac_core_v8.zip
+          unzip -t axis_of_transition/iac_core_v8.zip
+          mkdir -p .audit/extracted
+          unzip -q axis_of_transition/iac_core_v8.zip -d .audit/extracted
+          echo "Archive members: $(find .audit/extracted -type f | wc -l)"
+          find .audit/extracted -maxdepth 4 -type f | sort | head -200
+
+      - name: Python syntax check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m compileall -q .audit/extracted
+          echo "PASS: Python files compile (or no Python files were present)."
+
+      - name: Run discovered tests when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find .audit/extracted -type f \( -name 'test_*.py' -o -name '*_test.py' \) | grep -q .; then
+            python -m pip install --disable-pip-version-check pytest
+            python -m pytest -q .audit/extracted
+          else
+            echo "UNVERIFIED: no pytest-style test files found in the bundled archive."
+          fi
+
+      - name: Summarize audit limits
+        if: always()
+        run: |
+          echo "This workflow checks archive integrity, Python syntax, and discovered pytest tests."
+          echo "It does not prove scientific validity or load/performance characteristics."
