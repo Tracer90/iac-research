@@ -107,22 +107,20 @@ jobs:
                   '        "hypothesis_id": hypothesis.get("id", "unknown"),',
               ]
               text = text.replace(marker, "\n".join(inserted), 1)
-          old = '''        "verdict": (
-              "FALSIFIED" if total_severity > 0.7 else
-              "SUSPECT" if total_severity > 0.4 else
-              "SURVIVED_PRELIMINARY" if all_findings else
-              "UNTESTED"
-          ),'''
-          new = '''        "verdict": (
-              "FALSIFIED" if has_direct_contradiction else
-              "UNVERIFIED" if has_no_predictions else
-              "SUSPECT" if total_severity > 0.4 else
-              "SURVIVED_PRELIMINARY" if all_findings else
-              "UNTESTED"
-          ),'''
-          if old not in text:
+          import re
+          pattern = r'        "verdict": \\(\\s*"FALSIFIED" if total_severity > 0\\.7 else\\s*"SUSPECT" if total_severity > 0\\.4 else\\s*"SURVIVED_PRELIMINARY" if all_findings else\\s*"UNTESTED"\\s*\\),'
+          new_verdict = "\\n".join([
+              '        "verdict": (',
+              '            "FALSIFIED" if has_direct_contradiction else',
+              '            "UNVERIFIED" if has_no_predictions else',
+              '            "SUSPECT" if total_severity > 0.4 else',
+              '            "SURVIVED_PRELIMINARY" if all_findings else',
+              '            "UNTESTED"',
+              '        ),',
+          ])
+          text, replacements = re.subn(pattern, lambda _: new_verdict, text, count=1)
+          if replacements != 1:
               raise SystemExit("FAIL: expected verdict expression not found; source drift requires review")
-          text = text.replace(old, new, 1)
           source.write_text(text, encoding="utf-8")
           print("PASS: isolated patch separates no-prediction uncertainty from falsification.")
 
