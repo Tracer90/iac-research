@@ -64,10 +64,9 @@ Observed repository layout on `main`:
 - No root `README.md`, `pyproject.toml`, `requirements.txt`, or `.github` directory was found in the inspected root listing. This does not prove that no tests exist inside the ZIP.
 - Existing Actions history showed six successful/cancelled GitHub Pages deployment runs from 2026-07-15; these are site-deployment runs, not IAC code tests.
 
-A separate branch, `setup/reproducible-iac-ci`, has been created. It contains:
-- `.github/workflows/iac-reproducibility.yml`: a proposed workflow to validate ZIP integrity, reject unsafe archive paths/symlinks, safely extract the archive, compile Python sources, and run discovered pytest-style tests.
-- This workflow has **not yet been observed running**. The GitHub connector can read/write repository files and branches but does not expose a direct arbitrary-terminal command or workflow-dispatch action in the tools inspected. No run appeared for the branch during this audit.
-- No merge into `main` has been performed.
+A separate branch, `setup/reproducible-iac-ci`, was used to introduce `.github/workflows/iac-reproducibility.yml`. The workflow was subsequently integrated into `main` and has run on GitHub-hosted runners. It validates ZIP integrity, rejects unsafe archive paths/symlinks, safely extracts the archive, compiles Python sources, checks project-local imports, performs a bounded startup probe, and runs regression contracts. The current connector still does not expose arbitrary local terminal access; the GitHub-hosted runner is the execution environment.
+- The initial audit and follow-up runs are linked in Sections 8–15.
+- The current Cognitive Filter verdict correction is isolated on branch `fix/cognitive-filter-verdicts` and proposed in [PR #2](https://github.com/Tracer90/iac-research/pull/2). It has not been merged into `main`.
 
 ## 6. Next reproducible steps
 
