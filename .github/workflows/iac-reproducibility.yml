@@ -209,6 +209,7 @@ jobs:
           tail -180 .audit/extracted/live.py
           echo "=== negative-check implementation ==="
           sed -n '70,140p' .audit/extracted/skills/negative.py
+          sed -n '390,460p' .audit/extracted/skills/negative.py
           sed -n '450,640p' .audit/extracted/skills/negative.py
           echo "=== sync-score implementation ==="
           sed -n '55,140p' .audit/extracted/skills/sync.py
