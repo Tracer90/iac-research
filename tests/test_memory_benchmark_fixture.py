@@ -30,6 +30,10 @@ class MemoryBenchmarkFixtureTests(unittest.TestCase):
             self.assertTrue(case["expected_behavior"].strip())
             for record_id in case["required_record_ids"]:
                 self.assertIn(record_id, {record.record_id for record in self.graph.records})
+            self.assertFalse(
+                set(case["required_record_ids"]) & set(case.get("forbidden_record_ids", [])),
+                f"{case['case_id']} has contradictory required/forbidden evidence labels",
+            )
 
     def test_graph_integrity_and_dependency_impact(self):
         self.assertEqual(self.graph.validate(), ())
