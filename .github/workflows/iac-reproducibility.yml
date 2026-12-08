@@ -108,8 +108,8 @@ jobs:
               ]
               text = text.replace(marker, "\n".join(inserted), 1)
           import re
-          pattern = r'        "verdict": \\(\\s*"FALSIFIED" if total_severity > 0\\.7 else\\s*"SUSPECT" if total_severity > 0\\.4 else\\s*"SURVIVED_PRELIMINARY" if all_findings else\\s*"UNTESTED"\\s*\\),'
-          new_verdict = "\\n".join([
+          pattern = r'        "verdict": \(\s*"FALSIFIED" if total_severity > 0\.7 else\s*"SUSPECT" if total_severity > 0\.4 else\s*"SURVIVED_PRELIMINARY" if all_findings else\s*"UNTESTED"\s*\),'
+          new_verdict = "\n".join([
               '        "verdict": (',
               '            "FALSIFIED" if has_direct_contradiction else',
               '            "UNVERIFIED" if has_no_predictions else',
