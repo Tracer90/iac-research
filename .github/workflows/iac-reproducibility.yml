@@ -127,21 +127,38 @@ jobs:
           source.write_text(text, encoding="utf-8")
           print("PASS: isolated patch separates no-prediction uncertainty from falsification.")
 
-          # Rebuild only after the regression tests pass; preserve all ZIP metadata.
+          # Quarantine an orphan class module: no other Python file references it,
+          # it defines no tool_* functions, and its three imported core classes do not exist.
+          orphan = Path(".audit/extracted/skills/presentation_engine.py")
+          if orphan.exists():
+              legacy = Path(".audit/extracted/legacy/presentation_engine.py.disabled")
+              legacy.parent.mkdir(parents=True, exist_ok=True)
+              orphan.replace(legacy)
+              print("PASS: quarantined unreferenced presentation_engine module outside the auto-loader.")
+
+          # Rebuild only after regression tests pass; preserve existing archive entries.
           original = Path("axis_of_transition/iac_core_v8.zip")
           rebuilt = Path(".audit/iac_core_v8.patched.zip")
           with zipfile.ZipFile(original, "r") as src, zipfile.ZipFile(rebuilt, "w") as dst:
               for info in src.infolist():
                   name = info.filename
+                  if name == "skills/presentation_engine.py":
+                      dst.writestr("legacy/presentation_engine.py.disabled", src.read(name))
+                      continue
                   payload = text.encode("utf-8") if name == "skills/negative.py" else src.read(name)
                   dst.writestr(info, payload)
           with zipfile.ZipFile(rebuilt) as zf:
               bad = zf.testzip()
               if bad:
                   raise SystemExit(f"FAIL: rebuilt archive corrupt at {bad}")
+              names = set(zf.namelist())
               patched = zf.read("skills/negative.py").decode("utf-8")
               if "has_direct_contradiction = any(" not in patched:
                   raise SystemExit("FAIL: rebuilt ZIP does not contain patched source")
+              if "skills/presentation_engine.py" in names:
+                  raise SystemExit("FAIL: orphan presentation engine still resides in auto-loader")
+              if "legacy/presentation_engine.py.disabled" not in names:
+                  raise SystemExit("FAIL: quarantined legacy source was not preserved")
           print(f"PASS: rebuilt ZIP with {len(zipfile.ZipFile(rebuilt).infolist())} entries.")
           PY
 
@@ -275,7 +292,11 @@ jobs:
         run: |
           set -euo pipefail
           echo "=== skills/presentation_engine.py ==="
-          sed -n '1,260p' .audit/extracted/skills/presentation_engine.py
+          if test -f .audit/extracted/skills/presentation_engine.py; then
+            sed -n '1,260p' .audit/extracted/skills/presentation_engine.py
+          else
+            echo "Quarantined from the skills auto-loader; preserved as legacy/presentation_engine.py.disabled."
+          fi
           echo "=== skills/__init__.py ==="
           sed -n '1,220p' .audit/extracted/skills/__init__.py
           echo "=== live.py CLI / startup tail ==="
@@ -291,7 +312,11 @@ jobs:
           echo "=== references to the legacy presentation engine / missing classes ==="
           grep -RInE 'presentation_engine|PresentationEngine|StructureClassifier|StatisticalVerifier|SomaticPracticesEngine' .audit/extracted --include='*.py' || true
           echo "=== active tool functions in presentation engine ==="
-          grep -nE '^(class |def tool_|async def tool_)' .audit/extracted/skills/presentation_engine.py || true
+          if test -f .audit/extracted/skills/presentation_engine.py; then
+            grep -nE '^(class |def tool_|async def tool_)' .audit/extracted/skills/presentation_engine.py || true
+          else
+            echo "No active presentation_engine module remains in the skills loader."
+          fi
 
 
       - name: Safe startup probe
