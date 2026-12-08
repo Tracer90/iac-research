@@ -220,6 +220,38 @@ jobs:
           cd .audit/extracted
           timeout 30s python live.py --probe
 
+
+      - name: Runtime registry and pure-function smoke tests
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .audit/extracted
+          python - <<'PY'
+          import inspect
+          import skills
+
+          loaded = {item["module"] for item in skills.LOAD_REPORT["loaded"]}
+          failed = {item["module"]: item["reason"] for item in skills.LOAD_REPORT["failed"]}
+          print(f"Loaded modules: {len(loaded)}; failed modules: {len(failed)}; registered tools: {skills.LOAD_REPORT['total_tools']}")
+          print("Failed module list:")
+          for name, reason in sorted(failed.items()):
+              print(f"  {name}: {reason}")
+          critical = {"sync", "negative", "structure_classifier", "statistical_verifier"}
+          missing = critical - loaded
+          if missing:
+              raise SystemExit(f"FAIL: critical modules failed to load: {sorted(missing)}")
+          fn = skills.REGISTRY.get("structure_classify")
+          if fn is None:
+              raise SystemExit("FAIL: structure_classify tool is not registered")
+          sample = "Step 1: inspect the input. Step 2: verify the result."
+          result = fn(sample)
+          if not isinstance(result, str) or not result.strip():
+              raise SystemExit("FAIL: structure classifier returned an empty/non-string result")
+          print(f"PASS: structure_classify({inspect.signature(fn)}) returned a non-empty result.")
+          print("Result preview:", result[:300])
+          PY
+
       - name: State audit limitations
         if: always()
         run: |
