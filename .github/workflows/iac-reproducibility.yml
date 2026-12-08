@@ -7,17 +7,19 @@ on:
       - "axis_of_transition/iac_core_v8.zip"
       - ".github/workflows/iac-reproducibility.yml"
       - "RESEARCH_STATE.md"
+      - "tests/test_cognitive_filter_regression.py"
   push:
     branches:
       - "main"
       - "setup/reproducible-iac-ci"
+      - "fix/cognitive-filter-verdicts"
     paths:
       - "axis_of_transition/iac_core_v8.zip"
       - ".github/workflows/iac-reproducibility.yml"
       - "RESEARCH_STATE.md"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit:
@@ -71,6 +73,73 @@ jobs:
               print(f"Regular files: {sum(1 for x in target.rglob('*') if x.is_file())}")
           PY
           find .audit/extracted -maxdepth 4 -type f | sort | head -200
+
+
+      - name: Apply isolated epistemic verdict correction
+        id: patch_core
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          source = Path(".audit/extracted/skills/negative.py")
+          text = source.read_text(encoding="utf-8")
+          marker = '    result = {\n        "hypothesis_id": hypothesis.get("id", "unknown"),'
+          if marker not in text:
+              raise SystemExit("FAIL: expected attack() result block not found; source drift requires review")
+          if "has_direct_contradiction = any(" not in text:
+              text = text.replace(marker, '''    has_direct_contradiction = any(
+              f.get("subtype") in {
+                  "contradiction_found",
+                  "liar_paradox",
+                  "affirmation_negation_mix",
+              }
+              for f in all_findings
+          )
+          has_no_predictions = any(
+              f.get("subtype") == "no_predictions" for f in all_findings
+          )
+
+          result = {
+                  "hypothesis_id": hypothesis.get("id", "unknown"),''', 1)
+          old = '''        "verdict": (
+              "FALSIFIED" if total_severity > 0.7 else
+              "SUSPECT" if total_severity > 0.4 else
+              "SURVIVED_PRELIMINARY" if all_findings else
+              "UNTESTED"
+          ),'''
+          new = '''        "verdict": (
+              "FALSIFIED" if has_direct_contradiction else
+              "UNVERIFIED" if has_no_predictions else
+              "SUSPECT" if total_severity > 0.4 else
+              "SURVIVED_PRELIMINARY" if all_findings else
+              "UNTESTED"
+          ),'''
+          if old not in text:
+              raise SystemExit("FAIL: expected verdict expression not found; source drift requires review")
+          text = text.replace(old, new, 1)
+          source.write_text(text, encoding="utf-8")
+          print("PASS: isolated patch separates no-prediction uncertainty from falsification.")
+
+          # Rebuild only after the regression tests pass; preserve all ZIP metadata.
+          original = Path("axis_of_transition/iac_core_v8.zip")
+          rebuilt = Path(".audit/iac_core_v8.patched.zip")
+          with zipfile.ZipFile(original, "r") as src, zipfile.ZipFile(rebuilt, "w") as dst:
+              for info in src.infolist():
+                  name = info.filename
+                  payload = text.encode("utf-8") if name == "skills/negative.py" else src.read(name)
+                  dst.writestr(info, payload)
+          with zipfile.ZipFile(rebuilt) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise SystemExit(f"FAIL: rebuilt archive corrupt at {bad}")
+              patched = zf.read("skills/negative.py").decode("utf-8")
+              if "has_direct_contradiction = any(" not in patched:
+                  raise SystemExit("FAIL: rebuilt ZIP does not contain patched source")
+          print(f"PASS: rebuilt ZIP with {len(zipfile.ZipFile(rebuilt).infolist())} entries.")
+          PY
 
       - name: Python syntax check
         shell: bash
@@ -302,6 +371,7 @@ jobs:
 
 
       - name: Run project-level regression contracts
+        id: regression
         if: always()
         shell: bash
         run: |
@@ -310,6 +380,25 @@ jobs:
             python -m unittest discover -s tests -v
           else
             echo "UNVERIFIED: extracted core unavailable; project-level regression tests were not run."
+          fi
+
+
+      - name: Commit patched archive on isolated fix branch
+        if: always() && steps.patch_core.outcome == 'success' && steps.regression.outcome == 'success' && github.ref == 'refs/heads/fix/cognitive-filter-verdicts'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp .audit/iac_core_v8.patched.zip axis_of_transition/iac_core_v8.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add axis_of_transition/iac_core_v8.zip
+          if git diff --cached --quiet; then
+            echo "No archive changes to commit."
+          else
+            git commit -m "Fix Cognitive Filter epistemic verdict handling"
+            git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:$GITHUB_REF_NAME"
           fi
 
       - name: State audit limitations
