@@ -7,11 +7,13 @@ on:
       - "tests/test_memory_evidence_graph.py"
       - "tests/test_memory_store.py"
       - "tests/fixtures/poincare_memory_graph.json"
+      - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   push:
     branches:
       - "main"
       - "feat/provenance-memory-prototype"
+      - "experiment/memory-retrieval-abcs"
     paths:
       - "memory/**"
       - "tests/test_memory_evidence_graph.py"
