@@ -130,3 +130,31 @@ The overall workflow remains **failed by design** because the static import audi
 ## 14. Immediate blocker
 
 The ZIP is available in GitHub. A real GitHub Actions runner executed the first audit: [run 47999838113](https://github.com/Tracer90/iac-research/actions/runs/47999838113). ZIP integrity passed; 41 archive entries / 41 files; 35 Python files passed syntax compilation; no pytest-style test files were found, so pytest execution is **UNVERIFIED**. The latest audit run [48000582253](https://github.com/Tracer90/iac-research/actions/runs/48000582253) includes a bounded safe startup probe, module registry check, and smoke calls; see Sections 8–10.
+
+
+## 15. Cognitive Filter correction — isolated branch, 2026-12-08
+
+A minimal source correction has been applied to the archived core on branch `fix/cognitive-filter-verdicts`; it has **not** been merged to `main`.
+
+Observed failure before correction:
+- `negative_check` always constructs `falsifiable_predictions=[]`.
+- `_empirical_attack` converted missing predictions into severity 1.0.
+- `attack()` mapped any mean severity above 0.7 to `FALSIFIED`.
+- This made a factual claim, an obviously false claim, a subjective preference, a metaphor, and explicit uncertainty all return the same `FALSIFIED` verdict without evidence.
+
+Correction tested in the isolated CI runner:
+- Directly detected contradiction markers (`contradiction_found`, `liar_paradox`, `affirmation_negation_mix`) retain `FALSIFIED`.
+- If there are no falsifiable predictions and no direct contradiction marker, verdict is `UNVERIFIED`.
+- Other heuristic-only high-severity results become `SUSPECT`, not automatic falsification.
+- The original `axis_of_transition/iac_core_v8.zip` was rebuilt with the changed `skills/negative.py` and committed to the isolated branch by CI after regression tests passed.
+
+Verification:
+- [CI run 48001536790](https://github.com/Tracer90/iac-research/actions/runs/48001536790): ZIP extraction/rebuild and syntax check passed; **9/9 unittest regression contracts passed** against the patched extracted core; the corrected ZIP was committed to `fix/cognitive-filter-verdicts`.
+- The overall workflow remains failed because of a separate unresolved static import in `skills/presentation_engine.py` (`core.structure_classifier`, `core.statistical_verifier`, `core.somatic`). Runtime module loading also reports missing optional dependencies `telegram` and `ffmpeg`. Do not hide these failures or conflate them with the passing Cognitive Filter regression contracts.
+- This is a narrow correction to verdict semantics, not evidence that the Cognitive Filter is generally accurate. In particular, a false claim without a verifier/evidence is correctly marked `UNVERIFIED`, not magically detected as false. External verification, contradiction-source provenance, context, and duplicate-source tests remain to be built.
+
+Next:
+1. Inspect the PR diff and merge only after reviewing the archive/workflow changes.
+2. Decide whether `presentation_engine.py` is active functionality or stale orphan code; repair or quarantine it only after confirming intended imports and API contracts.
+3. Add source-grounded cases for supported and contradicted claims, source provenance, context mismatch, duplicate-source illusion, malformed/truncated input, and abstention.
+4. Only then run a controlled load test and report per-case false positives, false negatives, abstention rate, and runtime.
