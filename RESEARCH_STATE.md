@@ -309,4 +309,4 @@ The hash chain detects an edited event when the existing chain/head is trusted. 
 
 ### Verification status
 - Implementation and tests are committed to the feature branch.
-- CI is **PENDING** for this extension; do not report persistence tests as passing until the workflow run completes.
+- CI verification: **PASS** in [memory workflow run 48005089611](https://github.com/Tracer90/iac-research/actions/runs/48005089611): syntax compilation, all 12 memory contract tests (7 graph + 5 persistence), and the Poincaré fixture validation passed. The repository archive audit also passed in [run 48005089694](https://github.com/Tracer90/iac-research/actions/runs/48005089694). These are implementation-contract results, not evidence of improved semantic memory or factual accuracy.
