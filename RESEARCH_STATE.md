@@ -383,3 +383,22 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+## 25. Research diary: attention and multiscale thought — 2026-12-09
+
+A new append-only diary entry was prepared in `research/diary/2026-12-09-attention-multiscale.md` and is linked to this project state.
+
+Core user-reported practice: prolonged observation of architecture, people, birds, and other objects; changing focus/defocusing; magnification and optical distortion; compressing and expanding thoughts.
+
+Working loop: **whole → details → patterns → abstraction → return to whole → validation**.
+
+Candidate IAC invariant: compression must preserve meaningful distinctions; expansion must not turn hypotheses into facts. Candidate application: test whether proposed patterns survive changes in scale, context, and observation method.
+
+Related open hypotheses: perceived recurring three-based periods (not evidence of a universal law); nested agents and collective/environmental feedback (useful as a systems metaphor, cosmic-mind interpretation remains speculative); attention and small rituals as possible cues for returning to observation and verification.
+
+Self-application requirement: preserve the user's original observation, compress and expand it, seek counterexamples, then compare the result against the original. Watch for familiar-framework bias, loss of nuance, unsupported associations, and redundant questions.
+
+Epistemic status: the user's account is recorded as reported; the generalization into an IAC method is a design hypothesis. No benchmark or performance improvement is claimed.
+
+Next: create scale-shift examples and negative controls; compare single-pass compression against the multiscale loop using fixed criteria for meaning preservation, unsupported additions, and counterexample handling.
