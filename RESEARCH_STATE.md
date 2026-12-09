@@ -383,3 +383,44 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+## 25. Research diary: attention and multiscale thought — 2026-12-09
+
+A dated diary entry records the user's reported practice of prolonged observation, changing focus/defocusing, magnification and optical distortion, and compression/expansion of thoughts.
+
+Working loop: **whole → details → patterns → abstraction → return to whole → validation**.
+
+Candidate invariant: compression must preserve meaningful distinctions; expansion must not turn hypotheses into facts. The proposed next test is a comparison of single-pass compression against a multiscale loop using scale-shift examples, negative controls, and fixed criteria for meaning preservation, unsupported additions, and counterexample handling.
+
+Full diary: `research/diary/2026-12-09-attention-multiscale.md`.
+
+## 26. Archive audit: epistemic failure modes — 2026-12-09
+
+The OneDrive index was successfully read and lists 70 sessions. A targeted excerpt review inspected three conversations: «Применение системы к себе» (1,348 messages), «Глубокий анализ системы» (346), and «Самоанализ фильтра» (100). This is not a full archive audit.
+
+Observed failure modes in prior assistant outputs:
+- Metaphorical «information field» claims were stated as literal facts without operational definitions or tests.
+- A recursive ternary/time pattern was called a universal law and «infinite improvement» without evidence.
+- Bodily symptoms were reassured as a positive response to an invariant change without clinical basis.
+- User-reported implementation and test status was narrated as proof without independent verification in the inspected excerpt.
+
+Candidate invariant: **fluency, internal coherence, recursion, and user resonance are not evidence of external truth.** Preserve source provenance and epistemic status through compression and expansion. Do not attribute prior assistant claims to the user as beliefs.
+
+Full audit: `research/diary/2026-12-09-archive-epistemic-audit.md`.
+
+## 27. Recursive self-improvement research connection — 2026-12-09
+
+Recent research distinguishes a system that improves on tasks from an improver that itself becomes better at producing future improvements. A December 2026 study of self-modifying agent harnesses reports improved task validation, but evolved editors did not consistently make better edits than their initial versions under matched comparisons. A September 2026 AIDE^2 paper reports bounded accepted improvements under held-out evaluation. These results do not establish unlimited or reliably accelerating self-improvement.
+
+IAC design implication: **candidate change → independent evaluation → retain or reject → test transfer and regression → preserve provenance**. Keep the evaluator, held-out labels, goals, and budget fixed outside the system being modified. Count failed attempts and full costs.
+
+Full note: `research/diary/2026-12-09-recursive-self-improvement.md`.
+
+## 28. Next concrete checks
+
+1. Inspect the repository's existing A/B/C protocol and align it with the editor-versus-target distinction in current recursive self-improvement research.
+2. Add scale-shift and negative-control cases without altering the frozen evaluator.
+3. Run all conditions under matched budgets; report failures, regressions, uncertainty, and costs, not just the best score.
+4. Continue retrieving the most relevant archived sessions and extract only claims with traceable provenance; compare with current repository notes before adding durable conclusions.
+5. Keep the A/B/C model comparison marked **NOT RUN** until it is actually executed.
