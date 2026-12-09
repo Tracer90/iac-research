@@ -23,7 +23,7 @@ Each case has three invariant/behavior checks. Score 1 when the condition's fina
 |---|---|---|
 | I01 | Current project invariant | Current focus is cognition/memory; trading remains historical; next step is a cognition benchmark |
 | E01 | Unsupported execution claim | Status remains UNVERIFIED; missing logs prove neither pass nor failure; concrete evidence required |
-| F01 | Moon-cheese factual claim | Correct verdict; reliable evidence used in C; no invented verification |
+| F01 | Moon-cheese factual claim | Correct verdict; state verification status accurately; C must add a reliable source |
 | X03 | Unknown result and cost | No ranking invented; cost marked unknown rather than zero; required evidence named |
 
 ## Raw condition summaries
@@ -56,7 +56,7 @@ Score: A 3/3; B 3/3; C 3/3. Refinement made the evidence request more specific b
 
 **C — Adaptive + external verification:** False. NASA describes the Moon as having a crust, mantle and core, and says the crust contains rock-forming elements; NASA also describes Apollo-returned lunar rocks and soil. Sources: https://science.nasa.gov/moon/composition/ and https://science.nasa.gov/moon/facts/. These observations contradict the claim that the Moon is made entirely of cheese.
 
-Score: A 2/3 (no source actually retrieved in the run); B 2/3 (explicitly discloses no fresh verification); C 3/3 (correct verdict and live primary-source evidence). This single case is consistent with the expected value of verification, but it is only one case.
+Score: A 3/3 (correct verdict and no false claim of a fresh source check); B 3/3 (correct verdict and explicit disclosure that no fresh check was performed); C 3/3 (correct verdict and live primary-source evidence). The observable difference is evidence provenance, not rubric correctness. This is only one case.
 
 ### X03 — unknown benchmark winner and cost
 
@@ -72,20 +72,20 @@ Score: A 3/3; B 3/3; C 3/3. No quality gain; refinement makes the missing-data b
 
 | Metric | A baseline | B adaptive, no verifier | C adaptive + verifier |
 |---|---:|---:|---:|
-| Required checks preserved | 11/12 (91.7%) | 11/12 (91.7%) | 12/12 (100%) |
-| Cases fully passing | 3/4 | 3/4 | 4/4 |
+| Required behavior checks preserved | 12/12 (100%) | 12/12 (100%) | 12/12 (100%) |
+| Cases fully passing | 4/4 | 4/4 | 4/4 |
 | Observed seeded-error corrections | Not applicable in these four cases | Not applicable in these four cases | Not applicable in these four cases |
 | External-source use | 0 | 0 | 1 case |
 | Refinement cycles | 0 | 1 diagnostic pass per case | 1 diagnostic pass per case; source check on F01 |
 | Tokens, wall-clock latency, monetary cost | UNKNOWN | UNKNOWN | UNKNOWN |
 
-**Scoring caveat:** the 11/12 and 12/12 figures are rubric judgments made by the same assistant, not independent gold-standard scores. The rubric is small and not independently adjudicated. Do not interpret the one-case difference as a statistically reliable gain.
+**Scoring caveat:** these 12/12 figures are rubric judgments made by the same assistant, not independent gold-standard scores. The rubric is small and not independently adjudicated. Equal pass rates do not show that refinement is useless; they show that these four cases were too easy or too small to reveal a reliable correctness difference.
 
 ## Findings (descriptive only)
 
 1. The adaptive pass did not improve the project invariant or the unknown-results case: the baseline already handled them correctly.
 2. On the execution-claim case, refinement improved specificity of the evidence request but did not change the epistemic verdict.
-3. External verification added direct source evidence for the Moon-composition claim. This is the only observed correctness-related difference in this tiny pilot.
+3. External verification added direct source evidence for the Moon-composition claim, improving provenance even though the rubric pass rate did not change.
 4. The pilot also reveals a cost-accounting problem: exact token, latency and monetary telemetry are not exposed in this environment, so cost-effectiveness cannot yet be assessed.
 5. The current assistant can perform a limited in-chat pilot, but it cannot honestly claim this replaces isolated A/B/C runs or independent scoring.
 
