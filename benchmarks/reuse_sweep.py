@@ -88,10 +88,6 @@ def check_dependency_invalidation() -> dict:
             "stale_downstream_result_reused": changed[1] == first[1],
             "pass": changed[1] != first[1]}
 
-if __name__ == "__main__":
-    for p in (0, 25, 50, 90):
-        print(run_case(2000, p))
-    print({"dependency_invalidation": check_dependency_invalidation()})
 
 
 @dataclass
@@ -219,3 +215,11 @@ def randomized_dag_stress(seed: int = 20261210, cases: int = 1000) -> dict:
     return {"pass": True, "seed": seed, "cases": cases,
             "cache_hits": hits, "computed_nodes": evaluations,
             "note": "Unknown provenance bypasses cache; outputs match full recomputation."}
+
+
+if __name__ == "__main__":
+    for p in (0, 25, 50, 90):
+        print(run_case(2000, p))
+    print({"dependency_invalidation": check_dependency_invalidation()})
+    print({"multilevel_invalidation": check_multilevel_invalidation()})
+    print({"randomized_dag_stress": randomized_dag_stress()})
