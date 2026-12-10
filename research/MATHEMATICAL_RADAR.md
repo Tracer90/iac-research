@@ -136,3 +136,37 @@ The cache key includes the exact immutable input, the actual context value, cont
 ### Next falsifiable step
 
 Scale the workload to many distinct tasks with controlled repetition rates (0%, 25%, 50%, 90%), measure repeated runs and medians, include memory overhead and invalidation cases, and verify exact output equivalence. Then test a small dependency-DAG workload. Only after that should the method be tested on held-out IAC tasks with an independent oracle.
+
+
+## Controlled safe-reuse sweep — 2026-12-10
+
+Added `benchmarks/reuse_sweep.py` and `tests/test_reuse_sweep.py` to test controlled repeat rates and a small dependency-DAG invalidation case.
+
+### Local results (synthetic deterministic workload)
+
+Run configuration: 2,000 calls per repeat-rate condition; 7 timing repetitions; report median wall time. Outputs were exactly equal to baseline in all four conditions.
+
+| Requested repeated-call share | Baseline executions | Reuse executions | Cache hits | Execution reduction | Baseline median | Reuse median |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0% | 2,000 | 2,000 | 0 | 0% | 3.834 ms | 4.897 ms |
+| 25% | 2,000 | 1,500 | 500 | 25% | 3.783 ms | 3.606 ms |
+| 50% | 2,000 | 1,000 | 1,000 | 50% | 3.792 ms | 2.515 ms |
+| 90% | 2,000 | 200 | 1,800 | 90% | 3.470 ms | 0.969 ms |
+
+These timing values are one local run and are environment-sensitive. At 0% repetition, reuse was slower in this sample, consistent with cache lookup/management overhead when there is no repeated work. The shallow cache-size estimate is emitted by the benchmark but excludes recursively referenced object storage and allocator overhead, so it is not a full memory measurement.
+
+### Dependency invalidation check
+
+A toy dependency graph computes `source -> doubled value -> derived value`. Changing source 10 to 11 changed output from (20, 23) to (22, 25); the downstream result was not reused. This validates only the explicitly coded key/dependency scheme, not arbitrary graph mutation or distributed cache invalidation.
+
+### Test status and limitations
+
+- 4 tests passed locally, 0 failures/errors.
+- Tests cover controlled hit counts, changed-source invalidation, near-match rejection, and context/algorithm version separation.
+- These files were executed locally in the working environment. No GitHub Actions run or checkout-based CI result is claimed.
+- The generator's requested repeat share describes the construction of this synthetic workload, not real-world IAC task statistics.
+- This remains a deterministic toy microbenchmark. It does not show that caching natural-language reasoning steps is safe, that semantic equivalence can be recognized reliably, or that IAC reasoning quality improves.
+
+### Next experiment
+
+Before applying this to reasoning, test dependency invalidation with multi-level DAGs, mutation of intermediate nodes, missing/unknown provenance, and explicit cache-key collision attempts. Then use held-out tasks with a separate oracle and report correctness regressions as well as compute/time savings.
