@@ -19,6 +19,7 @@ on:
       - "tests/test_provenance_completeness_gate.py"
       - "tests/test_hidden_dependency_probes.py"
       - "tests/test_dependency_probe_coverage.py"
+      - "tests/test_dependency_probe_masking.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   push:
@@ -107,3 +108,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_dependency_probe_coverage.py' -v
       - name: Emit deterministic probe coverage results
         run: python benchmarks/dependency_probe_coverage.py
+      - name: Test masking and nonzero-baseline blind spots
+        run: python -m unittest discover -s tests -p 'test_dependency_probe_masking.py' -v
+      - name: Emit bounded masking diagnostic
+        run: python benchmarks/dependency_probe_masking.py
