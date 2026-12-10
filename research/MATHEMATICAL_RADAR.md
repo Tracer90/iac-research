@@ -320,3 +320,30 @@ The exact source files were written to a temporary local directory and executed 
 This result is expected by construction: (y) is guaranteed to affect the output and is deliberately omitted from the cache key. The sweep checks that the regression harness remains sensitive across multiple graph depths; it does **not** estimate real-world failure probability, validate automatic dependency discovery, or demonstrate improved LLM/IAC reasoning. The repository test module has been committed but has not yet been executed by GitHub Actions or a direct checkout in this run. Keep local temporary-directory test results distinct from CI status.
 
 Next: test less-controlled DAGs where dependency edges are hidden at randomly selected internal nodes, include inputs that occasionally mask errors, and separately measure stale reuse, detectable mismatches, false negatives, and fail-closed correctness. Only after that should the experiment move to held-out IAC tasks with independent answer oracles.
+
+
+## Seeded randomized hidden-edge sweep — 2026-12-10
+
+Added `benchmarks/randomized_edge_faults.py` and `tests/test_randomized_edge_faults.py`. This expands the depth sweep to varied DAG shapes and deliberately includes cases where a changed dependency is mathematically masked.
+
+- Seed: `20261210`; cases: 1,000; graph sizes: 5–20 nodes.
+- In each case, a selected internal node has a cache key that deliberately omits one real parent input.
+- The changed input is held out of the faulty key; downstream nodes use exact parent values.
+- The node operation is addition or multiplication. For a subset of multiplication cases, the other parent is zero, so the omitted input does not affect that node's output.
+- The full recomputation is used as the independent oracle; unknown dependency completeness uses fail-closed recomputation.
+
+### Local execution
+Executed the exact source files in a temporary local directory with Python's standard-library unittest runner:
+- 4 tests passed across the two newly added experiments.
+- 1,000/1,000 target cache hits occurred by construction.
+- 869 cases produced wrong reused output; full recomputation detected all 869/869.
+- 131/1,000 cache hits were mathematically masked and did not change the output.
+- 1,000/1,000 fail-closed outputs matched full recomputation.
+
+### What changed in the interpretation
+This demonstrates why a cache hit is not itself an error: some incomplete keys produce no output change for a particular input. Conversely, observing no output mismatch on one case does not prove that the dependency metadata is complete. Detection is 100% only among wrong outputs in this deliberately constructed generator; it is not evidence that an oracle can detect all errors in natural-language reasoning.
+
+### Execution boundary
+The local unittest command ran the two newly authored experiment test modules in a temporary directory, not the complete GitHub repository checkout. The new files and research note are committed to the branch; no GitHub Actions run or CI status check has been confirmed for the latest head. Keep that distinction explicit.
+
+Next research step: compare multiple cache policies under the same randomized cases (exact dependency key, intentionally incomplete key, and fail-closed recomputation), then design a small held-out set of IAC tasks with independent expected answers and explicit scoring for stale reuse, unnecessary recomputation, and answer correctness.
