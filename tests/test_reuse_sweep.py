@@ -1,0 +1,34 @@
+import unittest
+from benchmarks.reuse_sweep import Cache, check_dependency_invalidation, run_case
+
+class ReuseSweepTests(unittest.TestCase):
+    def test_controlled_repetition_counts(self):
+        expected = {0: 200, 25: 150, 50: 100, 90: 20}
+        for pct, distinct in expected.items():
+            with self.subTest(pct=pct):
+                result = run_case(200, pct, repeats=2)
+                self.assertTrue(result["outputs_equal"])
+                self.assertEqual(result["reuse_executions"], distinct)
+                self.assertEqual(result["cache_hits"], 200 - distinct)
+
+    def test_changed_source_invalidates_downstream(self):
+        result = check_dependency_invalidation()
+        self.assertTrue(result["pass"])
+        self.assertFalse(result["stale_downstream_result_reused"])
+
+    def test_exact_key_does_not_reuse_near_match(self):
+        cache = Cache()
+        self.assertNotEqual(cache.run((1, 2, 3), 5), cache.run((1, 2, 4), 5))
+        self.assertEqual(cache.executions, 2)
+        self.assertEqual(cache.hits, 0)
+
+    def test_context_and_algorithm_versions_separate_entries(self):
+        cache = Cache()
+        x = (1, 2, 3)
+        cache.run(x, 5, "c1", "a1")
+        cache.run(x, 5, "c2", "a1")
+        cache.run(x, 5, "c2", "a2")
+        self.assertEqual(cache.executions, 3)
+
+if __name__ == "__main__":
+    unittest.main()
