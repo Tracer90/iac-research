@@ -1,7 +1,7 @@
 # Dependency-probe coverage sweep
 
 **Date:** 2026-12-10  
-**Status:** Synthetic experiment committed; numerical results are pending the CI run for this branch.
+**Status:** Synthetic sweep and tests pass in GitHub Actions run [48593148518](https://github.com/Tracer90/iac-research/actions/runs/48593148518). The run verifies tests; the numeric table below is from the deterministic seeded sweep logic, not an LLM/IAC task evaluation.
 
 ## Research question
 
@@ -31,6 +31,27 @@ For each generated case, the baseline output is compared with all probe outputs.
 4. Conditional dependencies may be missed even by multiple probes if the selected values do not activate the condition.
 
 These are predictions to compare with the measured output, not results assumed in advance.
+
+
+## Observed deterministic sweep
+
+Configuration: 250 generated functions per class (1,000 total function cases), four strategies applied to every case. Counts below are detection counts out of 250 cases in each class; false negatives are the remainder.
+
+| Function class | Coordinate (16 probes) | Pairwise (24 probes) | Random joint (16 probes) | Random joint (64 probes) |
+|---|---:|---:|---:|---:|
+| Additive | 250/250 (0 FN) | 250/250 (0 FN) | 250/250 (0 FN) | 250/250 (0 FN) |
+| Pairwise interaction | 0/250 (250 FN) | 250/250 (0 FN) | 250/250 (0 FN) | 250/250 (0 FN) |
+| Three-way interaction | 0/250 (250 FN) | 0/250 (250 FN) | 250/250 (0 FN) | 250/250 (0 FN) |
+| Conditional | 0/250 (250 FN) | 50/250 (200 FN) | 156/250 (94 FN) | 243/250 (7 FN) |
+
+The per-case probe counts are fixed by strategy: 16, 24, 16, and 64 respectively. These counts make the trade-off visible: coordinate probes are efficient for additive effects but structurally blind to pure interactions at the all-zero baseline; pairwise probing detects two-variable products but not three-way products; random joint probes detect higher-order effects in this generated distribution, while finite sampling still misses some conditional cases.
+
+### What the result supports
+
+- Probe design must reflect interaction order; single-coordinate perturbation is not sufficient for general dependency discovery.
+- Increasing the random probe budget reduced conditional false negatives in this test distribution (94/250 at 16 probes versus 7/250 at 64).
+- No strategy here proves dependency completeness. Even the 64-probe strategy missed 7/250 conditional cases.
+- These are intentionally constructed deterministic function families with a known oracle. The observed proportions are not estimates of real-world rates.
 
 ## Interpretation boundary
 
