@@ -375,3 +375,24 @@ The two new tests passed when the exact authored source was executed locally. Th
 Updated `.github/workflows/memory-architecture.yml` to add a dedicated `cache-reuse-experiments` job. It explicitly runs the five focused suites: safe reuse, reuse sweep, dependency omission depth, randomized hidden edges, and cache policy comparison. Added those test paths to both pull-request and push path filters so test-only edits can trigger validation.
 
 This corrects an evidence gap: previously, the existing workflow's benchmark path filter could trigger a workflow that only ran memory-contract tests, leaving the cache-reuse regression tests unexecuted. The workflow file has been committed to the research branch, but the latest head still has no observed GitHub Actions run in this session. Treat the wiring as committed, not yet CI-verified.
+
+
+## CI confirmation and provenance-completeness gate — 2026-12-10
+
+### CI evidence correction
+
+GitHub Actions run [48557389436](https://github.com/Tracer90/iac-research/actions/runs/48557389436) completed successfully on head `db4e77926ff92cd0184f81c1d543f390b5cbbf60`. The `cache-reuse-experiments` job explicitly completed all five cache-reuse test steps successfully, including the policy comparison. This supersedes earlier entries above saying that no current-head CI run had been observed. The workflow run confirms the tests then present; it does not cover the new provenance-completeness gate added below.
+
+### New experiment: provenance completeness is a separate trust boundary
+
+Added `benchmarks/provenance_completeness_gate.py` and `tests/test_provenance_completeness_gate.py`.
+
+The test uses the deterministic function `f(x,y)=10x+y`. It distinguishes four provenance statuses: `VERIFIED_COMPLETE`, `UNKNOWN`, `INCOMPLETE`, and `UNVERIFIED_CLAIM`. For unknown/incomplete states, the conservative policy recomputes rather than reusing a result based on a partial key. For verified-complete state, an identical input may safely reuse its result. An explicit adversarial control falsely labels an x-only dependency declaration as complete; the gate then reuses a stale result. This is intentional: a gate cannot compensate for a false completeness certificate.
+
+**Hypothesis under test:** fail-closed reuse gating protects against unknown or explicitly incomplete provenance, provided the completeness certificate itself is trustworthy.
+
+**Not established:** automatic dependency discovery, reliability of a real completeness verifier, semantic equivalence of language tasks, or IAC reasoning improvement. The test is a boundary-condition demonstration over arithmetic only.
+
+### Current test status
+
+The existing CI run above is confirmed green for the five cache-reuse suites. The provenance-gate test was added after that run and is not yet covered by that result; the workflow was updated to include it and must run on the next branch event before claiming CI validation for this experiment.
