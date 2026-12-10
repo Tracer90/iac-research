@@ -19,20 +19,20 @@ def make_case(kind: str, seed: int) -> tuple[dict[str, int], tuple[str, ...], ca
     if kind == "additive":
         coeff = rng.choice((-3, -2, 1, 2, 3))
         def fn(v):
-            return 5 * v["a"] + coeff * v[hidden[0]]
+            return coeff * v[hidden[0]]
     elif kind == "pairwise":
         x, y = hidden
         def fn(v):
-            return 5 * v["a"] + v[x] * v[y]
+            return v[x] * v[y]
     elif kind == "threeway":
         x, y, z = hidden
         def fn(v):
-            return 5 * v["a"] + v[x] * v[y] * v[z]
+            return v[x] * v[y] * v[z]
     else:
         x, y = hidden
         tx, ty = target[x], target[y]
         def fn(v):
-            return 5 * v["a"] + (97 if v[x] == tx and v[y] == ty else 0)
+            return 97 if v[x] == tx and v[y] == ty else 0
     return baseline, hidden, fn
 
 
