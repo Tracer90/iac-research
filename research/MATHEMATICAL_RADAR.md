@@ -1,0 +1,101 @@
+# Mathematical Radar — Shroomy/IAC
+
+**Created:** 2026-12-10  
+**Status:** Research plan and hypotheses; no new IAC performance result is claimed.
+
+## Purpose
+
+Track recent mathematical and algorithmic results that may inform Shroomy/IAC. Prioritize matrix multiplication complexity, tensor decompositions, asymmetric algorithms, composition/reuse of computations, optimization, diffusion-style iterative refinement, and methods for preserving correctness under changing inputs.
+
+Use visualizations as a thinking aid. A visual resemblance is a source of hypotheses, not evidence that two systems share the same mechanism.
+
+## Evidence discipline
+
+For every research item, record separately:
+
+1. Exact claim and mathematical object.
+2. Primary source, version/date, theorem or algorithm identifier.
+3. Proof/artifact status: preprint, peer reviewed, formalized scope, independent reproduction.
+4. What was actually verified by IAC, including commands and artifacts.
+5. Practical assumptions and limits (asymptotic vs practical performance, arithmetic model, input domain).
+6. Potential transfer to IAC, explicitly labeled as a hypothesis.
+7. A falsifiable experiment and results, including negative results.
+
+Do not infer that a formalized subclaim validates an entire manuscript or adjacent claims. Do not treat repeated reporting of one source as independent corroboration.
+
+## Topic A — Matrix multiplication and tensor decomposition
+
+Matrix multiplication can be expressed as a bilinear map: C_ij = sum_k A_ik B_kj.
+
+Its structure can be represented by a tensor. Decompositions of that tensor correspond to algorithms built from linear combinations, scalar multiplications, and recombination. This gives a concrete example of changing a problem's representation to reveal a different computational scheme.
+
+The classical square-matrix algorithm has arithmetic complexity O(n^3). Strassen's algorithm uses seven scalar multiplications instead of eight for 2x2 blocks, trading additional additions/subtractions for fewer multiplications; recursive application yields an asymptotic exponent log_2(7), approximately 2.807. More advanced tensor methods improve theoretical upper bounds, but asymptotic bounds do not guarantee practical speedups at ordinary sizes.
+
+### Claim status: reported 9/4 exponent
+
+Recent conversation discussed a 2026 claim concerning a matrix multiplication exponent of 9/4. **Do not record exact equality omega = 9/4 as established without auditing the primary manuscript, its theorem statements, proof/formalization scope, and independent mathematical review.** Keep upper-bound claims separate from claims of an exact value. At the time this note was created, the claim's current independent-verification status has not been freshly established within this repository update.
+
+## Topic B — Asymmetry and composition
+
+Research question: when can an asymmetric decomposition or an uneven allocation of roles reduce the total work? Do not assume all dimensions, branches, agents, or checks should have equal cost.
+
+Possible IAC translation (hypothesis): allocate different compute budgets to exploration, verification, compression, and recovery based on measured uncertainty and expected value. Test against a fixed-budget symmetric baseline.
+
+## Topic C — Safe reuse of computation and memory
+
+Research question: can IAC detect repeated deterministic subproblems and reuse results without losing correctness?
+
+### Minimal experiment
+
+Compare two implementations on the same frozen task set:
+
+- **Baseline:** recompute every subproblem.
+- **Reuse:** cache a result only when the full normalized input, relevant context/version, algorithm version, and validity conditions match.
+
+Record:
+- output equality against baseline;
+- number of executed subproblems and cache hit rate;
+- wall-clock time and memory overhead;
+- stale-result use after source/context/version changes;
+- behavior on malformed inputs and cache-key collisions.
+
+Use deterministic toy problems first, then held-out multi-step reasoning tasks. Include adversarial cases where a superficially similar input must not reuse a cached result. A speedup counts only if outputs remain correct and stale reuse is prevented. No performance gain is claimed before the experiment is run.
+
+## Topic D — Diffusion, iterative refinement, and visual models
+
+Keep these concepts distinct:
+
+- Physical diffusion: stochastic particle motion and redistribution.
+- Diffusion generative models: learned reverse processes that transform noisy representations toward samples.
+- Iterative reasoning/refinement: a broad algorithmic pattern, not necessarily a diffusion process.
+
+Potential common research question: how does gradual updating preserve or recover useful structure under uncertainty? Similarity between these processes is only an analogy until a precise mathematical correspondence is specified.
+
+Torus, spiral, fractal, and flow-field visualizations may help the researcher perceive cycles, connectivity, feedback, and state transitions. They do not establish that cognition, energy, or intelligence has that geometry.
+
+## Mapping to the current IAC design
+
+Candidate workflow:
+1. Represent the task and its dependencies explicitly.
+2. Decompose it into reusable subproblems.
+3. Attach provenance, version, freshness, and validity conditions to each result.
+4. Reuse only results whose dependencies remain valid.
+5. Verify the composed output against the baseline or an independent oracle.
+6. Append observations and failures to the research log; do not silently overwrite prior evidence.
+
+Keep the ternary state {-1, 0, +1} as a representation under test, not a universal law. A numeric zero must retain a typed interpretation (e.g. absent, compensated, conflicting, transition, or no-op) and provenance.
+
+## Next actions
+
+1. Locate and read primary sources for the current matrix-multiplication exponent claims; record exact version and theorem scope.
+2. Add citations and a claim-by-claim verification table after source inspection.
+3. Implement a small deterministic subproblem-reuse benchmark separate from the packaged IAC core.
+4. Add adversarial tests for invalidation, stale context, and cache-key collisions.
+5. Report raw results and failures; do not promote a design hypothesis into a durable invariant until independently reviewed.
+
+## Research diary entry — 2026-12-10
+
+- **Observation:** Visual models of a torus, diffusion, and a spiral help the researcher reason about structure, dynamics, and accumulated change.
+- **Interpretation:** These can be three distinct lenses—connectivity/structure, state evolution, and change across cycles.
+- **Epistemic status:** Useful visualization and hypothesis-generation technique; not a scientific claim about the literal geometry of cognition.
+- **Next check:** Convert one idea at a time into a formal model and a falsifiable experiment.
