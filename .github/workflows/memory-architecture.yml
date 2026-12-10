@@ -28,6 +28,11 @@ on:
       - "tests/test_memory_benchmark_fixture.py"
       - "tests/test_memory_abcs_scorer.py"
       - "tests/fixtures/poincare_memory_graph.json"
+      - "tests/test_reuse_sweep.py"
+      - "tests/test_safe_reuse.py"
+      - "tests/test_dependency_omission_depth.py"
+      - "tests/test_randomized_edge_faults.py"
+      - "tests/test_cache_policy_comparison.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   workflow_dispatch:
