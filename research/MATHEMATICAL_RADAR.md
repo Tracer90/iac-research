@@ -148,10 +148,10 @@ Run configuration: 2,000 calls per repeat-rate condition; 7 timing repetitions; 
 
 | Requested repeated-call share | Baseline executions | Reuse executions | Cache hits | Execution reduction | Baseline median | Reuse median |
 |---:|---:|---:|---:|---:|---:|---:|
-| 0% | 2,000 | 2,000 | 0 | 0% | 3.834 ms | 4.897 ms |
-| 25% | 2,000 | 1,500 | 500 | 25% | 3.783 ms | 3.606 ms |
-| 50% | 2,000 | 1,000 | 1,000 | 50% | 3.792 ms | 2.515 ms |
-| 90% | 2,000 | 200 | 1,800 | 90% | 3.470 ms | 0.969 ms |
+| 0% | 2,000 | 2,000 | 0 | 0% | 3.977 ms | 5.578 ms |
+| 25% | 2,000 | 1,500 | 500 | 25% | 3.801 ms | 3.760 ms |
+| 50% | 2,000 | 1,000 | 1,000 | 50% | 3.505 ms | 2.512 ms |
+| 90% | 2,000 | 200 | 1,800 | 90% | 3.516 ms | 1.112 ms |
 
 These timing values are one local run and are environment-sensitive. At 0% repetition, reuse was slower in this sample, consistent with cache lookup/management overhead when there is no repeated work. The shallow cache-size estimate is emitted by the benchmark but excludes recursively referenced object storage and allocator overhead, so it is not a full memory measurement.
 
