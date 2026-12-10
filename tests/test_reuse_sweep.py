@@ -1,5 +1,5 @@
 import unittest
-from benchmarks.reuse_sweep import Cache, check_dependency_invalidation, check_multilevel_invalidation, run_case
+from benchmarks.reuse_sweep import Cache, check_dependency_invalidation, check_multilevel_invalidation, randomized_dag_stress, run_case
 
 class ReuseSweepTests(unittest.TestCase):
     def test_controlled_repetition_counts(self):
