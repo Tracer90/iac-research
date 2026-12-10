@@ -127,7 +127,7 @@ A local execution of the benchmark logic and adversarial tests returned:
 - Reuse computations: 2; cache hits: 1,198; cache entries: 2.
 - Output equality: true.
 - Count reduction: 99.83%.
-- One local timing sample: baseline 0.002503 s; reuse 0.000643 s.
+- One local timing sample: baseline 0.002824 s; reuse 0.000737 s (second run after the context-value cache-key guard was added).
 
 **Important limitation:** this is a tiny deterministic toy function with only two distinct inputs repeated many times. It demonstrates the cache contract and invalidation tests, not an improvement to IAC reasoning or an expected production speedup. Timing is a single noisy sample and must not be generalized. The test logic was executed locally in the analysis environment; the repository files were committed to the branch, but this update does not claim that GitHub Actions or a checkout-based test run has executed them.
 
