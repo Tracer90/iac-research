@@ -170,3 +170,40 @@ A toy dependency graph computes `source -> doubled value -> derived value`. Chan
 ### Next experiment
 
 Before applying this to reasoning, test dependency invalidation with multi-level DAGs, mutation of intermediate nodes, missing/unknown provenance, and explicit cache-key collision attempts. Then use held-out tasks with a separate oracle and report correctness regressions as well as compute/time savings.
+
+
+## Follow-up: multi-level DAG and provenance fail-closed — 2026-12-10
+
+Added a three-node deterministic dependency chain and two more tests in `benchmarks/reuse_sweep.py` / `tests/test_reuse_sweep.py`.
+
+### Latest local sweep
+
+I reran the benchmark source in a local working directory and ran the six tests against a local reconstruction of the current branch source. All 6 tests passed. This is not a GitHub Actions run or a checkout of the remote repository.
+
+| Repeated-call share | Baseline executions | Reuse executions | Hits | Reduction | Baseline median | Reuse median | Approx. shallow cache size |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0% | 2,000 | 2,000 | 0 | 0% | 3.617 ms | 4.457 ms | 273,808 bytes |
+| 25% | 2,000 | 1,500 | 500 | 25% | 3.347 ms | 3.381 ms | 223,808 bytes |
+| 50% | 2,000 | 1,000 | 1,000 | 50% | 3.429 ms | 2.537 ms | 136,952 bytes |
+| 90% | 2,000 | 200 | 1,800 | 90% | 3.419 ms | 0.908 ms | 29,304 bytes |
+
+The numbers differ from the prior sample, as expected for timing measurements. The latest values replace the earlier sample as the most recent local run; do not treat either sample as a stable performance guarantee. Shallow cache size is only a rough lower-bound-style estimate and excludes recursively referenced tuple elements and allocator overhead.
+
+### Multi-level invalidation
+
+The chain is A = source × 2, B = A + 3, C = B × 5.
+
+- Source 10 → (20, 23, 115).
+- Source changed to 11 with a new source version → (22, 25, 125).
+- Intermediate B explicitly changed to 999 → (22, 999, 4995); C is recomputed from the changed B.
+- When source provenance is unknown, the toy implementation bypasses cache reads and writes for the chain and recomputes all three nodes.
+
+All assertions passed. This only tests the specific deterministic implementation. It does not prove correctness for arbitrary dependency graphs, concurrency, external side effects, or semantic/natural-language results.
+
+### Updated interpretation
+
+Evidence supports a narrow invariant for pure deterministic computations: **reuse is safe only when the cache key captures every input that can affect the result, and downstream results are tied to the actual dependency values or fingerprints.** Unknown provenance should fail closed (recompute rather than reuse). This is a candidate engineering rule, not yet a universal invariant for IAC; the difficult open problem is correctly identifying the complete dependency set in real reasoning.
+
+### Next test
+
+Add randomized DAGs with independent branches, mutate one source at a time, compare cached evaluation with a full topological recomputation, and inject missing dependency metadata. Use a fixed random seed and thousands of cases. If any mismatch appears, preserve it as a regression test before changing the implementation.
