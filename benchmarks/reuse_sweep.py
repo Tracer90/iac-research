@@ -260,3 +260,46 @@ def adversarial_metadata_checks() -> dict:
         "exact_key_control_correct": exact_key_control_correct,
         "pass": omitted_dependency_detected and key_collision_detected and exact_key_control_correct,
     }
+
+
+def adversarial_metadata_sweep(cases: int = 1000) -> dict:
+    """Deterministic counterexample sweep for omitted inputs and lossy keys."""
+    if cases < 1:
+        raise ValueError("cases must be >= 1")
+
+    def fn(x: int, y: int) -> int:
+        return 10 * x + y
+
+    # Seed a cache with complete values but intentionally key only by x.
+    faulty: dict[int, int] = {}
+    stale = 0
+    for i in range(cases):
+        x, y = i % 17, i % 13
+        faulty[x] = fn(x, y)
+        changed_y = (y + 1) % 13
+        reused = faulty[x]
+        expected = fn(x, changed_y)
+        stale += reused != expected
+
+    # Test lossy sum keys against order-sensitive inputs; exact tuples are control.
+    collisions = wrong_collisions = safe_mismatches = 0
+    for i in range(1, cases + 1):
+        x, y = i % 31, (i * 7 + 3) % 31
+        if x == y:
+            continue
+        key_a, key_b = x + y, y + x
+        if key_a == key_b:
+            collisions += 1
+            wrong_collisions += fn(x, y) != fn(y, x)
+        safe_cache = {(x, y): fn(x, y)}
+        safe_value = safe_cache.get((y, x), fn(y, x))
+        safe_mismatches += safe_value != fn(y, x)
+
+    return {
+        "cases": cases,
+        "omitted_dependency_stale_cases": stale,
+        "lossy_key_collisions": collisions,
+        "wrong_reuses_from_lossy_key": wrong_collisions,
+        "exact_tuple_key_mismatches": safe_mismatches,
+        "pass": stale == cases and wrong_collisions == collisions and safe_mismatches == 0,
+    }
