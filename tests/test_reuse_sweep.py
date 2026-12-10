@@ -1,5 +1,5 @@
 import unittest
-from benchmarks.reuse_sweep import Cache, adversarial_metadata_checks, adversarial_metadata_sweep, check_dependency_invalidation, check_multilevel_invalidation, randomized_dag_stress, run_case
+from benchmarks.reuse_sweep import Cache, adversarial_metadata_checks, adversarial_metadata_sweep, dependency_edge_omission_sweep, check_dependency_invalidation, check_multilevel_invalidation, randomized_dag_stress, run_case
 
 class ReuseSweepTests(unittest.TestCase):
     def test_controlled_repetition_counts(self):
@@ -58,6 +58,14 @@ class ReuseSweepTests(unittest.TestCase):
         self.assertEqual(result["omitted_dependency_stale_cases"], 1000)
         self.assertEqual(result["wrong_reuses_from_lossy_key"], result["lossy_key_collisions"])
         self.assertEqual(result["exact_tuple_key_mismatches"], 0)
+
+
+    def test_dag_dependency_edge_omission_sweep_1000_cases(self):
+        result = dependency_edge_omission_sweep(cases=1000)
+        self.assertTrue(result["pass"], result)
+        self.assertEqual(result["stale_reuse_cases"], 1000)
+        self.assertEqual(result["mismatches_detected_by_full_recompute"], 1000)
+        self.assertEqual(result["fail_closed_correct_cases"], 1000)
 
     def test_unknown_provenance_fails_closed(self):
         from benchmarks.reuse_sweep import ProvenanceDAG
