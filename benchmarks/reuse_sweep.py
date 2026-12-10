@@ -217,14 +217,6 @@ def randomized_dag_stress(seed: int = 20261210, cases: int = 1000) -> dict:
             "note": "Unknown provenance bypasses cache; outputs match full recomputation."}
 
 
-if __name__ == "__main__":
-    for p in (0, 25, 50, 90):
-        print(run_case(2000, p))
-    print({"dependency_invalidation": check_dependency_invalidation()})
-    print({"multilevel_invalidation": check_multilevel_invalidation()})
-    print({"randomized_dag_stress": randomized_dag_stress()})
-
-
 def adversarial_metadata_checks() -> dict:
     """Prove that omitted dependencies and lossy keys can cause stale/wrong reuse."""
     # Case 1: the true function depends on both x and y, but a faulty cache keys only x.
@@ -336,3 +328,14 @@ def dependency_edge_omission_sweep(cases: int = 1000) -> dict:
         "fail_closed_correct_cases": fail_closed,
         "pass": stale == cases and detected == cases and fail_closed == cases,
     }
+
+
+if __name__ == "__main__":
+    for p in (0, 25, 50, 90):
+        print(run_case(2000, p))
+    print({"dependency_invalidation": check_dependency_invalidation()})
+    print({"multilevel_invalidation": check_multilevel_invalidation()})
+    print({"randomized_dag_stress": randomized_dag_stress()})
+    print({"adversarial_metadata_checks": adversarial_metadata_checks()})
+    print({"adversarial_metadata_sweep": adversarial_metadata_sweep()})
+    print({"dependency_edge_omission_sweep": dependency_edge_omission_sweep()})
