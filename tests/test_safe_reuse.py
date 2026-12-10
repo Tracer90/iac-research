@@ -35,6 +35,22 @@ class SafeReuseTests(unittest.TestCase):
         self.assertEqual(second, solve_subproblem(values, 9))
         self.assertEqual(cache.executions, 2)
 
+
+    def test_context_value_change_invalidates_even_if_version_was_not_bumped(self):
+        cache = SafeReuse()
+        values = (2, 5)
+        first = cache.solve(
+            values, context_factor=1, context_version="ctx-1",
+            algorithm_version="alg-1"
+        )
+        second = cache.solve(
+            values, context_factor=9, context_version="ctx-1",
+            algorithm_version="alg-1"
+        )
+        self.assertNotEqual(first, second)
+        self.assertEqual(second, solve_subproblem(values, 9))
+        self.assertEqual(cache.executions, 2)
+
     def test_algorithm_version_invalidates_old_entry(self):
         cache = SafeReuse()
         values = (2, 5)
