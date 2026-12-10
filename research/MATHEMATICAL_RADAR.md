@@ -295,3 +295,28 @@ Local reconstructed Python execution produced:
 An initial test assumption that every generated case must be stale failed: some distinct cases happened to produce a cached value equal to the current expected value. This was a useful correction signal. The pass condition now requires a nonzero set of stale cases, detection of every observed mismatch, and correct fail-closed outputs for all cases; it does not incorrectly demand that every case fail. The branch regression test was updated accordingly.
 
 **Execution caveat:** these counts were reproduced with a local Python snippet using the same simple arithmetic, not by running the complete repository test module. The full suite remains unverified in a direct checkout/CI. Do not treat this synthetic test as evidence of real-world semantic-reasoning accuracy.
+
+
+## Depth sweep for dependency-omission faults — 2026-12-10
+
+Added `benchmarks/dependency_omission_depth.py` and `tests/test_dependency_omission_depth.py`.
+
+### Design
+- A pure arithmetic chain starts with (x+y); each subsequent level adds (x).
+- The deliberately faulty cache key includes (x) and depth but omits (y).
+- Prime the cache with ((x,y)), then change (y) while holding (x) fixed.
+- Compare faulty reuse with an independent full recomputation.
+- Use recomputation as the fail-closed control when dependency completeness is unknown.
+- Sweep depths 1, 2, 4, 8, and 16, with 200 deterministic cases at each depth.
+
+### Local execution
+The exact source files were written to a temporary local directory and executed there with Python's standard-library unittest runner:
+- 3 tests passed.
+- 1,000/1,000 constructed stale-reuse cases were detected across all five depths.
+- 1,000/1,000 fail-closed outputs matched the reference recomputation.
+- Detection was 100% in this deliberately constructed setup.
+
+### Interpretation and limits
+This result is expected by construction: (y) is guaranteed to affect the output and is deliberately omitted from the cache key. The sweep checks that the regression harness remains sensitive across multiple graph depths; it does **not** estimate real-world failure probability, validate automatic dependency discovery, or demonstrate improved LLM/IAC reasoning. The repository test module has been committed but has not yet been executed by GitHub Actions or a direct checkout in this run. Keep local temporary-directory test results distinct from CI status.
+
+Next: test less-controlled DAGs where dependency edges are hidden at randomly selected internal nodes, include inputs that occasionally mask errors, and separately measure stale reuse, detectable mismatches, false negatives, and fail-closed correctness. Only after that should the experiment move to held-out IAC tasks with independent answer oracles.
