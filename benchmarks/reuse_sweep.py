@@ -154,3 +154,68 @@ def check_multilevel_invalidation() -> dict:
         "pass": original != changed_source and changed_source != changed_middle
                 and unknown_provenance == changed_source,
     }
+
+
+def randomized_dag_stress(seed: int = 20261210, cases: int = 1000) -> dict:
+    """Compare memoized pure-DAG evaluation with full recomputation on seeded cases."""
+    import random
+    rng = random.Random(seed)
+    cache: dict[tuple, int] = {}
+    hits = 0
+    evaluations = 0
+
+    def apply(op: str, values: tuple[int, ...]) -> int:
+        if op == "add":
+            return values[0] + values[1]
+        if op == "sub":
+            return values[0] - values[1]
+        if op == "mul":
+            return values[0] * values[1]
+        raise ValueError(f"unknown op: {op}")
+
+    for case in range(cases):
+        # Three source nodes followed by a randomly generated acyclic graph.
+        node_count = rng.randint(8, 24)
+        nodes = []
+        for node_id in range(3, node_count):
+            left = rng.randrange(node_id)
+            right = rng.randrange(node_id)
+            nodes.append((node_id, rng.choice(("add", "sub", "mul")), (left, right)))
+
+        original_inputs = [rng.randint(-5, 5) for _ in range(3)]
+        mutated_inputs = original_inputs[:]
+        changed_index = rng.randrange(3)
+        mutated_inputs[changed_index] += rng.choice((-3, -1, 1, 3))
+
+        def evaluate(inputs: list[int], use_cache: bool, provenance_known: bool = True) -> tuple[int, ...]:
+            nonlocal hits, evaluations
+            values = list(inputs)
+            for node_id, op, parents in nodes:
+                args = (values[parents[0]], values[parents[1]])
+                # Include node identity, operation/version, and actual parent values.
+                key = (node_id, op, "op-v1", args)
+                if use_cache and provenance_known and key in cache:
+                    result = cache[key]
+                    hits += 1
+                else:
+                    result = apply(op, args)
+                    evaluations += 1
+                    if use_cache and provenance_known:
+                        cache[key] = result
+                values.append(result)
+            return tuple(values)
+
+        baseline_original = evaluate(original_inputs, False)
+        cached_original = evaluate(original_inputs, True)
+        baseline_mutated = evaluate(mutated_inputs, False)
+        cached_mutated = evaluate(mutated_inputs, True)
+        unknown_provenance = evaluate(mutated_inputs, True, provenance_known=False)
+        if not (baseline_original == cached_original
+                and baseline_mutated == cached_mutated
+                and baseline_mutated == unknown_provenance):
+            return {"pass": False, "failed_case": case, "seed": seed,
+                    "cases_requested": cases, "cache_hits": hits,
+                    "computed_nodes": evaluations}
+    return {"pass": True, "seed": seed, "cases": cases,
+            "cache_hits": hits, "computed_nodes": evaluations,
+            "note": "Unknown provenance bypasses cache; outputs match full recomputation."}
