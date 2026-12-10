@@ -243,3 +243,14 @@ This is a designed counterexample, not a realistic estimate of collision frequen
 ### Interpretation update
 
 The next bottleneck is not merely invalidation logic; it is **dependency completeness**. A cache can be perfectly consistent with the metadata it receives and still be wrong when that metadata omits a real influence. For IAC, reuse should remain disabled when dependency/provenance completeness cannot be justified, and semantic reuse needs an independent correctness check rather than similarity alone.
+
+
+### Adversarial experiment execution status
+
+The adversarial counterexample logic was executed directly in the local Python analysis environment:
+
+- Omitted dependency: stale value 21 versus expected value 29 — detected.
+- Lossy key collision: reused value 12 versus expected value 21 — detected.
+- Exact-tuple-key control: correct value — confirmed.
+
+This validates the small counterexample arithmetic, not the complete repository test suite. An attempt to retrieve the branch files into a shell for a checkout-style local test was blocked by unavailable DNS/network access; that attempt ran **zero tests** and is not a passing test result. GitHub Actions reported a successful `Memory architecture prototype` workflow on the current head, but its visible steps are memory-contract compilation/contracts and evidence-fixture validation; it does not establish that `tests/test_reuse_sweep.py` ran. Do not claim that the adversarial repository test passed until a workflow or local run explicitly executes it.
