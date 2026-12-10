@@ -1,6 +1,7 @@
 """Measure false negatives across dependency-probe strategies.
 
-Synthetic deterministic functions only. Rates are properties of this generated
+Synthetic deterministic functions only. The CLI emits the full result table for audit.
+Rates are properties of this generated
 test distribution, not estimates of real-world or language-model error rates.
 """
 from __future__ import annotations
