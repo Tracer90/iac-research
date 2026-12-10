@@ -347,3 +347,24 @@ This demonstrates why a cache hit is not itself an error: some incomplete keys p
 The local unittest command ran the two newly authored experiment test modules in a temporary directory, not the complete GitHub repository checkout. The new files and research note are committed to the branch; no GitHub Actions run or CI status check has been confirmed for the latest head. Keep that distinction explicit.
 
 Next research step: compare multiple cache policies under the same randomized cases (exact dependency key, intentionally incomplete key, and fail-closed recomputation), then design a small held-out set of IAC tasks with independent expected answers and explicit scoring for stale reuse, unnecessary recomputation, and answer correctness.
+
+
+## Direct policy comparison on identical seeded DAGs — 2026-12-10
+
+Added `benchmarks/cache_policy_comparison.py` and `tests/test_cache_policy_comparison.py`. All three policies see the same 1,000 generated graphs, each evaluated first at original inputs and then after a source mutation. The reference answer is full recomputation of the changed inputs.
+
+### Local execution
+Executed the exact authored benchmark and test source in the local Python analysis environment:
+- 2 new unit tests passed.
+- Total work under full recomputation for both passes: 19,398 node executions.
+- **Exact dependency-value key:** 13,415 executions + 5,983 cache hits = 19,398 accounted operations; 0 wrong final outputs.
+- **Faulty key deliberately omitting one parent:** 11,396 executions + 8,002 cache hits = 19,398 accounted operations; 962/1,000 target-node reuses changed the target result incorrectly, 38 were masked at the target, and 418 cases produced a wrong final output.
+- **Fail-closed recomputation:** 19,398 executions, 0 cache hits, 0 wrong final outputs.
+
+The numbers are properties of the seeded synthetic generator. The faulty policy's 418 final-output errors are fewer than its 962 wrong target-node reuses because downstream arithmetic sometimes masks the changed intermediate. That is precisely why intermediate validity and final-answer correctness must be measured separately.
+
+### Interpretation
+On this pure deterministic graph, exact dependency-value keys save 5,983 executions (about 30.8%) versus full recomputation without changing outputs. The deliberately faulty policy saves more work but corrupts outputs in 418 cases. Fail-closed is the correctness control with no reuse. This is a useful implementation-level comparison, not a claim about natural-language subproblem equivalence, real-world failure rates, or LLM reasoning gains.
+
+### Evidence boundary
+The two new tests passed when the exact authored source was executed locally. This was not a direct checkout of the complete repository and does not verify the full suite. No GitHub Actions run has yet been confirmed for the current PR head.
