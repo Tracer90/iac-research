@@ -12,7 +12,7 @@ from time import perf_counter
 from typing import Dict, Iterable, Tuple
 
 Vector = Tuple[int, ...]
-CacheKey = Tuple[Vector, str, str]
+CacheKey = Tuple[Vector, int, str, str]
 
 
 def solve_subproblem(values: Vector, context_factor: int) -> int:
@@ -36,8 +36,8 @@ class SafeReuse:
         algorithm_version: str,
     ) -> int:
         normalized = tuple(values)
-        # Exact immutable input + context version + algorithm version.
-        key: CacheKey = (normalized, context_version, algorithm_version)
+        # Exact immutable input + actual context value + context version + algorithm version.
+        key: CacheKey = (normalized, context_factor, context_version, algorithm_version)
         if key in self.cache:
             self.hits += 1
             return self.cache[key]
