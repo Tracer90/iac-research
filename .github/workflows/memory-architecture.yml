@@ -17,6 +17,7 @@ on:
       - "tests/test_randomized_edge_faults.py"
       - "tests/test_cache_policy_comparison.py"
       - "tests/test_provenance_completeness_gate.py"
+      - "tests/test_hidden_dependency_probes.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   push:
@@ -35,6 +36,7 @@ on:
       - "tests/test_randomized_edge_faults.py"
       - "tests/test_cache_policy_comparison.py"
       - "tests/test_provenance_completeness_gate.py"
+      - "tests/test_hidden_dependency_probes.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   workflow_dispatch:
@@ -70,7 +72,7 @@ jobs:
               graph.add_edge(MemoryEdge(**item))
           errors = graph.validate()
           if errors:
-              raise SystemExit("\n".join(errors))
+              raise SystemExit("\\n".join(errors))
           if graph.get("formal_theorem").status != "UNVERIFIED":
               raise SystemExit("FAIL: fixture incorrectly promotes formal theorem status")
           if graph.get("human_review").status != "UNVERIFIED":
@@ -98,3 +100,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_cache_policy_comparison.py' -v
       - name: Test provenance completeness gate
         run: python -m unittest discover -s tests -p 'test_provenance_completeness_gate.py' -v
+      - name: Test perturbation-based hidden dependency probes
+        run: python -m unittest discover -s tests -p 'test_hidden_dependency_probes.py' -v
