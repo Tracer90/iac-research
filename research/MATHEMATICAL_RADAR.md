@@ -279,3 +279,19 @@ These rates are properties of the deliberately adversarial test generator, not e
 ### Next experiment
 
 Add dependency-metadata fault injection to small DAGs: randomly hide one real parent edge, then compare cached evaluation with full recomputation after mutating that parent. Track false reuse, detection rate, and fail-closed behavior. This moves from scalar counterexamples toward the graph dependency model, while still remaining separate from claims about semantic reasoning.
+
+
+## DAG edge-omission sweep — 2026-12-10
+
+Added `dependency_edge_omission_sweep(cases=1000)` and a regression test. The toy DAG is A=2x, B=A+y, C=3B. The deliberately faulty B cache key contains A but omits y; the comparison recomputes C from the current inputs.
+
+Local reconstructed Python execution produced:
+
+- 1,000 generated cases.
+- 958 stale outputs from the faulty cache.
+- 958/958 of those mismatches detected by comparison with full recomputation.
+- 1,000/1,000 correct outputs when recomputing under the fail-closed policy.
+
+An initial test assumption that every generated case must be stale failed: some distinct cases happened to produce a cached value equal to the current expected value. This was a useful correction signal. The pass condition now requires a nonzero set of stale cases, detection of every observed mismatch, and correct fail-closed outputs for all cases; it does not incorrectly demand that every case fail. The branch regression test was updated accordingly.
+
+**Execution caveat:** these counts were reproduced with a local Python snippet using the same simple arithmetic, not by running the complete repository test module. The full suite remains unverified in a direct checkout/CI. Do not treat this synthetic test as evidence of real-world semantic-reasoning accuracy.
