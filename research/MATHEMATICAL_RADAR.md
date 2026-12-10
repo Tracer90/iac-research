@@ -396,3 +396,8 @@ The test uses the deterministic function `f(x,y)=10x+y`. It distinguishes four p
 ### Current test status
 
 The existing CI run above is confirmed green for the five cache-reuse suites. The provenance-gate test was added after that run and is not yet covered by that result; the workflow was updated to include it and must run on the next branch event before claiming CI validation for this experiment.
+
+
+### Provenance-gate CI follow-up — 2026-12-10
+
+The first CI attempt on the new gate failed with an `UnboundLocalError`: the sweep referenced `status` before entering its loop. This was fixed in commit `89961ca293a2920242fe1ae18865eacb692dd135`. The follow-up GitHub Actions run [48562422111](https://github.com/Tracer90/iac-research/actions/runs/48562422111) completed successfully; both `cache-reuse-experiments` and `memory-contracts` jobs passed, including the provenance-gate tests. This is CI evidence for the code at that commit. The false-attestation case intentionally remains a failing correctness example for the unsafe assumption, while the test suite itself passes by asserting that limitation.
