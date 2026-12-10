@@ -92,3 +92,65 @@ if __name__ == "__main__":
     for p in (0, 25, 50, 90):
         print(run_case(2000, p))
     print({"dependency_invalidation": check_dependency_invalidation()})
+
+
+@dataclass
+class ProvenanceDAG:
+    """Fail-closed toy DAG: results without known provenance are never cached."""
+    cache: dict = field(default_factory=dict)
+    executions: int = 0
+
+    def compute(self, source: int, *, source_version: str | None,
+                middle_override: int | None = None) -> tuple[int, int, int]:
+        # Unknown source provenance: recompute the whole chain and do not read/write cache.
+        if source_version is None:
+            a = source * 2
+            b = (a + 3) if middle_override is None else middle_override
+            c = b * 5
+            self.executions += 3
+            return a, b, c
+
+        source_key = ("A", source, source_version)
+        if source_key not in self.cache:
+            self.cache[source_key] = source * 2
+            self.executions += 1
+        a = self.cache[source_key]
+
+        # An explicit override models an intermediate-node mutation.
+        if middle_override is not None:
+            b = middle_override
+            self.executions += 1
+        else:
+            middle_key = ("B", source_key, a, "plus-3-v1")
+            if middle_key not in self.cache:
+                self.cache[middle_key] = a + 3
+                self.executions += 1
+            b = self.cache[middle_key]
+
+        # Downstream key fingerprints the actual intermediate value.
+        final_key = ("C", ("B-value", b), "times-5-v1")
+        if final_key not in self.cache:
+            self.cache[final_key] = b * 5
+            self.executions += 1
+        c = self.cache[final_key]
+        return a, b, c
+
+
+def check_multilevel_invalidation() -> dict:
+    dag = ProvenanceDAG()
+    original = dag.compute(10, source_version="source-v1")
+    changed_source = dag.compute(11, source_version="source-v2")
+    changed_middle = dag.compute(11, source_version="source-v2", middle_override=999)
+    unknown_provenance = dag.compute(11, source_version=None)
+    assert original == (20, 23, 115)
+    assert changed_source == (22, 25, 125)
+    assert changed_middle == (22, 999, 4995)
+    assert unknown_provenance == (22, 25, 125)
+    return {
+        "original": original,
+        "changed_source": changed_source,
+        "changed_intermediate": changed_middle,
+        "unknown_provenance_recomputed": unknown_provenance,
+        "pass": original != changed_source and changed_source != changed_middle
+                and unknown_provenance == changed_source,
+    }
