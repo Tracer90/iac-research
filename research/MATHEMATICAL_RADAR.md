@@ -99,3 +99,40 @@ Keep the ternary state {-1, 0, +1} as a representation under test, not a univers
 - **Interpretation:** These can be three distinct lenses—connectivity/structure, state evolution, and change across cycles.
 - **Epistemic status:** Useful visualization and hypothesis-generation technique; not a scientific claim about the literal geometry of cognition.
 - **Next check:** Convert one idea at a time into a formal model and a falsifiable experiment.
+
+
+## Source audit update — 2026-12-10
+
+### Matrix multiplication exponent claim
+
+Primary source: [OpenAI Math preprint README, 2026-11-24](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) and its [introduction](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex).
+
+- **Claim in manuscript:** square matrix multiplication exponent is exactly 9/4 over every field.
+- **Scope matters:** the manuscript defines formal arithmetic circuits; inputs are independent variables, constants lie in the field, gates add/subtract/multiply/divide by nonzero rational functions, and outputs must satisfy formal polynomial/rational identities. This is not a claim that every practical matrix multiplication implementation runs at exponent 2.25 for ordinary matrix sizes.
+- **Upper-bound cross-check:** [ECCC Report 281 by Amir Shpilka](https://eccc.weizmann.ac.il/report/2026/281/download/) gives an independent exposition of the upper bound omega <= 9/4 and explicit algorithms below 9/4 + epsilon. This independently supports the upper-bound side, not the new lower-bound side.
+- **Formalization status:** OpenAI's [Lean scope document](https://github.com/openai/math/blob/main/lean/docs/107.md) states that Lean proves the square exponent 9/4 for division-free circuits computing formal polynomial identities over every field. This is machine-checked evidence for the stated formalized scope; it is not the same as an independent human-authored proof review.
+- **Audit conclusion:** the exact-equality claim has a primary manuscript and a stated Lean formalization. In this audit, the upper bound has an independent exposition; an independent external verification of the lower-bound argument was not established. Keep “formalized within stated scope” separate from “independently reviewed by domain experts.” The result remains a theoretical complexity claim, not an observed practical speedup.
+
+### Safe-reuse microbenchmark — first toy run
+
+The benchmark and tests were added to this branch:
+- `benchmarks/safe_reuse.py`
+- `tests/test_safe_reuse.py`
+
+A local execution of the benchmark logic and adversarial tests returned:
+
+- 6 tests passed; 0 failures; 0 errors.
+- 1,200 task calls in both variants.
+- Baseline recomputations: 1,200.
+- Reuse computations: 2; cache hits: 1,198; cache entries: 2.
+- Output equality: true.
+- Count reduction: 99.83%.
+- One local timing sample: baseline 0.002503 s; reuse 0.000643 s.
+
+**Important limitation:** this is a tiny deterministic toy function with only two distinct inputs repeated many times. It demonstrates the cache contract and invalidation tests, not an improvement to IAC reasoning or an expected production speedup. Timing is a single noisy sample and must not be generalized. The test logic was executed locally in the analysis environment; the repository files were committed to the branch, but this update does not claim that GitHub Actions or a checkout-based test run has executed them.
+
+The cache key includes the exact immutable input, the actual context value, context version, and algorithm version. Tests cover context-value changes even when a caller mistakenly fails to bump the context version, algorithm-version changes, near-matching inputs, and input-order changes.
+
+### Next falsifiable step
+
+Scale the workload to many distinct tasks with controlled repetition rates (0%, 25%, 50%, 90%), measure repeated runs and medians, include memory overhead and invalidation cases, and verify exact output equivalence. Then test a small dependency-DAG workload. Only after that should the method be tested on held-out IAC tasks with an independent oracle.
