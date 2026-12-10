@@ -207,3 +207,24 @@ Evidence supports a narrow invariant for pure deterministic computations: **reus
 ### Next test
 
 Add randomized DAGs with independent branches, mutate one source at a time, compare cached evaluation with a full topological recomputation, and inject missing dependency metadata. Use a fixed random seed and thousands of cases. If any mismatch appears, preserve it as a regression test before changing the implementation.
+
+
+## Seeded randomized DAG stress test — 2026-12-10
+
+Added `randomized_dag_stress(seed=20261210, cases=1000)` and a test. It generates acyclic graphs with 8–24 total nodes, three source inputs, and add/subtract/multiply operations. For each graph it compares full recomputation with cached evaluation on the original inputs, after mutating one source input, and with provenance marked unknown (which disables cache use).
+
+### Result
+
+- 1,000 generated DAG cases.
+- 12,465 cache hits across the run.
+- 51,505 node computations counted across baseline, cache-miss, and unknown-provenance paths.
+- No output mismatches in the local execution.
+- Fixed seed: 20261210, so this test is repeatable.
+
+The randomized stress function was executed locally from a reconstructed copy of the branch source. It is not a remote CI result. The graph generator is intentionally small and pure: no concurrency, side effects, external data, or semantic/natural-language operations are modeled.
+
+### Interpretation
+
+This supports the narrow claim that, for this tested pure-DAG model, a cache keyed by node identity, operation/version, and actual parent values can match full recomputation across generated graphs and source mutations. Unknown provenance is handled conservatively by bypassing cache access. It does **not** solve how to discover all dependencies in an LLM's reasoning trace, whether two language subproblems are truly equivalent, or whether cached intermediate reasoning remains valid under a changed prompt or world state.
+
+The next meaningful step is a deliberately adversarial test of dependency metadata omissions and collisions, followed by held-out IAC tasks with an independent answer oracle. Do not deploy this toy cache in the reasoning path based on these results alone.
