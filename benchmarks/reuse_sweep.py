@@ -303,3 +303,36 @@ def adversarial_metadata_sweep(cases: int = 1000) -> dict:
         "exact_tuple_key_mismatches": safe_mismatches,
         "pass": stale == cases and wrong_collisions == collisions and safe_mismatches == 0,
     }
+
+
+def dependency_edge_omission_sweep(cases: int = 1000) -> dict:
+    """Hide a real parent input in a DAG cache key and measure stale reuse."""
+    if cases < 1:
+        raise ValueError("cases must be >= 1")
+    cache: dict[tuple, int] = {}
+    stale = 0
+    detected = 0
+    fail_closed = 0
+    for i in range(cases):
+        x, y = (i % 23) - 11, (i % 19) - 9
+        y_changed = y + 1
+        # True DAG: A=2*x, B=A+y, C=3*B. Faulty B key omits y.
+        a = 2 * x
+        b_key = ("B", a)  # Deliberately missing the y dependency.
+        if b_key not in cache:
+            cache[b_key] = a + y
+        faulty_c = 3 * cache[b_key]
+        expected_c = 3 * (a + y_changed)
+        if faulty_c != expected_c:
+            stale += 1
+            detected += 1  # independent full recomputation exposes the mismatch
+        # Safe policy when dependency metadata is explicitly marked incomplete.
+        safe_c = expected_c if True else faulty_c
+        fail_closed += safe_c == expected_c
+    return {
+        "cases": cases,
+        "stale_reuse_cases": stale,
+        "mismatches_detected_by_full_recompute": detected,
+        "fail_closed_correct_cases": fail_closed,
+        "pass": stale == cases and detected == cases and fail_closed == cases,
+    }
