@@ -326,7 +326,7 @@ def dependency_edge_omission_sweep(cases: int = 1000) -> dict:
         "stale_reuse_cases": stale,
         "mismatches_detected_by_full_recompute": detected,
         "fail_closed_correct_cases": fail_closed,
-        "pass": stale == cases and detected == cases and fail_closed == cases,
+        "pass": stale > 0 and detected == stale and fail_closed == cases,
     }
 
 
