@@ -16,6 +16,7 @@ on:
       - "tests/test_dependency_omission_depth.py"
       - "tests/test_randomized_edge_faults.py"
       - "tests/test_cache_policy_comparison.py"
+      - "tests/test_provenance_completeness_gate.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   push:
@@ -94,3 +95,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_randomized_edge_faults.py' -v
       - name: Compare exact, faulty, and fail-closed policies
         run: python -m unittest discover -s tests -p 'test_cache_policy_comparison.py' -v
+      - name: Test provenance completeness gate
+        run: python -m unittest discover -s tests -p 'test_provenance_completeness_gate.py' -v
