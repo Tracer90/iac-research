@@ -38,6 +38,11 @@ class ReuseSweepTests(unittest.TestCase):
         self.assertEqual(result["changed_source"], (22, 25, 125))
         self.assertEqual(result["changed_intermediate"], (22, 999, 4995))
 
+    def test_seeded_randomized_dags_match_full_recompute(self):
+        result = randomized_dag_stress(seed=20261210, cases=1000)
+        self.assertTrue(result["pass"], result)
+        self.assertEqual(result["cases"], 1000)
+
     def test_unknown_provenance_fails_closed(self):
         from benchmarks.reuse_sweep import ProvenanceDAG
         dag = ProvenanceDAG()
