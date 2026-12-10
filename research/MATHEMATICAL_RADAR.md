@@ -368,3 +368,10 @@ On this pure deterministic graph, exact dependency-value keys save 5,983 executi
 
 ### Evidence boundary
 The two new tests passed when the exact authored source was executed locally. This was not a direct checkout of the complete repository and does not verify the full suite. No GitHub Actions run has yet been confirmed for the current PR head.
+
+
+## Test execution wiring — 2026-12-10
+
+Updated `.github/workflows/memory-architecture.yml` to add a dedicated `cache-reuse-experiments` job. It explicitly runs the five focused suites: safe reuse, reuse sweep, dependency omission depth, randomized hidden edges, and cache policy comparison. Added those test paths to both pull-request and push path filters so test-only edits can trigger validation.
+
+This corrects an evidence gap: previously, the existing workflow's benchmark path filter could trigger a workflow that only ran memory-contract tests, leaving the cache-reuse regression tests unexecuted. The workflow file has been committed to the research branch, but the latest head still has no observed GitHub Actions run in this session. Treat the wiring as committed, not yet CI-verified.
