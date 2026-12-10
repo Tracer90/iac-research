@@ -228,3 +228,18 @@ The randomized stress function was executed locally from a reconstructed copy of
 This supports the narrow claim that, for this tested pure-DAG model, a cache keyed by node identity, operation/version, and actual parent values can match full recomputation across generated graphs and source mutations. Unknown provenance is handled conservatively by bypassing cache access. It does **not** solve how to discover all dependencies in an LLM's reasoning trace, whether two language subproblems are truly equivalent, or whether cached intermediate reasoning remains valid under a changed prompt or world state.
 
 The next meaningful step is a deliberately adversarial test of dependency metadata omissions and collisions, followed by held-out IAC tasks with an independent answer oracle. Do not deploy this toy cache in the reasoning path based on these results alone.
+
+
+## Adversarial cache-metadata checks — 2026-12-10
+
+Added a deliberately faulty-cache experiment to `benchmarks/reuse_sweep.py` and a regression test in `tests/test_reuse_sweep.py`.
+
+- **Omitted dependency:** the true function is `f(x, y) = 10x + y`, but a faulty cache key includes only `x`. Reusing the result for `(x=2, y=1)` at `(x=2, y=9)` returns 21 instead of 29; the check flags stale reuse.
+- **Lossy-key collision:** the faulty key is `x + y`, so `(1, 2)` and `(2, 1)` collide even though the function is order-sensitive. The check detects the wrong reused result.
+- **Control:** exact tuple keys distinguish `(1, 2)` and `(2, 1)` and return the correct result.
+
+This is a designed counterexample, not a realistic estimate of collision frequency. Its value is that it demonstrates a necessary condition: correct cache machinery cannot compensate for omitted dependencies or a non-injective key representation. The experiment is committed to the research branch; execution status must be reported separately from commit status.
+
+### Interpretation update
+
+The next bottleneck is not merely invalidation logic; it is **dependency completeness**. A cache can be perfectly consistent with the metadata it receives and still be wrong when that metadata omits a real influence. For IAC, reuse should remain disabled when dependency/provenance completeness cannot be justified, and semantic reuse needs an independent correctness check rather than similarity alone.
