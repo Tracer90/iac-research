@@ -319,7 +319,7 @@ def dependency_edge_omission_sweep(cases: int = 1000) -> dict:
             stale += 1
             detected += 1  # independent full recomputation exposes the mismatch
         # Safe policy when dependency metadata is explicitly marked incomplete.
-        safe_c = expected_c if True else faulty_c
+        safe_c = 3 * (a + y_changed)  # Fail-closed: recompute when dependency metadata is incomplete
         fail_closed += safe_c == expected_c
     return {
         "cases": cases,
