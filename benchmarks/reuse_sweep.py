@@ -223,3 +223,40 @@ if __name__ == "__main__":
     print({"dependency_invalidation": check_dependency_invalidation()})
     print({"multilevel_invalidation": check_multilevel_invalidation()})
     print({"randomized_dag_stress": randomized_dag_stress()})
+
+
+def adversarial_metadata_checks() -> dict:
+    """Prove that omitted dependencies and lossy keys can cause stale/wrong reuse."""
+    # Case 1: the true function depends on both x and y, but a faulty cache keys only x.
+    faulty_cache: dict[int, int] = {}
+    def true_fn(x: int, y: int) -> int:
+        return 10 * x + y
+    first = true_fn(2, 1)
+    faulty_cache[2] = first  # BUG: y omitted from key
+    reused = faulty_cache[2]  # request is now true_fn(2, 9)
+    expected_after_y_change = true_fn(2, 9)
+    omitted_dependency_detected = reused != expected_after_y_change
+
+    # Case 2: lossy key x+y collides for (1, 2) and (2, 1), though function is ordered.
+    collision_cache: dict[int, int] = {}
+    key1, key2 = sum((1, 2)), sum((2, 1))
+    collision_cache[key1] = true_fn(1, 2)
+    collision_reused = collision_cache[key2]
+    collision_expected = true_fn(2, 1)
+    key_collision_detected = key1 == key2 and collision_reused != collision_expected
+
+    # Control: exact tuple keys keep both inputs separate.
+    safe_cache: dict[tuple[int, int], int] = {}
+    safe_cache[(1, 2)] = true_fn(1, 2)
+    safe_first = safe_cache.get((2, 1), true_fn(2, 1))
+    exact_key_control_correct = safe_first == collision_expected
+    return {
+        "omitted_dependency_detected": omitted_dependency_detected,
+        "omitted_dependency_expected": expected_after_y_change,
+        "omitted_dependency_stale_value": reused,
+        "key_collision_detected": key_collision_detected,
+        "collision_expected": collision_expected,
+        "collision_reused_value": collision_reused,
+        "exact_key_control_correct": exact_key_control_correct,
+        "pass": omitted_dependency_detected and key_collision_detected and exact_key_control_correct,
+    }
