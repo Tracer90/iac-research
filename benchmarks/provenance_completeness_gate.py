@@ -75,8 +75,8 @@ def provenance_gate_sweep(cases: int = 1000) -> dict:
     for i in range(cases):
         x = i % 11
         y1 = (i * 3) % 17
-        y2 = y1 if status == "VERIFIED_COMPLETE" else y1 + 1
         for status in statuses:
+            y2 = y1 if status == "VERIFIED_COMPLETE" else y1 + 1
             # VERIFIED_COMPLETE means both actual dependencies are declared.
             # Other statuses are deliberately assigned an incomplete x-only key
             # to ensure the gate refuses to trust unverified metadata.
