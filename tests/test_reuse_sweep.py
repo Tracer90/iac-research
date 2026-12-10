@@ -1,5 +1,5 @@
 import unittest
-from benchmarks.reuse_sweep import Cache, check_dependency_invalidation, run_case
+from benchmarks.reuse_sweep import Cache, check_dependency_invalidation, check_multilevel_invalidation, run_case
 
 class ReuseSweepTests(unittest.TestCase):
     def test_controlled_repetition_counts(self):
@@ -29,6 +29,23 @@ class ReuseSweepTests(unittest.TestCase):
         cache.run(x, 5, "c2", "a1")
         cache.run(x, 5, "c2", "a2")
         self.assertEqual(cache.executions, 3)
+
+
+    def test_multilevel_source_and_intermediate_invalidation(self):
+        result = check_multilevel_invalidation()
+        self.assertTrue(result["pass"])
+        self.assertEqual(result["original"], (20, 23, 115))
+        self.assertEqual(result["changed_source"], (22, 25, 125))
+        self.assertEqual(result["changed_intermediate"], (22, 999, 4995))
+
+    def test_unknown_provenance_fails_closed(self):
+        from benchmarks.reuse_sweep import ProvenanceDAG
+        dag = ProvenanceDAG()
+        known = dag.compute(10, source_version="v1")
+        before = dag.executions
+        unknown = dag.compute(10, source_version=None)
+        self.assertEqual(known, unknown)
+        self.assertEqual(dag.executions - before, 3)
 
 if __name__ == "__main__":
     unittest.main()
