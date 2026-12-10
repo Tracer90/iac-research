@@ -254,3 +254,28 @@ The adversarial counterexample logic was executed directly in the local Python a
 - Exact-tuple-key control: correct value — confirmed.
 
 This validates the small counterexample arithmetic, not the complete repository test suite. An attempt to retrieve the branch files into a shell for a checkout-style local test was blocked by unavailable DNS/network access; that attempt ran **zero tests** and is not a passing test result. GitHub Actions reported a successful `Memory architecture prototype` workflow on the current head, but its visible steps are memory-contract compilation/contracts and evidence-fixture validation; it does not establish that `tests/test_reuse_sweep.py` ran. Do not claim that the adversarial repository test passed until a workflow or local run explicitly executes it.
+
+
+## Expanded adversarial metadata sweep — 2026-12-10
+
+Added `adversarial_metadata_sweep(cases=1000)` and `test_adversarial_metadata_sweep_1000_cases` to the research branch.
+
+The sweep was independently reconstructed and executed as a small Python snippet in the local container (not as a full checkout or full unittest run):
+
+- Cases: 1,000.
+- Cache key intentionally omits `y`: stale result detected in 1,000/1,000 constructed cases.
+- Lossy commutative sum key applied to order-sensitive inputs: 968 collisions, 968 incorrect reuse cases.
+- Exact tuple-key control: 0 mismatches in the constructed sweep.
+
+These rates are properties of the deliberately adversarial test generator, not estimates of real-world cache failure probability. The control demonstrates the tested input representation is adequate for these toy inputs only; it does not prove general cache correctness.
+
+### Evidence status
+
+- Code and regression tests are committed to the research branch.
+- The 1,000-case arithmetic sweep passed in the local container using a reconstructed snippet.
+- The repository's full `tests/test_reuse_sweep.py` suite has not yet been executed against a direct checkout, and no CI run has been confirmed to execute this test file. Keep this distinction explicit in reports.
+- PR #18 remains open and unmerged; `main` remains unchanged by these branch commits.
+
+### Next experiment
+
+Add dependency-metadata fault injection to small DAGs: randomly hide one real parent edge, then compare cached evaluation with full recomputation after mutating that parent. Track false reuse, detection rate, and fail-closed behavior. This moves from scalar counterexamples toward the graph dependency model, while still remaining separate from claims about semantic reasoning.
