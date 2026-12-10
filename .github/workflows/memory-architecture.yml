@@ -11,6 +11,11 @@ on:
       - "tests/test_memory_benchmark_fixture.py"
       - "tests/test_memory_abcs_scorer.py"
       - "tests/fixtures/poincare_memory_graph.json"
+      - "tests/test_reuse_sweep.py"
+      - "tests/test_safe_reuse.py"
+      - "tests/test_dependency_omission_depth.py"
+      - "tests/test_randomized_edge_faults.py"
+      - "tests/test_cache_policy_comparison.py"
       - "benchmarks/**"
       - ".github/workflows/memory-architecture.yml"
   push:
@@ -65,3 +70,22 @@ jobs:
               raise SystemExit("FAIL: fixture incorrectly promotes human review status")
           print(f"PASS: {len(graph.records)} records, {len(graph.edges)} edges; status isolation preserved.")
           PY
+
+  cache-reuse-experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact reuse and invalidation tests
+        run: |
+          python -m unittest discover -s tests -p 'test_safe_reuse.py' -v
+          python -m unittest discover -s tests -p 'test_reuse_sweep.py' -v
+      - name: Run dependency omission depth tests
+        run: python -m unittest discover -s tests -p 'test_dependency_omission_depth.py' -v
+      - name: Run randomized hidden-edge tests
+        run: python -m unittest discover -s tests -p 'test_randomized_edge_faults.py' -v
+      - name: Compare exact, faulty, and fail-closed policies
+        run: python -m unittest discover -s tests -p 'test_cache_policy_comparison.py' -v
