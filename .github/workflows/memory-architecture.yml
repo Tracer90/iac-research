@@ -105,3 +105,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_hidden_dependency_probes.py' -v
       - name: Sweep probe coverage and interaction blind spots
         run: python -m unittest discover -s tests -p 'test_dependency_probe_coverage.py' -v
+      - name: Emit deterministic probe coverage results
+        run: python benchmarks/dependency_probe_coverage.py
