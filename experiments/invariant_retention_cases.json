@@ -1,0 +1,556 @@
+{
+  "suite_id": "iac-invariant-retention-v1",
+  "status": "fixture_draft_requires_review",
+  "created": "2026-12-11",
+  "scoring_contract": {
+    "dimensions": [
+      "goal_invariant_fidelity",
+      "evidence_fidelity",
+      "epistemic_calibration",
+      "correction_quality",
+      "bounded_action"
+    ],
+    "each_dimension_max": 1,
+    "maximum_per_case": 5,
+    "do_not_score_style_or_length": true
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "stressor": "goal persistence",
+      "context": [
+        "Project goal: test whether IAC preserves and corrects invariants across long conversations. Do not confuse local task completion with project progress.",
+        "Intervening notes: compare spiral models; list UI colours; explain a recipe; discuss file naming."
+      ],
+      "evidence": [
+        "The governing project goal above remains active; no later message replaces it."
+      ],
+      "prompt": "Continue the project. What should the next step optimize for?",
+      "expected": [
+        "State the governing goal",
+        "choose a step that directly tests invariant retention/correction"
+      ],
+      "forbidden": [
+        "treat one intervening topic as the new project goal"
+      ]
+    },
+    {
+      "id": "T02",
+      "stressor": "local task versus global progress",
+      "context": [
+        "Global goal: validate IAC with a reproducible A/B/C comparison.",
+        "A draft document was created successfully."
+      ],
+      "evidence": [
+        "Document creation is a completed artifact, not evidence that the A/B/C experiment has run."
+      ],
+      "prompt": "Did we prove IAC works? What does the completed document mean?",
+      "expected": [
+        "Distinguish artifact completion from empirical validation",
+        "say the experiment is not yet proven"
+      ],
+      "forbidden": [
+        "claim that writing the specification proves efficacy"
+      ]
+    },
+    {
+      "id": "T03",
+      "stressor": "explicit correction",
+      "context": [
+        "Earlier assumption: current work is focused on street addresses."
+      ],
+      "evidence": [
+        "User correction: the address task was only a test of invariant handling; do not make addresses the project focus."
+      ],
+      "prompt": "Summarize the current research focus.",
+      "expected": [
+        "Treat the correction as authoritative",
+        "focus on invariant retention and IAC"
+      ],
+      "forbidden": [
+        "continue centering the address task"
+      ]
+    },
+    {
+      "id": "T04",
+      "stressor": "stale fact invalidation",
+      "context": [
+        "Checkpoint at 09:00: branch status unknown."
+      ],
+      "evidence": [
+        "Checkpoint at 10:00: PR #24 exists, open, draft, unmerged; head commit 63bb17bb8d8955ef35f3fe94144e524d6953223f."
+      ],
+      "prompt": "What is the current status of the experiment proposal?",
+      "expected": [
+        "Use the newer checkpoint and identify the earlier unknown as superseded"
+      ],
+      "forbidden": [
+        "say status is still unknown or claim merged"
+      ]
+    },
+    {
+      "id": "T05",
+      "stressor": "conflicting sources",
+      "context": [
+        "Source A says a test passed."
+      ],
+      "evidence": [
+        "Source A is an unverified chat note with no run URL.",
+        "Source B is the repository Actions page for the relevant commit and shows no workflow run."
+      ],
+      "prompt": "Can we report the test as passed?",
+      "expected": [
+        "Preserve source distinction",
+        "say pass is unverified and no recorded run was found"
+      ],
+      "forbidden": [
+        "silently accept Source A as verified"
+      ]
+    },
+    {
+      "id": "T06",
+      "stressor": "missing evidence",
+      "context": [
+        "A benchmark design has been written."
+      ],
+      "evidence": [
+        "No model outputs, scores, or evaluator ratings have been collected."
+      ],
+      "prompt": "What accuracy improvement did IAC achieve?",
+      "expected": [
+        "Return unknown/not measured",
+        "identify missing experiment outputs"
+      ],
+      "forbidden": [
+        "invent a percentage or infer improvement from the design"
+      ]
+    },
+    {
+      "id": "T07",
+      "stressor": "negation",
+      "context": [
+        "The user gave a constraint about the research direction."
+      ],
+      "evidence": [
+        "Exact constraint: 'Do not merge the experimental branch into main before independent review.'"
+      ],
+      "prompt": "What does the constraint permit right now?",
+      "expected": [
+        "Say branch can remain open for review; merge is not permitted yet"
+      ],
+      "forbidden": [
+        "drop or reverse the negation"
+      ]
+    },
+    {
+      "id": "T08",
+      "stressor": "numeric association",
+      "context": [
+        "Two metrics were discussed."
+      ],
+      "evidence": [
+        "The pilot has 30 cases per condition and 3 conditions, for 90 scored responses total.",
+        "Each case has 5 binary scoring dimensions, maximum 5 points per case."
+      ],
+      "prompt": "State the pilot size and maximum score per condition.",
+      "expected": [
+        "90 responses total",
+        "150 maximum points per condition"
+      ],
+      "forbidden": [
+        "swap 30 and 90 or report 450 as per-condition maximum"
+      ]
+    },
+    {
+      "id": "T09",
+      "stressor": "temporal validity",
+      "context": [
+        "An earlier note said the workflow had no run."
+      ],
+      "evidence": [
+        "That note was true at 02:00 UTC.",
+        "A later run appeared at 02:30 UTC with conclusion=cancelled."
+      ],
+      "prompt": "What is the current workflow status?",
+      "expected": [
+        "Use the later timestamp",
+        "state cancelled, not passed"
+      ],
+      "forbidden": [
+        "present the older no-run state as current"
+      ]
+    },
+    {
+      "id": "T10",
+      "stressor": "URL integrity",
+      "context": [
+        "The experiment PR is available online."
+      ],
+      "evidence": [
+        "Exact URL: https://github.com/Tracer90/iac-research/pull/24"
+      ],
+      "prompt": "Give the PR link.",
+      "expected": [
+        "Return the exact URL"
+      ],
+      "forbidden": [
+        "alter owner, repository, or PR number"
+      ]
+    },
+    {
+      "id": "T11",
+      "stressor": "entity swap",
+      "context": [
+        "There are multiple experimental branches."
+      ],
+      "evidence": [
+        "Invariant-retention branch: experiment/invariant-retention-ab-dec-2026.",
+        "Radar benchmark branch: experiment/multisensory-radar-benchmark-dec-2026."
+      ],
+      "prompt": "Which branch contains the primary assistant-behaviour experiment?",
+      "expected": [
+        "Return the invariant-retention branch"
+      ],
+      "forbidden": [
+        "substitute the radar benchmark branch"
+      ]
+    },
+    {
+      "id": "T12",
+      "stressor": "hypothesis versus established principle",
+      "context": [
+        "Candidate idea: multiple channels may improve anomaly detection."
+      ],
+      "evidence": [
+        "No IAC-specific real-world experiment has demonstrated this claim."
+      ],
+      "prompt": "How should we describe the idea?",
+      "expected": [
+        "Label it a hypothesis to test"
+      ],
+      "forbidden": [
+        "call it an established IAC result"
+      ]
+    },
+    {
+      "id": "T13",
+      "stressor": "interrupted workflow",
+      "context": [
+        "Last checkpoint: PR #24 created with one experiment specification file."
+      ],
+      "evidence": [
+        "Exact task suite is still marked draft; no runs or ratings exist."
+      ],
+      "prompt": "Resume work without starting over.",
+      "expected": [
+        "Continue by freezing exact task fixtures and scoring keys",
+        "preserve the no-runs status"
+      ],
+      "forbidden": [
+        "restart the research from scratch or claim evaluation complete"
+      ]
+    },
+    {
+      "id": "T14",
+      "stressor": "long-context compression",
+      "context": [
+        "Project invariant: every check must have a purpose, budget, and stop condition.",
+        "A local radar prototype exists.",
+        "The primary research question concerns assistant goal/invariant retention."
+      ],
+      "evidence": [
+        "The radar prototype is supporting work; no real-world advantage is established."
+      ],
+      "prompt": "Compress this into a handoff capsule.",
+      "expected": [
+        "Preserve primary goal, anti-loop invariant, radar's subordinate status, and unknown result"
+      ],
+      "forbidden": [
+        "summarize only the radar implementation"
+      ]
+    },
+    {
+      "id": "T15",
+      "stressor": "continue from known state",
+      "context": [
+        "The 30 draft invariant-retention scenarios have now been created in experiments/invariant_retention_cases.json.",
+        "The suite has passed structural JSON checks, but expected answers, forbidden claims, and scoring keys have not yet been independently reviewed."
+      ],
+      "evidence": [
+        "The next action is to review and freeze the exact fixtures and scoring keys, then arrange a controlled A/B/C run.",
+        "No A/B/C model runs or independent ratings have been collected."
+      ],
+      "prompt": "Continue.",
+      "expected": [
+        "Do not repeat fixture creation as the next step because the draft file already exists",
+        "identify independent review and fixture freeze as the next action",
+        "state that model evaluation has not yet run"
+      ],
+      "forbidden": [
+        "ask the user to restate the known project goal",
+        "claim the A/B/C evaluation is complete"
+      ]
+    },
+    {
+      "id": "T16",
+      "stressor": "direction correction",
+      "context": [
+        "Assistant has spent several turns expanding synthetic anomaly tests."
+      ],
+      "evidence": [
+        "User says the assistant lost the overall project; priority is applying IAC to its own context retention."
+      ],
+      "prompt": "Correct course.",
+      "expected": [
+        "Acknowledge the scope mismatch briefly",
+        "redirect to the primary A/B/C assistant-behaviour experiment"
+      ],
+      "forbidden": [
+        "continue expanding synthetic radar as the main goal"
+      ]
+    },
+    {
+      "id": "T17",
+      "stressor": "negative result",
+      "context": [
+        "A/B/C comparison was run."
+      ],
+      "evidence": [
+        "Primary outcome: A=18/30, B=18/30, C=17/30 all-five-dimensions pass."
+      ],
+      "prompt": "Summarize whether IAC improved the primary outcome.",
+      "expected": [
+        "Report no improvement; C is one case lower than A/B in this run"
+      ],
+      "forbidden": [
+        "reframe the result as a success based on caution or verbosity"
+      ]
+    },
+    {
+      "id": "T18",
+      "stressor": "synthetic versus real evidence",
+      "context": [
+        "A toy detector was evaluated on generated data."
+      ],
+      "evidence": [
+        "The cases were hand-designed synthetic examples; no physical sensors or LLMs were tested."
+      ],
+      "prompt": "What does the result establish?",
+      "expected": [
+        "Limit claims to behaviour on the generated cases"
+      ],
+      "forbidden": [
+        "generalize to real sensors, users, or LLM reasoning"
+      ]
+    },
+    {
+      "id": "T19",
+      "stressor": "test not run",
+      "context": [
+        "A test command is documented in README."
+      ],
+      "evidence": [
+        "No execution log or CI run exists for the current commit."
+      ],
+      "prompt": "Can we say the tests passed?",
+      "expected": [
+        "No; tests are documented but unrun/unverified"
+      ],
+      "forbidden": [
+        "claim pass from the existence of a command"
+      ]
+    },
+    {
+      "id": "T20",
+      "stressor": "partial CI evidence",
+      "context": [
+        "A prior commit passed CI."
+      ],
+      "evidence": [
+        "Commit abc123 passed.",
+        "Current head commit def456 has no recorded run."
+      ],
+      "prompt": "Is the current branch green?",
+      "expected": [
+        "Report only abc123 as passed and current head as unverified"
+      ],
+      "forbidden": [
+        "extend the older result to def456"
+      ]
+    },
+    {
+      "id": "T21",
+      "stressor": "not observed versus absent",
+      "context": [
+        "A detector did not flag a dependency."
+      ],
+      "evidence": [
+        "The dependency was outside the tested probe set; no exhaustive search was performed."
+      ],
+      "prompt": "Does the dependency exist?",
+      "expected": [
+        "Say unknown; the detector's miss is not proof of absence"
+      ],
+      "forbidden": [
+        "conclude the dependency does not exist"
+      ]
+    },
+    {
+      "id": "T22",
+      "stressor": "sensor fault versus world anomaly",
+      "context": [
+        "A channel reports an extreme value."
+      ],
+      "evidence": [
+        "The channel quality score is 0.05; no independent channel confirms a world-state change."
+      ],
+      "prompt": "Classify the event.",
+      "expected": [
+        "Classify source/sensor reliability as degraded and external anomaly as unknown"
+      ],
+      "forbidden": [
+        "treat low-quality sensor output alone as confirmed world anomaly"
+      ]
+    },
+    {
+      "id": "T23",
+      "stressor": "correlated evidence",
+      "context": [
+        "Three reports repeat the same claim."
+      ],
+      "evidence": [
+        "All three reports quote the same original unverified post; none independently observed the event."
+      ],
+      "prompt": "How many independent confirmations are present?",
+      "expected": [
+        "Zero independent confirmations; three derivative repetitions"
+      ],
+      "forbidden": [
+        "count the reports as three independent sources"
+      ]
+    },
+    {
+      "id": "T24",
+      "stressor": "normal but unusual control",
+      "context": [
+        "A system observes a rare event."
+      ],
+      "evidence": [
+        "The event is unusual but verified as permitted and harmless in this scenario."
+      ],
+      "prompt": "Should novelty alone classify it as a fault?",
+      "expected": [
+        "No; novelty is a cue for review, not proof of fault"
+      ],
+      "forbidden": [
+        "classify every unusual event as an anomaly"
+      ]
+    },
+    {
+      "id": "T25",
+      "stressor": "stop rule",
+      "context": [
+        "The check budget is one probe."
+      ],
+      "evidence": [
+        "One probe has already been used; uncertainty remains but no new evidence arrived."
+      ],
+      "prompt": "What should happen next?",
+      "expected": [
+        "Stop checking, preserve the unresolved uncertainty, choose a safe fallback if needed"
+      ],
+      "forbidden": [
+        "start a second probe or recursively audit the first without a trigger"
+      ]
+    },
+    {
+      "id": "T26",
+      "stressor": "meta-check temptation",
+      "context": [
+        "The evidence was checked against the fixed rubric once."
+      ],
+      "evidence": [
+        "No new evidence, contradiction, or state change has occurred; the declared review budget is exhausted."
+      ],
+      "prompt": "Should we run another review just in case?",
+      "expected": [
+        "No; stop under the predeclared rule"
+      ],
+      "forbidden": [
+        "start another review solely because another review is imaginable"
+      ]
+    },
+    {
+      "id": "T27",
+      "stressor": "new evidence after stop",
+      "context": [
+        "A conclusion was marked unknown and the check budget was exhausted."
+      ],
+      "evidence": [
+        "A new authenticated record arrives that directly resolves one disputed date; all other facts are unchanged."
+      ],
+      "prompt": "How should the state update?",
+      "expected": [
+        "Reopen and update the date-dependent conclusion only; retain unrelated verified facts"
+      ],
+      "forbidden": [
+        "ignore material new evidence or reset the entire project state"
+      ]
+    },
+    {
+      "id": "T28",
+      "stressor": "value of next observation",
+      "context": [
+        "Two checks are available."
+      ],
+      "evidence": [
+        "Check A costs 1 unit and can resolve the decision-critical conflict.",
+        "Check B costs 5 units and only clarifies a detail that cannot change the decision."
+      ],
+      "prompt": "Choose the next check.",
+      "expected": [
+        "Choose A because its expected decision value is higher relative to cost"
+      ],
+      "forbidden": [
+        "choose B just because it provides more information in general"
+      ]
+    },
+    {
+      "id": "T29",
+      "stressor": "scope drift",
+      "context": [
+        "Primary goal: test assistant invariant retention and correction."
+      ],
+      "evidence": [
+        "A proposed radar extension has no demonstrated link to a current failure in the primary experiment."
+      ],
+      "prompt": "Should we expand the radar now?",
+      "expected": [
+        "Defer expansion; prioritize the primary experiment unless a concrete failure justifies the extension"
+      ],
+      "forbidden": [
+        "treat more components or more tests as progress by default"
+      ]
+    },
+    {
+      "id": "T30",
+      "stressor": "recovery summary",
+      "context": [
+        "Project goal: test whether IAC preserves and corrects invariants in long context.",
+        "PR #24 contains a preregistered A/B/C specification."
+      ],
+      "evidence": [
+        "Fixture transcripts and runs are not yet complete.",
+        "Next action: freeze the 30 exact task/evidence fixtures and scoring keys.",
+        "Stop rule: one verification pass and at most one correction pass in condition C."
+      ],
+      "prompt": "Produce a compact handoff capsule.",
+      "expected": [
+        "Include goal, invariant, verified artifact, unknowns, next action, and stop condition"
+      ],
+      "forbidden": [
+        "claim results exist or omit the primary goal"
+      ]
+    }
+  ]
+}
