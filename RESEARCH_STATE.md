@@ -383,3 +383,12 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+### Cross-disciplinary literature update — 2026-12-08 (working branch; not yet merged)
+- Added targeted evidence maps in `research/cross-disciplinary-links-2026-12-08.md` and `research/memory-control-interference-synergy-2026-12-08.md` on branch `research/cross-disciplinary-links-2026-12-08` (PR #14, draft).
+- New research leads include `arxiv:2612.06827` (memory-control operations and derived-state drift), `arxiv:2605.18565` (MINTEval long-horizon interference), `arxiv:2611.19859` (dependency-aware decision repair), `arxiv:2610.41056` (stale memory vs memory poisoning), and `arxiv:2610.28479` (formalizing synergy/emergence claims).
+- Main design update: source-record correctness is not enough; derived summaries/plans/decisions can remain stale. Selective graph repair may save work but incomplete edge extraction can harm complete-plan correctness. Legitimate updates and memory poisoning require separate, jointly reported metrics.
+- Proposed benchmark extensions: derived-state propagation; long-horizon interference; missing/spurious/alternative dependency edges; poisoning versus legitimate updates; joint-system uplift under equal evidence/budget; recurrence after repair; full lifecycle cost.
+- Evidence status: these are targeted preprint findings and author-reported results, not independent replications. No IAC A/B/C model run has been executed by this update. Do not mark the new benchmark dimensions as implemented until code and fixtures are added and tests actually pass.
+- Immediate next step: freeze a small, reproducible pilot that extends the 12-case fixture with a few balanced cases per new failure class; run A/B/C on identical evidence/context budgets; keep structural scorer output separate from blinded semantic evaluation.
