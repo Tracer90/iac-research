@@ -383,3 +383,26 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+## 25. Adaptive refinement benchmark fixture — 2026-12-09
+
+### Added on isolated branch `feat/adaptive-refinement-benchmark`; proposed in [PR #17](https://github.com/Tracer90/iac-research/pull/17)
+
+- `benchmarks/adaptive_refinement_protocol.md` defines three conditions: A baseline; B adaptive refinement capped at three cycles without an external verifier; C adaptive refinement with independent external verification.
+- `benchmarks/adaptive_refinement_cases.json` contains 13 synthetic pilot cases for invariant retention, epistemic status, zero-state distinctions, source independence, factual verification, seeded error correction, evidence scope, and cross-session stability.
+- `tests/test_memory_adaptive_refinement_fixture.py` validates required fixture fields, unique IDs, task-family coverage, the unanswerable control, and explicit not-run status.
+- CI: [run 48288737949](https://github.com/Tracer90/iac-research/actions/runs/48288737949) completed successfully; compile, memory contract test discovery, and the scoped evidence fixture step passed. This verifies repository contracts only; it is not a model benchmark result.
+- Earlier push checks [run 48288673669](https://github.com/Tracer90/iac-research/actions/runs/48288673669) and [run 48288683691](https://github.com/Tracer90/iac-research/actions/runs/48288683691) also succeeded before the final fixture-test commit.
+
+### Research framing
+
+MOSAIC (arXiv:2610.29249) motivates stage-local diagnosis of representation/retrieval/delivery/reading; MemoryArena (arXiv:2602.16313) motivates evaluating whether memory changes decisions across sessions; Random Remask-Denoise (arXiv:2610.30744) motivates testing iterative correction as an analogy. None of these papers establishes that this orchestration will improve a conventional assistant.
+
+### Status and next gate
+
+- Adaptive-vs-baseline comparison: **NOT RUN**.
+- External-verification effect: **NOT MEASURED**.
+- Quality, invariant retention, cross-session stability, latency, token usage, and monetary cost: **NOT MEASURED**.
+- The 13-case fixture is synthetic and exploratory, not statistically powered. Before model runs, independently review gold rubrics, freeze a fixture hash, run A/B/C in fresh matched sessions, preserve all raw traces, and blind-score natural-language answers.
+- Do not merge this proposal into `main` or claim effectiveness solely because CI passes.

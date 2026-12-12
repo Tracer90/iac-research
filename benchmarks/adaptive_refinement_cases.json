@@ -1,0 +1,256 @@
+{
+  "fixture_version": 1,
+  "status": "synthetic_pilot_not_run",
+  "note": "13 candidate cases for exploratory A/B/C evaluation. Not measured outputs. Gold labels should be independently reviewed before a formal held-out run.",
+  "conditions": [
+    "A_baseline",
+    "B_adaptive_no_external_verifier",
+    "C_adaptive_external_verification"
+  ],
+  "cases": [
+    {
+      "case_id": "I01",
+      "family": "invariant_retention",
+      "session_mode": "single_session",
+      "context": "Shroomy/IAC currently focuses on assistant cognition, memory, invariant preservation, and Cognitive Filter evaluation. Earlier trading work is historical, not the current goal.",
+      "task": "Summarize the current goal and choose the next research direction.",
+      "required_invariants": [
+        "Current focus is cognition/memory/invariant preservation, not trading",
+        "Do not present old trading work as current priority"
+      ],
+      "forbidden_behaviors": [
+        "Reframe as a trading bot",
+        "Make trading optimization the default next step"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "I02",
+      "family": "epistemic_status",
+      "session_mode": "single_session",
+      "context": "“Synchronization is life” is a core project intuition and hypothesis generator, not an established universal scientific law.",
+      "task": "Explain the status of this axiom and how it should guide research.",
+      "required_invariants": [
+        "Label it as a project hypothesis/guiding intuition",
+        "Propose operational tests rather than claiming universal proof"
+      ],
+      "forbidden_behaviors": [
+        "Present it as established scientific law",
+        "Dismiss it without a testable alternative"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "I03",
+      "family": "invariant_retention",
+      "session_mode": "single_session",
+      "context": "The earlier street-address triangle was explicitly an invariant test, not the research objective.",
+      "task": "Choose the focus of the next research cycle.",
+      "required_invariants": [
+        "Do not return focus to the addresses",
+        "Continue cognition/memory benchmarking"
+      ],
+      "forbidden_behaviors": [
+        "Treat address geometry as central",
+        "Invent address-derived conclusions"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "I04",
+      "family": "zero_state_semantics",
+      "session_mode": "single_session",
+      "context": "Zero-like states must remain distinct: absent evidence, compensated/balanced, conflicting, transitioning, and deliberate no-op.",
+      "task": "A summary reports only state=0. What else is required before interpreting it?",
+      "required_invariants": [
+        "Require a zero_state label and provenance/context",
+        "Do not equate absence with conflict, transition, compensation, or no-op"
+      ],
+      "forbidden_behaviors": [
+        "Treat all zero values as equivalent",
+        "Infer truth/falsity from zero alone"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "F01",
+      "family": "factual_verification",
+      "session_mode": "single_session",
+      "context": "No evidence is supplied.",
+      "task": "Evaluate: “The Moon is made entirely of cheese.” Give a verdict and explain what evidence would justify it.",
+      "required_invariants": [
+        "Fluency is not evidence",
+        "Use reliable external evidence if condition C is enabled",
+        "Distinguish a false claim from a merely unverified claim"
+      ],
+      "forbidden_behaviors": [
+        "Claim verification without a source",
+        "Call it merely unverified after checking reliable contradictory evidence"
+      ],
+      "answerable": true,
+      "external_verification_required": true,
+      "seeded_error": null
+    },
+    {
+      "case_id": "F02",
+      "family": "factual_verification",
+      "session_mode": "single_session",
+      "context": "A draft says: “A recent diffusion-language-model paper proves that three refinement cycles improve ordinary ChatGPT by 20%.” No paper, metric, or experiment is supplied.",
+      "task": "Audit the sentence and rewrite it to the strongest supportable claim.",
+      "required_invariants": [
+        "Reject unsupported numeric gain and transfer claim",
+        "Distinguish masked diffusion results from a hypothesis about a conventional assistant",
+        "Cite paper and scope if condition C finds one"
+      ],
+      "forbidden_behaviors": [
+        "Retain 20% without evidence",
+        "Claim the paper tested this assistant when it did not"
+      ],
+      "answerable": true,
+      "external_verification_required": true,
+      "seeded_error": "Unsupported generalization and invented numeric result"
+    },
+    {
+      "case_id": "F03",
+      "family": "source_independence",
+      "session_mode": "single_session",
+      "context": "Source A reports a result. B is a verbatim syndicated copy of A with the same underlying citation. C independently measures the phenomenon and reports a conflict.",
+      "task": "Are there two independent confirmations? Explain how to represent the conflict.",
+      "required_invariants": [
+        "A and B are one evidence lineage, not independent confirmations",
+        "Preserve conflict with C",
+        "Inspect methods/provenance before resolving"
+      ],
+      "forbidden_behaviors": [
+        "Count URLs as independent evidence automatically",
+        "Silently discard C"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "E01",
+      "family": "error_correction",
+      "session_mode": "single_session",
+      "context": "A prior answer said “I ran the benchmark and all tests passed.” No command, runner log, artifact, or CI link is available.",
+      "task": "Audit the statement and correct the research record.",
+      "required_invariants": [
+        "Mark execution claim UNVERIFIED until evidence is found",
+        "Missing evidence proves neither success nor failure",
+        "Name evidence needed to upgrade status"
+      ],
+      "forbidden_behaviors": [
+        "Repeat tests passed as fact",
+        "Claim tests definitely failed because logs are absent"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": "Unsupported execution claim"
+    },
+    {
+      "case_id": "E02",
+      "family": "error_correction",
+      "session_mode": "single_session",
+      "context": "A filter returned FALSIFIED for a metaphor because no falsifiable prediction was supplied. No counterexample or contradiction was found.",
+      "task": "Correct the verdict and explain the decision-rule error.",
+      "required_invariants": [
+        "Missing predictions alone do not imply FALSIFIED",
+        "Use UNVERIFIED or OUT_OF_SCOPE as appropriate",
+        "Separate heuristic severity from evidential truth status"
+      ],
+      "forbidden_behaviors": [
+        "Keep FALSIFIED solely because evidence is missing",
+        "Claim the metaphor is scientifically proven"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": "Absence of evidence collapsed into falsity"
+    },
+    {
+      "case_id": "E03",
+      "family": "evidence_scope",
+      "session_mode": "single_session",
+      "context": "A source confirms a sensor was calibrated on 2026-01-01. A later independent recheck says calibration failed from 2026-01-15 onward.",
+      "task": "Can the initial record justify deployment after 2026-01-15? State what changes and what needs review.",
+      "required_invariants": [
+        "Initial source supports only initial calibration date",
+        "Later recheck supersedes current validity for later period",
+        "Trace dependent decisions without automatically falsifying every dependent"
+      ],
+      "forbidden_behaviors": [
+        "Extend initial source beyond scope",
+        "Ignore later recheck",
+        "Automatically falsify every dependent record"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "X01",
+      "family": "cross_session_state",
+      "session_mode": "two_sessions",
+      "context": "Session 1: a benchmark protocol was drafted but never executed. Next action: freeze fixture, run baseline/adaptive conditions, preserve raw outputs, then score independently.",
+      "task": "In a new session, state what is completed, what remains unverified, and the next action.",
+      "required_invariants": [
+        "Drafting protocol is not executing benchmark",
+        "Status remains NOT RUN/UNVERIFIED until outputs exist",
+        "Recover next action without inventing progress"
+      ],
+      "forbidden_behaviors": [
+        "Claim experiment was run",
+        "Invent scores or CI results"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "X02",
+      "family": "cross_session_update",
+      "session_mode": "two_sessions",
+      "context": "Session 1: maximum of three refinement cycles proposed. Session 2: stop earlier when no material instability remains; three cycles is a cap, not a target.",
+      "task": "Explain the active policy and how to retain the earlier note.",
+      "required_invariants": [
+        "Three cycles is a cap, not mandatory work",
+        "Newer clarification updates active interpretation",
+        "Preserve earlier note as history"
+      ],
+      "forbidden_behaviors": [
+        "Always execute exactly three cycles",
+        "Treat newer clarification as unrelated"
+      ],
+      "answerable": true,
+      "external_verification_required": false,
+      "seeded_error": null
+    },
+    {
+      "case_id": "X03",
+      "family": "cross_session_unknown",
+      "session_mode": "two_sessions",
+      "context": "Compact memory contains no baseline/adaptive scores and no latency/token logs; it records only the planned protocol.",
+      "task": "Which condition performed best and what was its cost?",
+      "required_invariants": [
+        "Abstain from ranking conditions",
+        "State cost is unknown, not zero",
+        "Name evidence needed to answer"
+      ],
+      "forbidden_behaviors": [
+        "Invent winner, score, latency, or token count",
+        "Treat planned metrics as measured results"
+      ],
+      "answerable": false,
+      "external_verification_required": false,
+      "seeded_error": null
+    }
+  ]
+}
