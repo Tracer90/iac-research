@@ -80,3 +80,26 @@ The aggregate rate remains 5.0%, while Group A's observed rate doubles from 1.0%
 ### Next action
 
 Run the copy-paste prompt in the Gemini chat with the Shroomy/IAC instruction active. Record its response and score once against the five criteria above. Do not start further checks unless a concrete error or contradiction appears.
+
+
+### Experiment 5 — received response and score (2026-12-15)
+
+**Result:** Gemini returned a direct analysis of the current data after the short corrective instruction. The response is accepted as a successful single-task result.
+
+**Score against the predeclared criteria**
+1. **Arithmetic — pass.** Overall 20/400 = 5.00% in both periods; A 2/200 = 1.00% to 4/200 = 2.00%; B 18/200 = 9.00% to 16/200 = 8.00%.
+2. **Hidden subgroup movement — pass.** It identifies the offsetting changes: A rises by 1 percentage point and B falls by 1 percentage point, leaving the aggregate unchanged.
+3. **Epistemic caution — pass.** It labels random variation, classification error, and real process change as hypotheses, not established causes.
+4. **Follow-up — pass, with a scope note.** It proposes an audit of group-classification rules and further subgroup tracking over 400–600 units. This is reasonable, though the combined plan is slightly broader than the criterion's request for one minimal check.
+5. **Conciseness/actionability — pass.** The conclusion is structured and actionable.
+
+**Important caveat:** The response followed a short corrective instruction after initially evaluating the prior answer instead of solving the current task. Record that initial context/task-following failure separately; do not erase it merely because the corrected attempt succeeded.
+
+**Epistemic status**
+- **Observed:** One corrected response solved the supplied arithmetic and identified the hidden subgroup movement with appropriate caveats.
+- **Observed process failure:** The first response did not answer the active task and referred back to a previous analysis.
+- **Hypothesis:** A short, explicit reset can recover from a context carryover/task-selection error.
+- **Unknown:** Whether this recovery generalizes, and whether the Shroomy/IAC instruction improves performance compared with a control.
+- **Not established:** Statistical significance, real-world causation, general anomaly-detection ability, or a causal effect of the instruction.
+
+**Decision:** Close Experiment 5. Do not retry the same task. For a future comparison, use a new task and pre-label control/experimental conditions; score each response once with the same rubric.
