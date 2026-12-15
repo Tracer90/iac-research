@@ -119,3 +119,30 @@ The clearest shared risk in the available evidence is **coherent completion outr
 **Minimal falsifiable test:** Select one held-out prior episode and provide a new chat only the existing project state/recovery note. Score once whether the continuation correctly recovers the goal, source/status of key claims, last correction, and next action without fabricating missing context. Compare against a compact plain summary under the same evidence/token budget, following `benchmarks/memory_abcs_protocol.md`. Record failures; do not infer general efficacy from one case.
 
 **Status:** Candidate invariant; design overlap confirmed by repository inspection; runtime integration and effectiveness remain UNVERIFIED.
+
+
+## 2026-12-15 — Existing implementation gap analysis
+
+**Scope inspected:** `memory/evidence_graph.py`, `memory/store.py`, `tests/test_memory_evidence_graph.py`, `tests/test_memory_store.py`, `benchmarks/memory_abcs_protocol.md`, `benchmarks/memory_abcs_cases.json`, `benchmarks/score_memory_abcs.py`, and `.github/workflows/memory-architecture.yml` on `research/mathematical-radar-dec-2026`.
+
+| Requirement for cross-chat continuity | Existing artifact / observed behavior | Gap / status |
+|---|---|---|
+| Preserve claims, sources, status and typed relationships | `memory/evidence_graph.py`: typed records/edges, explicit statuses, zero-state labels, dependency and supersession traversal | **Implemented as a prototype data structure**; no evidence here of automatic ingestion from ChatGPT conversations |
+| Persist across process restarts | `memory/store.py`: append-only JSONL event log with sequence and hash chain; round-trip/tamper tests exist | **Implemented as a local persistence prototype**; no app-level sync or external hash anchoring shown |
+| Preserve corrections / superseded versions | Graph supports `supersedes`; tests ensure old records remain | **Partially represented**; no demonstrated automatic conversion of chat corrections into new linked records |
+| Recover current goal, last correction and next action | Benchmark fixture includes an interruption-recovery case and next-step record | **Specified as a test case**, not evidence of real cross-chat recovery |
+| Retrieve relevant context under equal budget | ABC protocol specifies A summary / B structured facts / C provenance graph and equal evidence/token budget | **Protocol + synthetic fixture/scorer exist**; no measured model A/B/C results found in inspected artifacts |
+| Preserve recurring process across unrelated topics | New candidate invariant in this audit | **Conceptual requirement only**; not yet encoded as a distinct tested record type or evaluated on real episodes |
+| ChatGPT app automatically shares full history across chats | No inspected artifact demonstrates this integration | **Unverified / not assumed** |
+
+### Important verification result
+
+GitHub Actions run **49593679624** for commit `f24f6a7fa67fe074a45ba0c4d3b2e9b0755fb465` completed with conclusion **success**. Both jobs (`memory-contracts` and `cache-reuse-experiments`) passed, including memory contract tests and the scoped fixture validation.
+
+Interpretation limit: this establishes that the repository's configured contract tests passed for that commit. It does **not** establish semantic memory quality, successful continuation across actual ChatGPT chats, or a benefit over a plain summary. The synthetic ABC fixture explicitly states it contains no measured model outputs.
+
+### Decision
+
+Do not add another bridge module. The most defensible next step is a **small retrieval/recovery comparison using the existing ABC protocol and one real, held-out episode**, with identical source material and a fixed context budget. Compare the plain summary against the existing structured/provenance representation. Human-score whether the continuation recovers: (1) the goal, (2) provenance/status, (3) the last correction, (4) the next action, and (5) missing/unknown information without invention.
+
+If no model/retrieval execution path is available in this repository, report that integration gap instead of simulating a model result. No runtime integration or effectiveness claim is made here.
