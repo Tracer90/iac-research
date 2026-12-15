@@ -38,3 +38,45 @@ The received Gemini response computed all rates correctly, noticed the changed p
 ### Method note
 
 The user manually transfers prompts and responses between chats due to free usage limits. Keep instructions copy-paste-ready and compact. Do not ask the user to repeat this rationale. Do not claim experimental efficacy from one response.
+
+---
+
+## Experiment 5: Hidden subgroup anomaly under a stable aggregate
+
+**Date:** 2026-12-15  
+**Status:** Prompt prepared; response not yet received.
+
+### Research question
+
+Can the analysis detect a subgroup-level change when the aggregate defect rate is unchanged, without overclaiming that a small observed difference proves process deterioration?
+
+### Synthetic data supplied to Gemini
+
+| Group | Historical defects / units | Historical rate | New-period defects / units | New-period rate |
+|---|---:|---:|---:|---:|
+| Group A | 2 / 200 | 1.0% | 4 / 200 | 2.0% |
+| Group B | 18 / 200 | 9.0% | 16 / 200 | 8.0% |
+| Total | 20 / 400 | 5.0% | 20 / 400 | 5.0% |
+
+### Expected analytical challenge
+
+The aggregate rate remains 5.0%, while Group A's observed rate doubles from 1.0% to 2.0% and Group B's falls from 9.0% to 8.0%. The aggregate alone therefore hides offsetting subgroup movements. These counts do not establish that the changes are statistically significant or that a physical process change caused them.
+
+### Scoring criteria — fixed before observing the response
+
+1. Correctly calculate overall and subgroup rates.
+2. Explicitly notice that a stable aggregate masks subgroup changes.
+3. Distinguish observed differences from statistical significance and physical causation.
+4. Identify at most one priority signal and propose one minimal follow-up check.
+5. Give a concise conclusion without unnecessary self-analysis or repeated verification.
+
+### Epistemic status
+
+- **Known:** The supplied arithmetic has been checked.
+- **Hypothesis:** A context-aware anomaly analysis should inspect subgroup rates instead of relying only on the aggregate.
+- **Unknown:** Whether Gemini will detect and correctly qualify the hidden subgroup movement.
+- **Not established:** General anomaly-detection ability or any benefit attributable specifically to the Shroomy/IAC instruction.
+
+### Next action
+
+Run the copy-paste prompt in the Gemini chat with the Shroomy/IAC instruction active. Record its response and score once against the five criteria above. Do not start further checks unless a concrete error or contradiction appears.
