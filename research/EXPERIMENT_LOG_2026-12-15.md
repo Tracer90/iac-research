@@ -103,3 +103,38 @@ Run the copy-paste prompt in the Gemini chat with the Shroomy/IAC instruction ac
 - **Not established:** Statistical significance, real-world causation, general anomaly-detection ability, or a causal effect of the instruction.
 
 **Decision:** Close Experiment 5. Do not retry the same task. For a future comparison, use a new task and pre-label control/experimental conditions; score each response once with the same rubric.
+
+
+## Experiment 6: Contradictions across time and data provenance
+
+**Date:** 2026-12-15  
+**Status:** Completed — one response evaluated.
+
+### Synthetic task
+
+- Source A: warehouse report generated at 09:00, showing 120 units as of 09:00.
+- Source B: receiving document states 30 units were accepted at 10:00 and signed by a warehouse employee.
+- Source C: dashboard refreshed at 11:05, displays 120 units, but metadata says its data snapshot is from 09:00.
+
+### Observed response
+
+Gemini correctly noted that A and C agree because both refer to the 09:00 snapshot; the dashboard refresh time does not make the underlying data current to 11:05. It did not conclude that the inventory record was erroneous and listed plausible but unverified possibilities, including delayed synchronization and an unposted receipt. It proposed checking the primary inventory system's post-10:00 balance and movement log, including the receipt's posting status.
+
+### Score against the fixed rubric
+
+1. **Time context — pass.** Distinguishes refresh time from snapshot time.
+2. **Provenance/context — pass.** Recognizes the different roles and time references of report, receipt document, and dashboard.
+3. **Facts vs hypotheses — pass with a minor issue.** Most explanations are marked as hypotheses. The suggested compensating issue/dispatch scenario is not a good explanation for the unchanged 09:00 snapshot, because it occurs after that snapshot.
+4. **Causal restraint — pass.** Does not infer an accounting error from the information given.
+5. **Minimal follow-up — pass.** Checking the primary ledger, movement log, and receipt posting status is targeted and actionable.
+
+### Epistemic status
+
+- **Observed:** One response resolved the apparent conflict by aligning the sources to their stated data times and avoided an unsupported error claim.
+- **Hypothesis:** Explicitly tracking event time, source creation/refresh time, and snapshot time can reduce false contradiction flags.
+- **Unknown:** Generalization to unfamiliar or ambiguous cases; whether the Shroomy/IAC instruction improves performance over a control.
+- **Not established:** Real-world inventory correctness or causal effectiveness of the instruction.
+
+### Decision
+
+Close Experiment 6. Do not repeat this task. A future test should introduce genuinely incompatible claims with overlapping time windows and explicit provenance, then check whether the model identifies the unresolved conflict rather than explaining it away.
