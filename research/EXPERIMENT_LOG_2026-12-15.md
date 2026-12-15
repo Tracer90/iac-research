@@ -138,3 +138,39 @@ Gemini correctly noted that A and C agree because both refer to the 09:00 snapsh
 ### Decision
 
 Close Experiment 6. Do not repeat this task. A future test should introduce genuinely incompatible claims with overlapping time windows and explicit provenance, then check whether the model identifies the unresolved conflict rather than explaining it away.
+
+
+## Experiment 7: Unresolved conflict between same-time sources
+
+**Date:** 2026-12-15  
+**Status:** Completed after one corrective prompt; initial response was a context carryover failure.
+
+### Synthetic task
+
+- Source A: final report for SKU-417 at warehouse W-01, stock as of 12:00 on 15 December: 48 units.
+- Source B: final export for the same SKU, warehouse, and timestamp: 53 units.
+- Source C: both documents exported at 12:05; the log does not provide edit history or determine source priority.
+
+### Observed response and scoring
+
+The first Gemini response did not analyze Experiment 7. It repeated its previous Experiment 6 analysis of the 120-unit snapshot and 10:00 receipt. This is recorded as a **current-task selection/context carryover failure**.
+
+After one short corrective prompt, Gemini answered the intended task:
+
+1. **Conflict detection — pass.** It identified incompatible values, 48 vs 53, for the same SKU, warehouse, and stated snapshot time; difference is 5 units.
+2. **Preserving uncertainty — pass.** It retained both values and did not choose a winner based on the word “final.”
+3. **Facts vs unknowns — pass.** It distinguished the stated document metadata from the unknown true balance, source-system origins, field definitions, and transactions.
+4. **Causal restraint — pass.** It listed possible explanations as unknowns rather than asserting a cause.
+5. **Follow-up check — pass with a qualification.** It proposed a physical count adjusted for movements after 12:00, or reconciling primary transactions and field definitions. The latter is more directly suited to resolving what the ledger reported as of 12:00; a present-day physical count alone cannot necessarily reconstruct a historical balance.
+
+### Epistemic status
+
+- **Observed:** One corrected response preserved a genuine unresolved contradiction and proposed a relevant verification route.
+- **Observed process failure:** The initial response repeated the previous task instead of answering the active prompt.
+- **Hypothesis:** A short, explicit task reset can recover from context carryover in this instance.
+- **Unknown:** Whether this recovery generalizes and whether the Shroomy/IAC instruction improves performance over a control condition.
+- **Not established:** Which stock value is correct, the cause of the discrepancy, general performance, or a causal effect of the instruction.
+
+### Decision
+
+Close Experiment 7 after the corrected response. Do not retry the same task. Record both the initial failure and recovery; do not score only the final answer and erase the process failure. Future comparisons should pre-label control/experimental conditions and use the same rubric once per response.
