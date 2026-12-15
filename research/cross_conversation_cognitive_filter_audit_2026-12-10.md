@@ -100,3 +100,22 @@ The clearest shared risk in the available evidence is **coherent completion outr
 - ChatGPT history was available through current context and prior summaries, not a complete export; comparisons are asymmetric.
 - No blind annotation, independent human scoring, or baseline-vs-filter experiment has yet been run.
 - Claims about broad model tendencies remain hypotheses until reproduced on a balanced sample.
+
+
+## 2026-12-15 — Candidate invariant: continuity across fragmented chats
+
+**Observation:** The user describes a persistent way of thinking that moves across unrelated subject areas (e.g. IAC research to visual preferences in clothing) while repeating a similar operation: notice a signal, detect recurrence, connect observations, form a hypothesis, and consider a test. The user also explicitly notes that the work is distributed across separate chats connected only by partial context.
+
+**Interpretation:** The potentially stable object is not the topic or a complete transcript, but the recurring operation and its provenance across topic/chat boundaries. This is a candidate invariant, not a diagnosis and not proof of a single cognitive mechanism.
+
+**Candidate invariant — CONTEXTUAL_PROCESS_CONTINUITY:** When work resumes across a chat/topic/model boundary, preserve enough provenance-linked state to recover (a) the current goal, (b) recurring operations or candidate invariants, (c) observations vs hypotheses vs verified results, (d) corrections and superseded claims, and (e) the next unresolved action. Do not infer missing history or equate similar patterns with identical causes.
+
+**Implementation audit / anti-duplication decision:**
+- Reuse the existing `RESEARCH_STATE.md`, this cross-conversation audit, `research/error_driven_filter_correction.md`, and `benchmarks/memory_abcs_protocol.md` before proposing another memory layer.
+- Do **not** create a separate `CONTEXT_BRIDGE.md` or new bridge subsystem at this stage. Existing artifacts already cover recovery state, provenance/error records, and a proposed comparison of summary vs structured memory vs provenance graph.
+- Current repository evidence establishes that these designs are documented; it does **not** establish that the ChatGPT app automatically shares full history across chats, that the proposed memory graph is integrated into the app, or that the architecture improves outcomes.
+- The next engineering question is a gap analysis: map the invariant's required fields to existing artifacts and identify only missing fields or behaviors. If the mapping is complete, make no code change.
+
+**Minimal falsifiable test:** Select one held-out prior episode and provide a new chat only the existing project state/recovery note. Score once whether the continuation correctly recovers the goal, source/status of key claims, last correction, and next action without fabricating missing context. Compare against a compact plain summary under the same evidence/token budget, following `benchmarks/memory_abcs_protocol.md`. Record failures; do not infer general efficacy from one case.
+
+**Status:** Candidate invariant; design overlap confirmed by repository inspection; runtime integration and effectiveness remain UNVERIFIED.
