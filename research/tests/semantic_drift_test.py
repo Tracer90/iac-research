@@ -30,6 +30,7 @@ CASES = [
 ]
 
 AMBIGUITY_MARKERS = ("around", "roughly", "approximately", "usually", "unless", "except", "waived")
+UNSUPPORTED_SCOPE_MARKERS = ("average", "every case", "per inspected item", "per production batch", "associated with", "causes")
 
 def simple_validator(source, encoded):
     """Naive exact-text baseline. It has no semantic normalization."""
@@ -39,6 +40,8 @@ def parse_threshold(text):
     s = text.lower().strip()
     if any(marker in s for marker in AMBIGUITY_MARKERS):
         return ("ambiguous", None, None)
+    if any(marker in s for marker in UNSUPPORTED_SCOPE_MARKERS):
+        return ("unsupported", None, None)
     patterns = [
         (r"\b(?:at least|no less than|greater than or equal to|\d+ or more)\s*(\d+)?\b", ">=", None),
         (r"\b(?:more than|over|greater than)\s*(\d+)\b", ">", 1),
