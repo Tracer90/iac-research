@@ -44,7 +44,7 @@ def parse_threshold(text):
         return ("unsupported", None, None)
     patterns = [
         (r"\b(?:at least|no less than|greater than or equal to|\d+ or more)\s*(\d+)?\b", ">=", None),
-        (r"\b(?:more than|over|greater than)\s*(\d+)\b", ">", 1),
+        (r"\b(?<!no )(?:more than|over|greater than)\s*(\d+)\b", ">", 1),
         (r"\b(?:at most|no more than|less than or equal to)\s*(\d+)\b", "<=", 1),
         (r"\b(?:below|under|less than)\s*(\d+)\b", "<", 1),
     ]
