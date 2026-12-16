@@ -100,7 +100,6 @@ Keep the ternary state {-1, 0, +1} as a representation under test, not a univers
 - **Epistemic status:** Useful visualization and hypothesis-generation technique; not a scientific claim about the literal geometry of cognition.
 - **Next check:** Convert one idea at a time into a formal model and a falsifiable experiment.
 
-
 ## Source audit update — 2026-12-10
 
 ### Matrix multiplication exponent claim
@@ -137,7 +136,6 @@ The cache key includes the exact immutable input, the actual context value, cont
 
 Scale the workload to many distinct tasks with controlled repetition rates (0%, 25%, 50%, 90%), measure repeated runs and medians, include memory overhead and invalidation cases, and verify exact output equivalence. Then test a small dependency-DAG workload. Only after that should the method be tested on held-out IAC tasks with an independent oracle.
 
-
 ## Controlled safe-reuse sweep — 2026-12-10
 
 Added `benchmarks/reuse_sweep.py` and `tests/test_reuse_sweep.py` to test controlled repeat rates and a small dependency-DAG invalidation case.
@@ -170,7 +168,6 @@ A toy dependency graph computes `source -> doubled value -> derived value`. Chan
 ### Next experiment
 
 Before applying this to reasoning, test dependency invalidation with multi-level DAGs, mutation of intermediate nodes, missing/unknown provenance, and explicit cache-key collision attempts. Then use held-out tasks with a separate oracle and report correctness regressions as well as compute/time savings.
-
 
 ## Follow-up: multi-level DAG and provenance fail-closed — 2026-12-10
 
@@ -208,7 +205,6 @@ Evidence supports a narrow invariant for pure deterministic computations: **reus
 
 Add randomized DAGs with independent branches, mutate one source at a time, compare cached evaluation with a full topological recomputation, and inject missing dependency metadata. Use a fixed random seed and thousands of cases. If any mismatch appears, preserve it as a regression test before changing the implementation.
 
-
 ## Seeded randomized DAG stress test — 2026-12-10
 
 Added `randomized_dag_stress(seed=20261210, cases=1000)` and a test. It generates acyclic graphs with 8–24 total nodes, three source inputs, and add/subtract/multiply operations. For each graph it compares full recomputation with cached evaluation on the original inputs, after mutating one source input, and with provenance marked unknown (which disables cache use).
@@ -229,7 +225,6 @@ This supports the narrow claim that, for this tested pure-DAG model, a cache key
 
 The next meaningful step is a deliberately adversarial test of dependency metadata omissions and collisions, followed by held-out IAC tasks with an independent answer oracle. Do not deploy this toy cache in the reasoning path based on these results alone.
 
-
 ## Adversarial cache-metadata checks — 2026-12-10
 
 Added a deliberately faulty-cache experiment to `benchmarks/reuse_sweep.py` and a regression test in `tests/test_reuse_sweep.py`.
@@ -240,11 +235,6 @@ Added a deliberately faulty-cache experiment to `benchmarks/reuse_sweep.py` and 
 
 This is a designed counterexample, not a realistic estimate of collision frequency. Its value is that it demonstrates a necessary condition: correct cache machinery cannot compensate for omitted dependencies or a non-injective key representation. The experiment is committed to the research branch; execution status must be reported separately from commit status.
 
-### Interpretation update
-
-The next bottleneck is not merely invalidation logic; it is **dependency completeness**. A cache can be perfectly consistent with the metadata it receives and still be wrong when that metadata omits a real influence. For IAC, reuse should remain disabled when dependency/provenance completeness cannot be justified, and semantic reuse needs an independent correctness check rather than similarity alone.
-
-
 ### Adversarial experiment execution status
 
 The adversarial counterexample logic was executed directly in the local Python analysis environment:
@@ -254,7 +244,6 @@ The adversarial counterexample logic was executed directly in the local Python a
 - Exact-tuple-key control: correct value — confirmed.
 
 This validates the small counterexample arithmetic, not the complete repository test suite. An attempt to retrieve the branch files into a shell for a checkout-style local test was blocked by unavailable DNS/network access; that attempt ran **zero tests** and is not a passing test result. GitHub Actions reported a successful `Memory architecture prototype` workflow on the current head, but its visible steps are memory-contract compilation/contracts and evidence-fixture validation; it does not establish that `tests/test_reuse_sweep.py` ran. Do not claim that the adversarial repository test passed until a workflow or local run explicitly executes it.
-
 
 ## Expanded adversarial metadata sweep — 2026-12-10
 
@@ -273,13 +262,12 @@ These rates are properties of the deliberately adversarial test generator, not e
 
 - Code and regression tests are committed to the research branch.
 - The 1,000-case arithmetic sweep passed in the local container using a reconstructed snippet.
-- The repository's full `tests/test_reuse_sweep.py` suite has not yet been executed against a direct checkout, and no CI run has been confirmed to execute this test file. Keep this distinction explicit in reports.
+- The repository's full `tests/test_reuse_sweep.py` suite has not yet been executed against a direct checkout, and no CI run has been confirmed to execute this test file. Keep this limitation explicit.
 - PR #18 remains open and unmerged; `main` remains unchanged by these branch commits.
 
 ### Next experiment
 
 Add dependency-metadata fault injection to small DAGs: randomly hide one real parent edge, then compare cached evaluation with full recomputation after mutating that parent. Track false reuse, detection rate, and fail-closed behavior. This moves from scalar counterexamples toward the graph dependency model, while still remaining separate from claims about semantic reasoning.
-
 
 ## DAG edge-omission sweep — 2026-12-10
 
@@ -295,7 +283,6 @@ Local reconstructed Python execution produced:
 An initial test assumption that every generated case must be stale failed: some distinct cases happened to produce a cached value equal to the current expected value. This was a useful correction signal. The pass condition now requires a nonzero set of stale cases, detection of every observed mismatch, and correct fail-closed outputs for all cases; it does not incorrectly demand that every case fail. The branch regression test was updated accordingly.
 
 **Execution caveat:** these counts were reproduced with a local Python snippet using the same simple arithmetic, not by running the complete repository test module. The full suite remains unverified in a direct checkout/CI. Do not treat this synthetic test as evidence of real-world semantic-reasoning accuracy.
-
 
 ## Depth sweep for dependency-omission faults — 2026-12-10
 
@@ -321,7 +308,6 @@ This result is expected by construction: (y) is guaranteed to affect the output 
 
 Next: test less-controlled DAGs where dependency edges are hidden at randomly selected internal nodes, include inputs that occasionally mask errors, and separately measure stale reuse, detectable mismatches, false negatives, and fail-closed correctness. Only after that should the experiment move to held-out IAC tasks with independent answer oracles.
 
-
 ## Seeded randomized hidden-edge sweep — 2026-12-10
 
 Added `benchmarks/randomized_edge_faults.py` and `tests/test_randomized_edge_faults.py`. This expands the depth sweep to varied DAG shapes and deliberately includes cases where a changed dependency is mathematically masked.
@@ -344,10 +330,9 @@ Executed the exact source files in a temporary local directory with Python's sta
 This demonstrates why a cache hit is not itself an error: some incomplete keys produce no output change for a particular input. Conversely, observing no output mismatch on one case does not prove that the dependency metadata is complete. Detection is 100% only among wrong outputs in this deliberately constructed generator; it is not evidence that an oracle can detect all errors in natural-language reasoning.
 
 ### Execution boundary
-The local unittest command ran the two newly authored experiment test modules in a temporary directory, not the complete GitHub repository checkout. The new files and research note are committed to the branch; no GitHub Actions run or CI status check has been confirmed for the latest head. Keep that distinction explicit.
+The local unittest command ran the two newly authored experiment test modules in a temporary directory, not the complete GitHub repository checkout. The new files and research note are committed to the branch; no GitHub Actions run or CI status has been confirmed for the latest head. Keep that distinction explicit.
 
 Next research step: compare multiple cache policies under the same randomized cases (exact dependency key, intentionally incomplete key, and fail-closed recomputation), then design a small held-out set of IAC tasks with independent expected answers and explicit scoring for stale reuse, unnecessary recomputation, and answer correctness.
-
 
 ## Direct policy comparison on identical seeded DAGs — 2026-12-10
 
@@ -369,13 +354,11 @@ On this pure deterministic graph, exact dependency-value keys save 5,983 executi
 ### Evidence boundary
 The two new tests passed when the exact authored source was executed locally. This was not a direct checkout of the complete repository and does not verify the full suite. No GitHub Actions run has yet been confirmed for the current PR head.
 
-
 ## Test execution wiring — 2026-12-10
 
 Updated `.github/workflows/memory-architecture.yml` to add a dedicated `cache-reuse-experiments` job. It explicitly runs the five focused suites: safe reuse, reuse sweep, dependency omission depth, randomized hidden edges, and cache policy comparison. Added those test paths to both pull-request and push path filters so test-only edits can trigger validation.
 
 This corrects an evidence gap: previously, the existing workflow's benchmark path filter could trigger a workflow that only ran memory-contract tests, leaving the cache-reuse regression tests unexecuted. The workflow file has been committed to the research branch, but the latest head still has no observed GitHub Actions run in this session. Treat the wiring as committed, not yet CI-verified.
-
 
 ## CI confirmation and provenance-completeness gate — 2026-12-10
 
@@ -397,7 +380,26 @@ The test uses the deterministic function `f(x,y)=10x+y`. It distinguishes four p
 
 The existing CI run above is confirmed green for the five cache-reuse suites. The provenance-gate test was added after that run and is not yet covered by that result; the workflow was updated to include it and must run on the next branch event before claiming CI validation for this experiment.
 
-
 ### Provenance-gate CI follow-up — 2026-12-10
 
 The first CI attempt on the new gate failed with an `UnboundLocalError`: the sweep referenced `status` before entering its loop. This was fixed in commit `89961ca293a2920242fe1ae18865eacb692dd135`. The follow-up GitHub Actions run [48562422111](https://github.com/Tracer90/iac-research/actions/runs/48562422111) completed successfully; both `cache-reuse-experiments` and `memory-contracts` jobs passed, including the provenance-gate tests. This is CI evidence for the code at that commit. The false-attestation case intentionally remains a failing correctness example for the unsafe assumption, while the test suite itself passes by asserting that limitation.
+
+## Mathematical transfer probe — 2026-12-17
+
+Added a small deterministic rule-based probe to connect three mechanisms to IAC:
+- preserve the exact scope of a mathematical theorem;
+- distinguish evidence-supported correction from unsupported updates;
+- treat verified counterexamples differently from unverified anomalies;
+- mark cross-domain transfer as conditional rather than established.
+
+Artifacts:
+- [Probe script](tests/iac_math_transfer_probe.py)
+- [Probe report](IAC_MATHEMATICAL_TRANSFER_PROBE_REPORT.md)
+
+### First local result
+
+- 12 hand-authored cases.
+- Rule prototype matched the authored labels: 12/12.
+- Deliberately weak keyword baseline accepted unsupported or overbroad claims in 5 cases.
+
+**Interpretation limit:** the cases and labels were authored together and the rule encodes assumptions similar to the labels. This is a sanity check of the toy implementation, not an LLM benchmark, independent evaluation, or evidence that the full Cognitive Filter improves reasoning. The next step is independent review and a frozen, blinded held-out set; do not expand the rules based on this result alone.
