@@ -22,3 +22,7 @@ python research/tests/semantic_drift_test.py
 
 ## Next decision gate
 Do not expand the parser yet. First review the cases/labels and compare this rule prototype against a real model with the same blinded examples, including adversarial paraphrases and unseen cases. Keep unsupported cases as abstentions rather than forcing a verdict.
+
+
+## Initial implementation check
+A local execution of a mirror of the rule logic matched all 18 authored labels (18/18) after fixing a comparator-precedence bug: “no more than 7” was initially misread as “more than 7.” This is useful as a regression check, but it is not an execution of the exact GitHub file: direct repository cloning was unavailable in the runtime. Run the reproduction command in a repository checkout to confirm the committed artifact itself.
