@@ -183,3 +183,31 @@ This framing connects the current active strands more directly than treating IAC
 - **Hypothesis:** the shared core is a context-preserving correction loop built around provenance + typed dependencies + anomaly-guided bounded verification + feedback.
 - **Unknown:** which branches are intended to merge, which artifacts are canonical, whether NOESIS metrics can be regenerated exactly, and whether the integrated architecture outperforms simpler baselines on independent tasks.
 - **Next decisive action:** construct a claim/artifact/dependency registry from the actual files and branch diffs, then reconcile the canonical state. Do not add more mechanisms or tests until that registry exposes a concrete gap.
+
+
+## Third-pass check — branch ancestry and integration risk
+
+A direct GitHub compare against `main` confirms that the branch problem is not only naming or documentation:
+
+| Branch | Compare to `main` | What the comparison shows |
+|---|---|---|
+| `research/mathematical-radar-dec-2026` | 75 commits ahead, 0 behind | A large research stack is isolated from main, including semantic/specification drift notes, mathematical transfer probe, safe reuse, dependency tests, and experiment log. |
+| `experiment/multisensory-radar-benchmark-dec-2026` | 74 commits ahead, 0 behind | A large stack includes dependency probes, safe reuse, cache policy, multisensory radar, CI workflow changes, and related tests. |
+| `experiment/memory-retrieval-abcs` | 11 ahead, 9 behind; diverged | Memory fixture/protocol and store changes are not a simple fast-forward from main. |
+| `fix/memory-dependency-direction` | 5 ahead, 10 behind; diverged | Evidence-graph direction changes and tests live on a divergent line. |
+
+This makes one crucial omission explicit: **the default branch is not a reliable view of the full current research state**. A file absent from `main` may exist on an active research branch; conversely, the same topic may have different revisions across divergent branches. A branch listing alone is not enough to determine which version should win.
+
+The two large branches share a base at the current main commit but represent parallel development histories. Their file sets overlap (e.g. dependency and reuse benchmarks) and may contain duplicate or evolving implementations. I did not merge, cherry-pick, or assume equivalence. Before integration, compare overlapping files and their tests, preserve distinct experimental intent, then choose a canonical implementation deliberately.
+
+### Revised risk ranking
+
+1. **Critical — no canonical integrated state:** active research is split across parallel branches, some substantially ahead of `main`, with divergent memory branches.
+2. **High — missing claim/artifact lineage:** concepts, implementation status, evidence quality, and metric origin are not consistently linked.
+3. **High — cross-repository metric and claim mismatch:** numeric snapshots differ and public-facing NOESIS claims are stronger than the current IAC evidence ledger.
+4. **High — experiment maturity is mixed:** protocols, synthetic-oracle sweeps, software contract tests, and model-level evaluations coexist but are easy to misread as one evidence class.
+5. **Medium — conceptual graph is too linear:** the project needs typed evidence/dependency relationships and feedback loops, not just a layer stack or a single aggregate score.
+
+### Safe integration rule
+
+Do not merge the largest branch just because it has the most work. First build a file-level overlap table across `main`, `research/mathematical-radar-dec-2026`, `experiment/multisensory-radar-benchmark-dec-2026`, `experiment/memory-retrieval-abcs`, and `fix/memory-dependency-direction`. For each overlapping artifact record: purpose, latest commit, test coverage, evidence status, dependencies, and whether it supersedes another version. Then make a small integration proposal with explicit conflict resolutions.
