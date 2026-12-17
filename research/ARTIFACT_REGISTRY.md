@@ -29,6 +29,11 @@
 | STATE-003 | Dependency-direction branch version of research state | `RESEARCH_STATE.md`, branch `fix/memory-dependency-direction`, blob `de32b19a6bc07e343e12173cd74554e30ff4b89d` | OBSERVED; older/shorter snapshot | STATE-001, DEP-001 | Contains branch-specific wording in section 22; compare semantics and CI chronology before retaining any delta |
 | METRIC-001 | Cross-repository metric snapshots | `metrics_master.json` in IAC and NOESIS repositories | UNVERIFIED as comparative evidence | Metric generator lineage, code version, seed, environment, raw logs | Do not average or choose a canonical file until lineage is recovered |
 | NOESIS-001 | Broad NOESIS umbrella vs active IAC research | `Tracer90/synchronization-theory` research index and IAC `RESEARCH_STATE.md` | OBSERVED relationship; scope mapping incomplete | All research domains | Distinguish historical/theoretical umbrella claims from active IAC components and their evidence |
+| REC-001 | Bounded cross-branch reconciliation note | `research/RECONCILIATION_NOTES_2026-12-17.md`, branch `research/repository-landscape-audit-dec-2026`, commit `5aef6813775024cd6859a16b274e3ecbb739d9dd` | IMPLEMENTED as documentation; no source branch merged | MATH-001, MATH-002, STATE-001, STATE-002, STATE-003, REUSE-001, DEP-001 | Use as integration guidance; source files remain unchanged and A/B/C model evaluation remains NOT RUN |
+
+## Latest reconciliation
+
+See [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md) for the bounded comparison of the two Mathematical Radar versions and three `RESEARCH_STATE.md` snapshots. This note records decisions without merging source branches.
 
 ## File-level reconciliation decisions
 
