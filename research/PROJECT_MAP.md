@@ -116,3 +116,28 @@ Use stable IDs such as `MEM-001`, `DEP-001`, `ANOM-001`, `MATH-001`, `METRIC-001
 ## Anti-loop / stop rule
 
 Do not repeat a repository-wide self-check unless one of these changed: branch tip, source artifact, evidence, dependency, or an identified contradiction. Each pass must produce a concrete delta (new artifact, resolved conflict, corrected status, or explicit blocker). Otherwise stop and report "no new evidence".
+
+
+## Second pass: exact file identity checks (2026-12-17)
+
+This pass compared the returned Git blob SHA for a small, deliberately selected subset of files. It is not a full diff review.
+
+| File | Main | Mathematical Radar | Multisensory Radar | Finding |
+|---|---|---|---|---|
+| `benchmarks/cache_policy_comparison.py` | absent | `04eb3fd1b7ced3145e8997a0a53bcb86b5cebddf` | same SHA | Exact same file content in both feature branches; absent from main |
+| `benchmarks/safe_reuse.py` | absent | `2ae899fee8343ab969871933e107e4d90068593d` | same SHA | Exact same file content in both feature branches; absent from main |
+| `research/MATHEMATICAL_RADAR.md` | absent | `4c7e42a92919f736df4e7e4ca306e9b3051f4259` | `456226870ce630b9dac95b6dd8f61bdb3e526389` | Same path has different content; requires content-level reconciliation |
+| `RESEARCH_STATE.md` | `dd26175aa7d613b51abde80f78f8d76e592da5b1` | not checked in these feature refs | `1607aa0afc55033b85be25b10df261136a514d34` on Memory A/B/C; `de32b19a6bc07e343e12173cd74554e30ff4b89d` on dependency fix | Both memory branches differ from main and from each other; preserve/reconcile, do not overwrite |
+| `memory/evidence_graph.py` | `e3c0994ff102ed46734a808b62decd3cc35d209e` | not checked in these feature refs | same SHA returned for Memory A/B/C and dependency fix | Fetch reports identical content despite compare metadata listing a change on the dependency-fix comparison; treat this as a source inconsistency to resolve before merge, not as proof either tool is wrong |
+
+**Important correction to merge assumptions:** a shared path does not automatically mean a conflict. The two sampled safe-reuse files are byte-identical across the two large feature branches, so they do not need a semantic merge between those branches. However, the mathematical radar document differs and the branch histories diverge, so a merge still needs deliberate review. File identity was checked only for the rows above.
+
+## Updated immediate decision
+
+Do not start by merging all branches. First reconcile the **smallest integration seam**:
+1. choose one canonical copy of the identical safe-reuse/cache files (document why);
+2. reconcile the two versions of `research/MATHEMATICAL_RADAR.md` while preserving unique content from each;
+3. compare the three `RESEARCH_STATE.md` versions section-by-section;
+4. resolve the graph-file discrepancy using a commit-specific file/diff view before touching memory code.
+
+This reduces manual work by separating **identical content**, **content conflicts**, and **tool/report discrepancies** instead of treating every branch as an undifferentiated pile.
