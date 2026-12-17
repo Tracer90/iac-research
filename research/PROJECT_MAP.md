@@ -8,6 +8,8 @@
 
 The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). The latest bounded content comparison is in [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md). The metrics recovery/control plan is in [`research/METRICS_PROVENANCE_RECOVERY.md`](METRICS_PROVENANCE_RECOVERY.md), the exact 70-scalar-leaf historical JSON diff is in [`research/METRICS_SNAPSHOT_DIFF_2026-12-17.md`](METRICS_SNAPSHOT_DIFF_2026-12-17.md), and recovered Shroomy/IAC benchmark archives are inventoried in [`research/ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md`](ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md). Start there before re-reading whole branches. These notes record exact file identities, evidence statuses, unresolved provenance, and safe next actions.
 
+The compact session handoff is [`research/CURRENT_RETURN_POINT_2026-12-17.md`](CURRENT_RETURN_POINT_2026-12-17.md). The latest static source/CSV/report audit is [`research/MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md`](MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md); its status is archived-unrerun, not reproduced.
+
 **Current consolidation decisions:**
 - Use the Mathematical Radar branch's note as the content base because it includes the later 2026-12-17 transfer-probe section; preserve the unique dependency-completeness interpretation from the multisensory copy.
 - Use `main` `RESEARCH_STATE.md` as the historical chronology baseline (sections 1–24); do not replace it with the shorter branch snapshots.
