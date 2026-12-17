@@ -75,7 +75,7 @@ This pass is complete when the unique content, source identities, evidence limit
 
 - IAC `metrics_master.json`: blob `f8ecceca2e7dde7efc720c4cdf5db9497c914dae`.
 - NOESIS `research/metrics_master.json`: the same blob SHA `f8ecceca2e7dde7efc720c4cdf5db9497c914dae`.
-- NOESIS `metrics/metrics_master.json`: blob `4c5a0791d44a2c217ad29dc807bfb3763923cd7e`, with 71 differing leaf values compared with the shared snapshot.
+- NOESIS `metrics/metrics_master.json`: blob `4c5a0791d44a2c217ad29dc807bfb3763923cd7e`, with 70 differing scalar leaf values compared with the shared snapshot.
 
 This is more specific than “two repositories have different metrics”: the root IAC snapshot and NOESIS `research/metrics_master.json` are byte-identical, while the path promoted by NOESIS README badges and its website, `metrics/metrics_master.json`, contains a different snapshot.
 
