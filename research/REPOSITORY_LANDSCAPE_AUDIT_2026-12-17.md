@@ -110,3 +110,76 @@ This dependency map is a synthesis of existing research notes, not a claim that 
 ## Audit limits
 
 This was a targeted repository-level review of the recovery log, selected branch documents, the NOESIS index/README, both metrics snapshots, branch names, and search results. It was not a complete file-by-file audit of every branch or every artifact in the packaged ZIP. No tests were run for this audit, and no scientific claim was independently validated by this review.
+
+
+## Second-pass review — topology and hidden integration gaps (2026-12-17)
+
+This pass revisited the branch inventory, the recovery log, the NOESIS README/index, the memory A/B/C protocol, and the dependency-probe report. It is still a targeted audit, not a complete checkout of every branch.
+
+### A. The repository topology itself is part of the problem
+
+The branch listing exposes at least 26 named branches in IAC Research, including separate streams for:
+- memory retrieval A/B/C, provenance memory, append-only memory, and memory scoring;
+- dependency direction, hidden-dependency probes, and nonzero-baseline masking;
+- invariant retention and multisensory anomaly radar;
+- adaptive refinement and mathematical transfer;
+- attention/multiscale diary, cross-disciplinary links, OneDrive chat triage;
+- Cognitive Filter verdict semantics and load smoke;
+- CI setup, formal verification research, and landscape recovery.
+
+A branch name proves that a line of work exists, but not that it is merged, current, compatible, or reproducible. The inspected material does not provide a complete branch-to-artifact-to-main integration ledger. This makes the visible repository look like a set of parallel projects even where the research concepts form a dependency chain.
+
+### B. A more faithful conceptual graph
+
+The earlier five-stage diagram is too linear. The system appears to need a graph with multiple feedback loops, not a single pipeline:
+
+1. **Human/world interaction and raw observations** — includes embodied/environmental cues and external outcomes. These are inputs, not automatically ground truth.
+2. **Perceptual attention and anomaly detection** — selects salient signals and preserves channel-specific evidence; must retain missingness, disagreement, noise, and the possibility that the chosen probes cannot see the anomaly.
+3. **Claims and provenance** — every extracted fact or hypothesis links to source, time, context, transformation, and confidence/status.
+4. **Typed dependency/event graph** — records support, contradiction, derivation, supersession, and dependency-impact relations; changes propagate only along justified edges.
+5. **Cognitive Filter / epistemic control** — validates input, checks evidence and scope, decides answer/qualify/abstain, and uses explicit verification budgets.
+6. **Action and external feedback** — decisions may generate new observations; outcomes update the evidence graph, not merely a global confidence score.
+7. **Memory consolidation and retrieval** — compresses useful history but keeps pointers to source events, unresolved contradictions, and invalidated conclusions.
+8. **Meta-learning / research governance** — updates procedures only from evaluated failures and held-out evidence; prevents the system from treating its own prior output as independent confirmation.
+
+Important loops:
+- feedback → revised claim/source status → dependency invalidation → targeted re-check;
+- retrieval → current task context → attention/probe choice → new observation;
+- error/anomaly → candidate rule change → held-out evaluation → accept/reject rule change;
+- human correction ↔ model proposal, with neither side treated as an infallible oracle.
+
+This graph is a candidate synthesis from repository documents and prior project context. It is not a statement that these eight parts already exist as one integrated implementation.
+
+### C. The current research strands are linked by shared invariants
+
+| Shared invariant | Research strands it connects | Failure if not integrated |
+|---|---|---|
+| A miss is not proof of absence | hidden-dependency probes, anomaly radar, abstention | undetected dependency is incorrectly marked absent |
+| Evidence keeps its provenance and context | memory A/B/C, chat triage, Cognitive Filter, mathematical claim audit | copied or stale evidence is treated as independent/current |
+| Source changes invalidate dependent conclusions | dependency graph, append-only memory, versioned claims, safe computation reuse | old results survive after assumptions change |
+| Aggregates must not erase disagreement | multisensory radar, ternary state, contradiction handling, metrics comparison | opposite signals cancel and appear as zero/no change |
+| Verification is budgeted and stoppable | active sampling, bounded refinement, anti-loop rules | repeated checking consumes resources without changing a decision |
+| Claim scope must survive transformation | formal verification, mathematical radar, memory compression | a narrow theorem becomes a broad claim |
+| Feedback must be external or independently grounded | reality synchronization, human correction, outcomes, source checks | self-consistency is mistaken for truth |
+| A hypothesis is not promoted by analogy alone | cross-disciplinary links, geometry/physics mappings, visual thinking | metaphor becomes an asserted mechanism |
+
+### D. Newly explicit documentation contradictions
+
+1. **“Reproducible metrics” badge vs. metric lineage:** the NOESIS README labels metrics reproducible and cites seed=42, but the inspected metrics JSON does not itself identify the generator revision, exact command, runtime environment, input fixture, or raw execution log. Seed alone is insufficient to reproduce a result.
+2. **Strong architecture claims vs. evidence vocabulary:** NOESIS presents zero hallucination and physical correspondences as key properties; IAC's recovery log uses a more careful evidence standard. These must be reconciled in public-facing documentation.
+3. **Declared discovery inventory vs. current research direction:** the NOESIS index includes speculative physics/cosmology, financial/trading, and consciousness claims alongside formal software artifacts. The current IAC focus is a narrower epistemic architecture for context, provenance, contradictions, anomaly detection, and correction. A relationship map must preserve provenance without making every historical or speculative strand part of the active core.
+4. **Research protocols exist but model-level evaluations are absent:** memory A/B/C explicitly remains a protocol draft; dependency probing is a synthetic oracle-known experiment; the mathematical transfer probe is hand-labelled; multisensory radar is still a proposal. These results are useful at different levels but cannot be collapsed into one “IAC validated” status.
+
+### E. Revised central hypothesis (candidate, not established)
+
+**IAC is best treated as a context-preserving correction architecture:** it maintains a revisable model of claims and dependencies, detects where current evidence is incomplete or inconsistent, chooses bounded observations/checks that can discriminate between explanations, and updates only the affected conclusions while preserving history and uncertainty.
+
+This framing connects the current active strands more directly than treating IAC as merely a Cognitive Filter or as the full seven-layer NOESIS architecture. It also provides a testable boundary: does this architecture improve correction and scope preservation under held-out contradictory, stale, copied, incomplete, and context-shifted evidence, at an acceptable cost?
+
+### F. Updated confidence ledger
+
+- **Observed from repository:** two repositories; a large multi-branch IAC workspace; NOESIS has a broad cross-domain index; two metrics snapshots differ; the memory protocol explicitly says no A/B/C model benchmark has been run; dependency sweep is synthetic; mathematical transfer probe is hand-labelled.
+- **Strong interpretation:** research continuity and integration metadata are currently weaker than the volume of research artifacts; the main bottleneck is traceability and synthesis, not lack of proposed mechanisms.
+- **Hypothesis:** the shared core is a context-preserving correction loop built around provenance + typed dependencies + anomaly-guided bounded verification + feedback.
+- **Unknown:** which branches are intended to merge, which artifacts are canonical, whether NOESIS metrics can be regenerated exactly, and whether the integrated architecture outperforms simpler baselines on independent tasks.
+- **Next decisive action:** construct a claim/artifact/dependency registry from the actual files and branch diffs, then reconcile the canonical state. Do not add more mechanisms or tests until that registry exposes a concrete gap.
