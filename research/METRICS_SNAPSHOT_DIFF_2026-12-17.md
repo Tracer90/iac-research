@@ -1,14 +1,14 @@
 # Historical Metrics Snapshot Diff — 2026-12-17
 
-**Comparison type:** Exact JSON leaf-value comparison; no benchmark was executed.  
+**Comparison type:** Exact JSON scalar-leaf comparison, expanding arrays by index; no benchmark was executed.  
 **Historical public snapshot:** [NOESIS v2.0 `metrics/metrics_master.json`](https://github.com/Tracer90/synchronization-theory/blob/4243e96e5913456fcf0145c39b792dc6a69daa6a/metrics/metrics_master.json) — blob `c398374cc9da44fb0dba4021616fe853b8257d8b`.  
 **Research snapshot:** [`research/metrics_master.json`](https://github.com/Tracer90/synchronization-theory/blob/483a3b1e238e9923d105847da663e9ba18455111/research/metrics_master.json) — blob `f8ecceca2e7dde7efc720c4cdf5db9497c914dae`.  
-**Different leaf values:** 66.  
+**Different scalar leaves:** 70.  
 **Status:** Historical discrepancy inventory; does not determine which snapshot is correct.
 
 The current public metrics file's later cleanup commit changes only the `dreaming.scenarios` labels relative to the original public snapshot; it does not change numeric leaves. The larger divergence is between the original public snapshot and the separate research snapshot added on 2026-07-19.
 
-| JSON leaf path | Original public snapshot | Research snapshot |
+| JSON scalar path | Original public snapshot | Research snapshot |
 |---|---:|---:|
 | `brain.mean_ms` | `1.955` | `2.569` |
 | `brain.median_ms` | `2.403` | `1.337` |
@@ -75,7 +75,11 @@ The current public metrics file's later cleanup commit changes only the `dreamin
 | `dreaming.p95_ms` | `3.91` | `2.66` |
 | `dreaming.throughput` | `1321.5` | `1153.9` |
 | `dreaming.avg_error` | `2.782` | `2.713` |
-| `dreaming.scenarios` | `["human_feedback","perfect_market","chaotic_market","regime_change","edge_case","self_reflection"]` | `["regime_change","human_feedback","chaotic_market","self_reflection","perfect_market","edge_case"]` |
+| `dreaming.scenarios[0]` | `"human_feedback"` | `"regime_change"` |
+| `dreaming.scenarios[1]` | `"perfect_market"` | `"human_feedback"` |
+| `dreaming.scenarios[3]` | `"regime_change"` | `"self_reflection"` |
+| `dreaming.scenarios[4]` | `"edge_case"` | `"perfect_market"` |
+| `dreaming.scenarios[5]` | `"self_reflection"` | `"edge_case"` |
 
 ## Interpretation guardrails
 
