@@ -133,6 +133,10 @@ The current recursive NOESIS repository tree at both the v2.0 commit and current
 Before attempting numerical reproduction, search the connected project history/repos for the implementation modules referenced by the PDF script (e.g. `phi0_field.py`, `transform.py`, `types.py`) and for any archived runner outputs. If these cannot be recovered, classify the old JSON files as **historical unverified snapshots** and create a fresh, narrowly scoped benchmark from available code. Do not reverse-engineer a fake generator to match old values.
 
 
+## 10. Related archived Shroomy/IAC benchmark assets
+
+A separate Library archive has been recovered and its internal manifest checked: `SHROOMY_IAC_COMPLETE_RESEARCH_ARCHIVE_QA_2026-11-30.zip`, 44/44 file hashes verified. It contains independent synthetic benchmark source/results, including a 30-seed anomaly-signal comparison, but **does not establish the provenance of the NOESIS `metrics_master.json` snapshots**. See [`research/ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md`](ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md). These results must remain a separate evidence series.
+
 ## 9. Cross-repository source search result
 
 The connected GitHub account exposes two repositories for this project: `Tracer90/iac-research` and `Tracer90/synchronization-theory`. Searches for `phi0_field.py`, `collect_all_metrics.py`, and `TheoreticalLimitFilter` found references in papers/indexes and the hard-coded PDF generator, but did not surface the referenced implementation source or a JSON metrics collector. The recursive current and historical NOESIS trees inspected likewise did not contain those runtime source files.
