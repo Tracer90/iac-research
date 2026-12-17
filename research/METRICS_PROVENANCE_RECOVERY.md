@@ -18,7 +18,7 @@ The historical metrics are currently **snapshots with incomplete provenance**, n
 | Claimed generator path | `synchronization-theory/collect_all_metrics.py` | NOT FOUND at current root path | A paper names this command, but the file is absent from the current recursive tree and its path history query returned no commits |
 | Similar named script | `synchronization-theory/research/gen_metrics_pdf.py` | `ee773dcfbe769e8a57126584dcda153ddf40ec40` | Generates a PDF from hard-coded statements; it is not a JSON benchmark collector |
 
-The two metric snapshots differ at 71 leaf values. The public README/site points to `metrics/metrics_master.json`; the IP disclosure points to `research/metrics_master.json`. This is a real artifact/documentation inconsistency.
+The two metric snapshots differ at 70 scalar leaf values. The public README/site points to `metrics/metrics_master.json`; the IP disclosure points to `research/metrics_master.json`. This is a real artifact/documentation inconsistency.
 
 ## 2. What is and is not established
 
@@ -122,7 +122,7 @@ Stop historical recovery when either (a) the source + environment + fixture + ou
 
 The original public metrics file at the NOESIS v2.0 commit has blob SHA `c398374cc9da44fb0dba4021616fe853b8257d8b`. Comparing that exact historical file to the current public path shows only one leaf-level change: six scenario labels under `dreaming.scenarios` were renamed/reordered during the 2026-06-27 cleanup. No numerical metric values changed in that public-file commit.
 
-By contrast, comparing the original public snapshot to `research/metrics_master.json` (added in the 2026-07-19 research-hub commit) yields **71 differing leaf values**. Differences include latency/throughput, confidence counts, perceptual-stage distributions, observer metrics, bias detection, memory timings, feedback values, and scenario labels.
+By contrast, comparing the original public snapshot to `research/metrics_master.json` (added in the 2026-07-19 research-hub commit) yields **70 differing scalar leaf values**. Differences include latency/throughput, confidence counts, perceptual-stage distributions, observer metrics, bias detection, memory timings, feedback values, and scenario labels.
 
 This narrows the likely provenance gap: the large numerical divergence did not arise from the later public-file cleanup. It was already present when the separate research snapshot was added in July. The commit message does not establish whether those numbers came from a later valid run, a different implementation, a manual update, or another source.
 
