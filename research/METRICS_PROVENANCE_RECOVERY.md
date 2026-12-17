@@ -116,3 +116,18 @@ Search the full commit/tree history for the original metric-producing implementa
 ## Stop rule
 
 Stop historical recovery when either (a) the source + environment + fixture + output lineage is sufficient to reproduce the old values, or (b) the reachable history and repository artifacts have been searched and no provenance-bearing implementation remains. In case (b), record the gap and start a clean, explicitly versioned benchmark. Do not repeatedly search the same paths without new evidence.
+
+
+## 8. Additional historical comparison (2026-12-17)
+
+The original public metrics file at the NOESIS v2.0 commit has blob SHA `c398374cc9da44fb0dba4021616fe853b8257d8b`. Comparing that exact historical file to the current public path shows only one leaf-level change: six scenario labels under `dreaming.scenarios` were renamed/reordered during the 2026-06-27 cleanup. No numerical metric values changed in that public-file commit.
+
+By contrast, comparing the original public snapshot to `research/metrics_master.json` (added in the 2026-07-19 research-hub commit) yields **71 differing leaf values**. Differences include latency/throughput, confidence counts, perceptual-stage distributions, observer metrics, bias detection, memory timings, feedback values, and scenario labels.
+
+This narrows the likely provenance gap: the large numerical divergence did not arise from the later public-file cleanup. It was already present when the separate research snapshot was added in July. The commit message does not establish whether those numbers came from a later valid run, a different implementation, a manual update, or another source.
+
+The current recursive NOESIS repository tree at both the v2.0 commit and current `main` contains the metric JSON files and a PDF generator, but no runtime benchmark implementation or JSON metrics collector. The claimed `collect_all_metrics.py` path has no current file and no path-specific commit history was returned. This is evidence that the generator is absent from the inspected repository history, not proof that no external/local source ever existed.
+
+### Revised recovery decision
+
+Before attempting numerical reproduction, search the connected project history/repos for the implementation modules referenced by the PDF script (e.g. `phi0_field.py`, `transform.py`, `types.py`) and for any archived runner outputs. If these cannot be recovered, classify the old JSON files as **historical unverified snapshots** and create a fresh, narrowly scoped benchmark from available code. Do not reverse-engineer a fake generator to match old values.
