@@ -1,0 +1,82 @@
+# IAC Artifact Registry — cleanup index
+
+**Date:** 2026-12-17  
+**Purpose:** Make existing work findable and prevent repeated manual reconstruction. This is a registry of inspected anchors, not a complete repository inventory.
+
+## Rules
+
+- One durable entry per meaningful artifact or claim, not per paraphrase.
+- Source path + branch + blob SHA are required for inspected artifacts.
+- A file's existence is not proof that its claim is true.
+- Preserve historical records; supersede by linking, never by silently erasing.
+- If two records disagree, retain both until the disagreement is resolved.
+- Do not merge code branches as a substitute for documenting the relationship.
+
+## Registry
+
+| ID | Artifact / claim | Current source | Status | Depends on / relates to | Open issue / next action |
+|---|---|---|---|---|---|
+| MAP-001 | Deterministic project map | `research/PROJECT_MAP.md`, branch `research/repository-landscape-audit-dec-2026`, blob `08446d1f9214bafb0319d48a359eed6a07e69efc` | IMPLEMENTED as navigation document | All entries below | Keep this as the entry point; update only when branch tips/artifacts materially change |
+| MATH-001 | Mathematical Radar main research note | `research/MATHEMATICAL_RADAR.md`, branch `research/mathematical-radar-dec-2026`, blob `4c7e42a92919f736df4e7e4ca306e9b3051f4259` | IMPLEMENTED; mixed evidence statuses inside | MATH-002, REUSE-001 | Contains the 2026-12-17 transfer probe section absent from the multisensory copy; preserve it |
+| MATH-002 | Additional dependency-completeness interpretation | `research/MATHEMATICAL_RADAR.md`, branch `experiment/multisensory-radar-benchmark-dec-2026`, blob `456226870ce630b9dac95b6dd8f61bdb3e526389` | OBSERVED as unique text in alternate copy | REUSE-001, ANOM-001 | One subsection is absent from MATH-001: dependency metadata completeness is a separate failure mode; incorporate with attribution when consolidating |
+| REUSE-001 | Deterministic cache/reuse experiments | `benchmarks/safe_reuse.py` and `benchmarks/cache_policy_comparison.py` on both feature branches | IMPLEMENTED; prior results are scoped synthetic evidence | MATH-001, DEP-001 | The two sampled files have identical blob SHAs across the two branches; no duplicate implementation needs to be maintained between them |
+| ANOM-001 | Multisensory anomaly radar proposal | `research/MULTISENSORY_ANOMALY_RADAR.md`, branch `experiment/multisensory-radar-benchmark-dec-2026`, blob `e8dde4398b4a687e6de5accd676394ae5ea9ae3d` | PROPOSED | Hidden dependency probes, attention/sampling, bounded verification | Keep proposal separate from benchmark output; do not describe it as a proven detector |
+| MEM-001 | Memory A/B/C evaluation protocol | `benchmarks/memory_abcs_protocol.md`, branch `experiment/memory-retrieval-abcs`, blob `e29774822d0b1e0691ba5aa405d81706947b9a0c` | PROPOSED; protocol explicitly says no model benchmark run | MEM-002, DEP-001 | Preserve protocol and fixture, but do not claim C beats A/B before model runs on held-out cases |
+| MEM-002 | Memory A/B/C synthetic case fixture | `benchmarks/memory_abcs_cases.json`, branch `experiment/memory-retrieval-abcs` | IMPLEMENTED as fixture (blob SHA not captured in this pass) | MEM-001 | Capture exact SHA and ensure gold labels are frozen/independently reviewed before evaluation |
+| DEP-001 | Evidence graph / dependency invalidation | `memory/evidence_graph.py`, main blob `e3c0994ff102ed46734a808b62decd3cc35d209e`; same SHA returned on the two inspected memory refs | IMPLEMENTED structural prototype | MEM-001, REUSE-001 | Compare endpoint lists this path as changed in one branch comparison while file fetch returns same SHA; resolve with commit-specific diff before merge |
+| STATE-001 | Historical research-state log | `RESEARCH_STATE.md`, main blob `dd26175aa7d613b51abde80f78f8d76e592da5b1` | OBSERVED; richest inspected chronology | STATE-002, STATE-003 | Main has sections 1–24, including A/B/C scorer and post-merge evidence; use as historical baseline, not as proof every entry is still current |
+| STATE-002 | Memory A/B/C branch version of research state | `RESEARCH_STATE.md`, branch `experiment/memory-retrieval-abcs`, blob `1607aa0afc55033b85be25b10df261136a514d34` | OBSERVED; older/shorter snapshot with evaluation additions | STATE-001 | Ends at section 23 and lacks main's section 24 scorer history; extract only unique current additions, do not replace main wholesale |
+| STATE-003 | Dependency-direction branch version of research state | `RESEARCH_STATE.md`, branch `fix/memory-dependency-direction`, blob `de32b19a6bc07e343e12173cd74554e30ff4b89d` | OBSERVED; older/shorter snapshot | STATE-001, DEP-001 | Contains branch-specific wording in section 22; compare semantics and CI chronology before retaining any delta |
+| METRIC-001 | Cross-repository metric snapshots | `metrics_master.json` in IAC and NOESIS repositories | UNVERIFIED as comparative evidence | Metric generator lineage, code version, seed, environment, raw logs | Do not average or choose a canonical file until lineage is recovered |
+| NOESIS-001 | Broad NOESIS umbrella vs active IAC research | `Tracer90/synchronization-theory` research index and IAC `RESEARCH_STATE.md` | OBSERVED relationship; scope mapping incomplete | All research domains | Distinguish historical/theoretical umbrella claims from active IAC components and their evidence |
+
+## File-level reconciliation decisions
+
+### Mathematical Radar
+
+The two versions share the same overall headings except:
+- Mathematical Radar branch includes **“Mathematical transfer probe — 2026-12-17”** and its 12/12 hand-authored-case result.
+- Multisensory branch includes a unique **“Interpretation update”** explaining that dependency completeness—not just invalidation—is a bottleneck and that semantic reuse requires independent correctness checks.
+
+**Decision:** treat the mathematical branch as the current base because it contains the later dated section; port the unique dependency-completeness interpretation from the multisensory copy after a targeted review. Do not copy the whole file over either branch.
+
+### RESEARCH_STATE.md
+
+Observed sizes/headings:
+- `main`: 44,679 characters, 51 headings, sections 1–24.
+- Memory A/B/C branch: 40,096 characters, 45 headings, ends at section 23.
+- Dependency-direction branch: 38,129 characters, 41 headings, ends at section 22.
+
+**Decision:** use `main` as the historical chronology baseline because it contains later merged scorer work and post-merge CI records. Treat the two branch versions as change proposals/snapshots. Extract genuinely unique protocol/branch notes into a new dated addendum or update the baseline only after comparing their exact section diffs. Never replace the richer main file with either shorter snapshot.
+
+### Evidence graph mismatch
+
+The compare endpoint reports a change to `memory/evidence_graph.py` for the dependency-direction branch, but the file fetch returned the same blob SHA as main and the memory A/B/C branch. This registry deliberately marks the discrepancy unresolved. Do not claim the fix is or is not present until a commit-specific file/diff confirms it.
+
+## Compact dependency map
+
+```text
+source/event provenance
+        ↓
+claim + status + time/context
+        ↓
+typed dependency graph ──→ affected-claim review queue
+        ↓                         ↑
+bounded verification ← contradiction / stale source / anomaly
+        ↓
+decision + external outcome
+        ↓
+append-only evidence update
+        ↓
+retrieval / consolidation (preserve provenance and unresolved conflict)
+```
+
+This is a candidate architecture map synthesized from the artifacts, not proof that this end-to-end loop is integrated.
+
+## Next cleanup sequence
+
+1. Reconcile Mathematical Radar's one unique interpretation subsection with the newer transfer-probe version.
+2. Resolve the graph SHA/compare discrepancy using commit-specific diffs.
+3. Extract any unique memory protocol information without overwriting the longer `main` research state.
+4. Add exact blob SHAs and status to remaining high-value anchors, then expand registry by topic—not by every file.
+5. Only after the map is stable, prepare narrowly scoped integration PRs. No branch merges are performed by this document.
