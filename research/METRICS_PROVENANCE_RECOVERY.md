@@ -131,3 +131,13 @@ The current recursive NOESIS repository tree at both the v2.0 commit and current
 ### Revised recovery decision
 
 Before attempting numerical reproduction, search the connected project history/repos for the implementation modules referenced by the PDF script (e.g. `phi0_field.py`, `transform.py`, `types.py`) and for any archived runner outputs. If these cannot be recovered, classify the old JSON files as **historical unverified snapshots** and create a fresh, narrowly scoped benchmark from available code. Do not reverse-engineer a fake generator to match old values.
+
+
+## 9. Cross-repository source search result
+
+The connected GitHub account exposes two repositories for this project: `Tracer90/iac-research` and `Tracer90/synchronization-theory`. Searches for `phi0_field.py`, `collect_all_metrics.py`, and `TheoreticalLimitFilter` found references in papers/indexes and the hard-coded PDF generator, but did not surface the referenced implementation source or a JSON metrics collector. The recursive current and historical NOESIS trees inspected likewise did not contain those runtime source files.
+
+This is a bounded repository/code-search result; it does not inspect private local disks, removed external repositories, old ZIP archives, or all possible unreachable Git objects. Therefore:
+- **Confirmed:** the metric generator and cited runtime source files are not present in the inspected reachable repository trees.
+- **Unknown:** whether the original implementation survives in an archive, local checkout, another account/repository, or external storage.
+- **Next recovery target:** search the user's archived project ZIPs and local/OneDrive source archives for `phi0_field.py`, `transform.py`, `types.py`, `collect_all_metrics.py`, raw logs, and the original runner. If found, record hashes before running or editing.
