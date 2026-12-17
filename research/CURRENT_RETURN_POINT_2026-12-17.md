@@ -23,9 +23,9 @@ IAC is being investigated as a context-preserving correction architecture: prese
 ## Latest concrete state
 
 - Repository cleanup/reconciliation is documentation-only on this branch. `main` was not changed and no feature branch was merged.
-- The multiseed benchmark's archived source/CSV/report were statically compared. Row count (72), design arithmetic (864,000 sequences), and all 12 report winners agree with the stored CSV.
+- The multiseed audit document records a static comparison claiming 72 rows, 864,000 synthetic sequences, and agreement for 12 report winners. During this repository-cleanup pass, the underlying ZIP/source/CSV/report could not be re-opened for independent byte-level verification; see the audit's verification-boundary section. Treat those details as provisional until the exact archive is available again.
 - The benchmark was **not rerun**. Status remains `static-audit-complete / archived-unrerun / execution-not-performed`.
-- Two material methodological concerns were recorded: correlated-noise normalization appears questionable; false-positive rate is calculated on the same null sample used to calibrate the threshold.
+- The audit records two potential methodological concerns (correlated-noise normalization and same-sample FPR calibration). Recheck them against the exact source before modifying the experiment.
 - Historical NOESIS metric snapshots differ at 70 scalar leaf values and their generator provenance remains unverified. Do not average them or choose a canonical snapshot without source/run evidence.
 - Archived Shroomy/IAC synthetic benchmarks are distinct from NOESIS metrics and do not establish LLM factuality or real-world effectiveness.
 - No archive source, baseline CSV, or historical metric snapshot was modified in this pass.
