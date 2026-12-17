@@ -11,7 +11,7 @@ The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_R
 **Current consolidation decisions:**
 - Use the Mathematical Radar branch's note as the content base because it includes the later 2026-12-17 transfer-probe section; preserve the unique dependency-completeness interpretation from the multisensory copy.
 - Use `main` `RESEARCH_STATE.md` as the historical chronology baseline (sections 1–24); do not replace it with the shorter branch snapshots.
-- Do not resolve the evidence-graph discrepancy by assumption; the compare metadata and fetched blob SHA disagree and require commit-specific diff evidence.
+- The final fetched blob SHA for `memory/evidence_graph.py` matches across main and both memory refs checked; the compare endpoint reflects a path changed during branch history, not a final content delta. Track historical CI/commit evidence separately.
 
 ## One rule
 
@@ -148,6 +148,6 @@ Do not start by merging all branches. First reconcile the **smallest integration
 1. choose one canonical copy of the identical safe-reuse/cache files (document why);
 2. reconcile the two versions of `research/MATHEMATICAL_RADAR.md` while preserving unique content from each;
 3. compare the three `RESEARCH_STATE.md` versions section-by-section;
-4. resolve the graph-file discrepancy using a commit-specific file/diff view before touching memory code.
+4. keep the graph's final content identity separate from branch-history/CI differences; revisit only if a new blob SHA or code change appears.
 
 This reduces manual work by separating **identical content**, **content conflicts**, and **tool/report discrepancies** instead of treating every branch as an undifferentiated pile.
