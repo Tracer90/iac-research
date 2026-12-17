@@ -67,3 +67,33 @@ This is a candidate invariant synthesized from the artifacts, not proof that all
 ## Stop rule
 
 This pass is complete when the unique content, source identities, evidence limits, and next integration decision are recorded. Do not repeat the same audit unless a branch tip, source artifact, evidence item, dependency, or contradiction changes.
+
+
+## 6. Metrics provenance discrepancy discovered during cleanup
+
+### Exact source identities
+
+- IAC `metrics_master.json`: blob `f8ecceca2e7dde7efc720c4cdf5db9497c914dae`.
+- NOESIS `research/metrics_master.json`: the same blob SHA `f8ecceca2e7dde7efc720c4cdf5db9497c914dae`.
+- NOESIS `metrics/metrics_master.json`: blob `4c5a0791d44a2c217ad29dc807bfb3763923cd7e`, with 71 differing leaf values compared with the shared snapshot.
+
+This is more specific than “two repositories have different metrics”: the root IAC snapshot and NOESIS `research/metrics_master.json` are byte-identical, while the path promoted by NOESIS README badges and its website, `metrics/metrics_master.json`, contains a different snapshot.
+
+### Documentation/source mismatch
+
+- NOESIS `README.md` and website point readers to `metrics/metrics_master.json` and call metrics reproducible with `seed=42`.
+- NOESIS `IP_DISCLOSURE.md` instead names `research/metrics_master.json`.
+- A paper states that `python collect_all_metrics.py` reproduces the metrics with seed 42, but the root-level `collect_all_metrics.py` path was not found when queried through the GitHub file API, and repository search did not surface a matching source file. This is a bounded search result, not proof that no generator exists anywhere in the repository or history.
+- No generator source, raw run logs, runtime details, or provenance chain connecting the two snapshots has been established in this pass.
+
+### Consequence
+
+The public “reproducible” label is **not yet verified by the artifacts inspected here**. The mismatch does not by itself prove fabrication or that either snapshot is wrong. It means the canonical snapshot and the exact reproduction procedure are unresolved.
+
+### Next minimal action
+
+Locate the generator at its actual repository path or commit, determine which output path it writes, then reproduce both JSON snapshots from a clean checkout with recorded interpreter/dependencies, seed, command, and raw output. Until that is done:
+- do not average the snapshots;
+- do not silently choose the faster/better-looking numbers;
+- mark the comparison `UNVERIFIED`;
+- distinguish “same file content” from “same experimental provenance.”
