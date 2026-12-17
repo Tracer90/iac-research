@@ -6,7 +6,7 @@
 
 ## Cleanup index
 
-The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). The latest bounded content comparison is in [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md). Start there before re-reading whole branches. It records exact file identities, current evidence statuses, the richer `main` research-state chronology, and unresolved tool discrepancies.
+The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). The latest bounded content comparison is in [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md). The metrics recovery/control plan is in [`research/METRICS_PROVENANCE_RECOVERY.md`](METRICS_PROVENANCE_RECOVERY.md). Start there before re-reading whole branches. These notes record exact file identities, evidence statuses, unresolved provenance, and safe next actions.
 
 **Current consolidation decisions:**
 - Use the Mathematical Radar branch's note as the content base because it includes the later 2026-12-17 transfer-probe section; preserve the unique dependency-completeness interpretation from the multisensory copy.
