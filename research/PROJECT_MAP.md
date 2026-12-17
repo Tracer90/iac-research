@@ -3,6 +3,16 @@
 **Updated:** 2026-12-17  
 **Purpose:** Stop reconstructing the project manually from disconnected chats and branches. This is a navigation/decision index, not a claim that the listed work is merged or validated.
 
+
+## Cleanup index
+
+The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). Start there before re-reading whole branches. It records exact file identities, current evidence statuses, the richer `main` research-state chronology, and unresolved tool discrepancies.
+
+**Current consolidation decisions:**
+- Use the Mathematical Radar branch's note as the content base because it includes the later 2026-12-17 transfer-probe section; preserve the unique dependency-completeness interpretation from the multisensory copy.
+- Use `main` `RESEARCH_STATE.md` as the historical chronology baseline (sections 1–24); do not replace it with the shorter branch snapshots.
+- Do not resolve the evidence-graph discrepancy by assumption; the compare metadata and fetched blob SHA disagree and require commit-specific diff evidence.
+
 ## One rule
 
 **Do not merge branches to make the picture look unified. First register the artifact, its source branch, evidence status, dependencies, and overlap. Then integrate one bounded change at a time.**
