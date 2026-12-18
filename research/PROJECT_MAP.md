@@ -1,14 +1,18 @@
 # IAC Project Map — deterministic entry point
 
-**Updated:** 2026-12-17  
+**Updated:** 2026-12-18  
 **Purpose:** Stop reconstructing the project manually from disconnected chats and branches. This is a navigation/decision index, not a claim that the listed work is merged or validated.
 
 
 ## Cleanup index
 
-The unmarked-relation discovery protocol is in [`research/UNMARKED_RELATION_DISCOVERY_2026-12-18.md`](UNMARKED_RELATION_DISCOVERY_2026-12-18.md): it separates the reviewed evidence graph from a provisional candidate queue and explicitly treats missing edges as unexamined rather than negative. This is a proposed protocol; no archive-wide scan or retrieval benchmark has run.\n\nThe artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). The latest bounded content comparison is in [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md). The metrics recovery/control plan is in [`research/METRICS_PROVENANCE_RECOVERY.md`](METRICS_PROVENANCE_RECOVERY.md), the exact 70-scalar-leaf historical JSON diff is in [`research/METRICS_SNAPSHOT_DIFF_2026-12-17.md`](METRICS_SNAPSHOT_DIFF_2026-12-17.md), and recovered Shroomy/IAC benchmark archives are inventoried in [`research/ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md`](ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md). Start there before re-reading whole branches. These notes record exact file identities, evidence statuses, unresolved provenance, and safe next actions.
+The unmarked-relation discovery protocol is in [`research/UNMARKED_RELATION_DISCOVERY_2026-12-18.md`](UNMARKED_RELATION_DISCOVERY_2026-12-18.md): it separates the reviewed evidence graph from a provisional candidate queue and explicitly treats missing edges as unexamined rather than negative. This is a proposed protocol; no archive-wide scan or retrieval benchmark has run.
 
-The matrix-first research framework is tracked on `research/mathematical-radar-dec-2026` in [`research/MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md`](https://github.com/Tracer90/iac-research/blob/research/mathematical-radar-dec-2026/research/MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md); the existing [`research/MATHEMATICAL_RADAR.md`](https://github.com/Tracer90/iac-research/blob/research/mathematical-radar-dec-2026/research/MATHEMATICAL_RADAR.md) was extended with the same research direction. This is a linked research branch, not merged into `main` or the audit branch.\n\nThe compact session handoff is [`research/CURRENT_RETURN_POINT_2026-12-17.md`](CURRENT_RETURN_POINT_2026-12-17.md). The latest static source/CSV/report audit is [`research/MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md`](MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md); its status is archived-unrerun, not reproduced.
+The artifact-level reconciliation decisions are tracked in [`research/ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md). The latest bounded content comparison is in [`research/RECONCILIATION_NOTES_2026-12-17.md`](RECONCILIATION_NOTES_2026-12-17.md). The metrics recovery/control plan is in [`research/METRICS_PROVENANCE_RECOVERY.md`](METRICS_PROVENANCE_RECOVERY.md), the exact 70-scalar-leaf historical JSON diff is in [`research/METRICS_SNAPSHOT_DIFF_2026-12-17.md`](METRICS_SNAPSHOT_DIFF_2026-12-17.md), and recovered Shroomy/IAC benchmark archives are inventoried in [`research/ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md`](ARCHIVED_BENCHMARK_ASSETS_2026-12-17.md). Start there before re-reading whole branches. These notes record exact file identities, evidence statuses, unresolved provenance, and safe next actions.
+
+The matrix-first research framework is tracked on `research/mathematical-radar-dec-2026` in [`research/MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md`](https://github.com/Tracer90/iac-research/blob/research/mathematical-radar-dec-2026/research/MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md); the existing [`research/MATHEMATICAL_RADAR.md`](https://github.com/Tracer90/iac-research/blob/research/mathematical-radar-dec-2026/research/MATHEMATICAL_RADAR.md) was extended with the same research direction. This is a linked research branch, not merged into `main` or the audit branch.
+
+The compact session handoff is [`research/CURRENT_RETURN_POINT_2026-12-17.md`](CURRENT_RETURN_POINT_2026-12-17.md). The latest static source/CSV/report audit is [`research/MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md`](MULTISEED_BENCHMARK_BIDIRECTIONAL_AUDIT_2026-12-17.md); its status is archived-unrerun, not reproduced.
 
 **Current consolidation decisions:**
 - Use the Mathematical Radar branch's note as the content base because it includes the later 2026-12-17 transfer-probe section; preserve the unique dependency-completeness interpretation from the multisensory copy.
@@ -196,3 +200,8 @@ The literature synthesis is in [research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORK
 
 - [Schema ↔ runtime compatibility audit](SCHEMA_RUNTIME_COMPATIBILITY_AUDIT_2026-12-18.md): field-by-field comparison of proposed schema against `memory/evidence_graph.py` and `memory/store.py`; includes legacy relation concepts from `axis_of_transition/sections/06_природа_связей.html` as candidates, not facts.
 - The key structural gap is the lack of an explicit candidate-relation/review-state model in the inspected runtime graph. Keep candidate links separate from accepted evidence edges; no dependency was installed and no runtime test was claimed in this audit.
+
+
+## Self-application reconciliation — 2026-12-18
+
+The current bounded audit is in [`research/SELF_APPLICATION_RECONCILIATION_AUDIT_2026-12-18.md`](SELF_APPLICATION_RECONCILIATION_AUDIT_2026-12-18.md). Confirmed defects: literal Markdown escape sequences in the map, stale current blob pointers in the registry, and a missing dedicated registry row for the schema/runtime audit. The ten-record schema pilot is manual, not a runtime validator. Next: refresh the recursive tree at the current branch tip, reconcile every artifact against the registry, then run deterministic schema/ID checks before any migration.
