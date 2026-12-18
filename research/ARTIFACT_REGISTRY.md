@@ -91,3 +91,17 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 3. Extract any unique memory protocol information without overwriting the longer `main` research state.
 4. Add exact blob SHAs and status to remaining high-value anchors, then expand registry by topic—not by every file.
 5. Only after the map is stable, prepare narrowly scoped integration PRs. No branch merges are performed by this document.
+
+
+## MATH-002 — Matrix-first philosophy bridge
+
+- **Artifact:** `research/MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md`
+- **Source:** `Tracer90/iac-research`, branch `research/mathematical-radar-dec-2026`, commit `87f7217a7aea5c22a84cad7bbd17dd9aac595297`
+- **Status:** **PROPOSED** — research framework only; no new experiment or performance result.
+- **Related anchor:** `research/MATHEMATICAL_RADAR.md`, updated at commit `cc70597e92c804269e94bea2c01155d78ab2d10d`.
+- **Claim / scope:** prioritize matrices and related structures as the formal research workstream, while using broad philosophical abstractions to generate formal questions and falsifiable hypotheses.
+- **Important limit:** does not establish a universal law of cognition or prove that philosophical concepts map uniquely to matrices. Explicitly separates element-state changes, relation changes, operator/configuration changes, and context/observation changes.
+- **Depends on:** existing Mathematical Radar and project evidence discipline.
+- **Conflicts with:** none identified in this bounded pass.
+- **Evidence:** files were committed and re-fetched from GitHub; no tests, benchmarks, or external mathematical claims were newly verified in this update.
+- **Next decision:** build the minimal vector/matrix/graph comparison and record what each representation preserves or loses before making cognitive/IAC transfer claims.
