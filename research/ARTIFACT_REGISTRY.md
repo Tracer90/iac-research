@@ -131,3 +131,6 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 
 
 | CORE-001 | AI as optional adapter, not core dependency | research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md, section “Architecture invariant — AI is an optional layer, not the core” | PROPOSED — architectural invariant; end-to-end compliance not audited | GRAPH-001, SEARCH-001, MATH-001, DEP-001 | Define and test one deterministic core workflow with AI disabled; do not claim compliance before the test |
+
+
+| CORE-002 | System may orchestrate and adapt task-specific AI/algorithms | research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md, section “System-level invariant — AI can be generated, adapted, and replaced by the system” | PROPOSED — conceptual architecture; no autonomous self-modification demonstrated | CORE-001, GRAPH-001, SEARCH-001, MATH-001, DEP-001 | Specify one bounded component-change loop with baseline, constraints, evaluation, provenance, and rollback before implementation |
