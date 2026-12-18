@@ -53,3 +53,8 @@ The ten-record pilot is a source-grounded manual dry-run. It does not establish 
 
 **Confirmed in this pass:** literal formatting defect; stale current pointers in two registry rows; missing dedicated registry row for an artifact named by the map; distinction between manual pilot and runtime validation.
 **Not established:** completeness of the whole repository/chat archive; ID collision rate; runtime schema compatibility; retrieval improvement; correctness of historical metrics; whether every implicit relation has been discovered.
+
+
+## Post-audit deterministic check — 2026-12-18
+
+A small deterministic scan of the current artifact-registry Markdown table found **31 registered rows and no duplicate registry IDs**. Repeated file paths in the whole document are references/mentions, not duplicate IDs; this scan did not prove that every repository file is registered. The current recursive inventory remains anchored to historical tree commit `814dfaff10542258b1e50315b823e5f8485a995f`, so path coverage must be checked against a newly fetched tree before declaring registry completeness.
