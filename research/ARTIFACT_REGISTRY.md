@@ -143,3 +143,9 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 The mycelium analogy adds a structural-growth dimension to the dynamic-network idea: adaptation may change both relation weights and the node/edge topology. The note records a falsifiable retrieval hypothesis and a minimal test. It is not evidence that the mechanism is implemented or effective.
 
 | MYC-002 | Deep literature synthesis: mycelium and adaptive networks | `research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md`, branch `research/repository-landscape-audit-dec-2026`, commit `e87b355ccbbf46cbecb885565b61d6725e3b0659` | IMPLEMENTED as literature review; synthesis and project hypotheses remain untested | MYC-001, GRAPH-001, SEARCH-001, CORE-002, MATH-001 | Evidence supports separate mechanisms for weight adaptation, topology growth, persistent traces, and task-specific trade-offs; next: small held-out retrieval comparison, no benchmark run yet |
+
+| ADAPT-001 | Adaptive relational matrices: new literature update | `research/ADAPTIVE_RELATIONAL_MATRICES_NEW_DATA_2026-12-18.md`, branch `research/repository-landscape-audit-dec-2026`, commit `980aa371544a8ea3a06cd03f702792d9a1b7ddb6`, blob `46366e99bd46a51627cc568be1fc1509ec580122` | IMPLEMENTED as literature-backed design proposal; project hypotheses untested | MYC-001, MYC-002, GRAPH-001, SEARCH-001, MATH-001 | Distinguishes state/weight adaptation, topology adaptation, context gating and update-policy adaptation; next: four-way ablation on a 30–60-item held-out retrieval pilot. No benchmark run. |
+
+## New conceptual anchor — ADAPT-001
+
+Recent dynamic-graph literature supports treating evolving node memory, topology/feature co-evolution, temporal decay, and higher-order structures as distinct design options. The new note proposes three hypotheses and a small discriminating pilot. These sources motivate the experiment; they do not prove the IAC architecture or cognitive analogy.
