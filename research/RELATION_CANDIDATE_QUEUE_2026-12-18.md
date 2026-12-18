@@ -57,3 +57,16 @@ Candidate discovery asks: “What should be compared next?” It does not answer
 ## Decision
 
 **Proceed with inventory and provenance reconciliation before installing dependencies or expanding the conceptual model.** Current evidence supports a process gap (incomplete visibility/annotation), not a claim that any specific candidate relation is already true.
+
+
+## Tree-audit addendum — 2026-12-18
+
+The recursive branch tree was subsequently inspected at commit `814dfaff10542258b1e50315b823e5f8485a995f` (73 tree entries, 61 blobs, 21 files under `research/`). The first candidate list above is therefore superseded by this addendum where branch scope differs.
+
+**Correction to REL-CAND-005:** `research/FORMAL_VERIFICATION_FAILURE_MODES.md` is an anchor on `research/mathematical-radar-dec-2026`, not a file in this branch's research directory. Treat this as a cross-branch candidate with branch + blob SHA as identity, not as a same-branch file pair.
+
+New candidates REL-CAND-011 through REL-CAND-020 and the complete bounded research-file inventory are documented in `research/REPOSITORY_INVENTORY_RELATION_AUDIT_2026-12-18.md`.
+
+Highest-value implementation gap found in selected source reads: the proposed graph schema distinguishes candidate/unreviewed relations and open-world absence states, while the inspected `memory/evidence_graph.py` stores only reviewed typed edges and has no explicit candidate queue. This is a **source-grounded structural difference** in the inspected implementation, not a claim that no other branch or component implements it.
+
+Next step: map schema fields and relation types to `memory/evidence_graph.py` and `memory/store.py`, then review the legacy `axis_of_transition/sections/06_природа_связей.html` for relation concepts that may be missing from the newer formalization.
