@@ -141,3 +141,5 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 ## New conceptual anchor — MYC-001
 
 The mycelium analogy adds a structural-growth dimension to the dynamic-network idea: adaptation may change both relation weights and the node/edge topology. The note records a falsifiable retrieval hypothesis and a minimal test. It is not evidence that the mechanism is implemented or effective.
+
+| MYC-002 | Deep literature synthesis: mycelium and adaptive networks | `research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md`, branch `research/repository-landscape-audit-dec-2026`, commit `e87b355ccbbf46cbecb885565b61d6725e3b0659` | IMPLEMENTED as literature review; synthesis and project hypotheses remain untested | MYC-001, GRAPH-001, SEARCH-001, CORE-002, MATH-001 | Evidence supports separate mechanisms for weight adaptation, topology growth, persistent traces, and task-specific trade-offs; next: small held-out retrieval comparison, no benchmark run yet |
