@@ -152,3 +152,19 @@ A sparse term-document matrix answers “which records share query features?” 
 ### Design rule
 
 Use the simplest combination that measurably improves retrieval on a labeled pilot. Deterministic lexical, metadata, sparse-matrix, and graph methods should remain useful without an AI model; AI is an optional channel, not the foundation or arbiter of truth.
+
+
+## Architecture invariant — AI is an optional layer, not the core
+
+**Status:** PROPOSED architectural invariant; implementation compliance has not yet been audited end-to-end.
+
+The Shroomy/IAC core must not depend on an AI model to exist or to perform its basic deterministic work. AI is an optional adapter/capability layer that can be connected, replaced, or disabled without destroying the core data model, provenance, typed relationships, matrix/graph operations, exact and lexical retrieval, or rule-based checks.
+
+- **Core:** canonical records and IDs, provenance, typed relations, matrix/data structures, deterministic algorithms, explicit rules, dependency tracking, validation interfaces, and reproducible evaluation.
+- **Optional adapters:** language models, embeddings, AI rerankers, external services, plugins, and other specialized tools.
+- **Interface rule:** adapters consume and return explicit, inspectable inputs/outputs. Their outputs retain source, method/model/version when available, and epistemic status; generated interpretations must not silently become facts.
+- **Degradation rule:** when AI is unavailable, the system should continue its supported deterministic workflows. Functions genuinely requiring language generation or interpretation may be unavailable, but core records and operations remain usable.
+- **Replaceability rule:** no core identity, truth status, or stored relation may depend solely on one provider's private representation or undocumented behavior.
+- **Evaluation rule:** test core behavior with AI disabled, then evaluate any AI adapter as a separate optional channel against the same bounded tasks and baselines.
+
+This invariant does not claim the current repository already satisfies it. Next minimal test: define a small core workflow (load records, exact/lexical/matrix/graph retrieval, provenance display, dependency/rule checks), run it with AI disabled, and record which steps pass, fail, or are not implemented.
