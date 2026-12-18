@@ -153,3 +153,8 @@ Do not start by merging all branches. First reconcile the **smallest integration
 4. keep the graph's final content identity separate from branch-history/CI differences; revisit only if a new blob SHA or code change appears.
 
 This reduces manual work by separating **identical content**, **content conflicts**, and **tool/report discrepancies** instead of treating every branch as an undifferentiated pile.
+
+
+## Research graph and stable IDs — 2026-12-18
+
+The proposed cross-chat indexing scheme is documented in [`research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md). It defines stable IDs for thoughts, concepts, hypotheses, questions, experiments, results, artifacts, decisions, sources, and unresolved issues, plus typed relationships and provenance rules. This is an archive schema only: it has not yet been populated at scale or evaluated. Start with a small pilot before bulk migration. See registry entry `GRAPH-001`.
