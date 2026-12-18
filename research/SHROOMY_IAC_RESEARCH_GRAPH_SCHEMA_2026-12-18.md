@@ -100,3 +100,55 @@ Do not create thousands of tiny files immediately. First validate a compact inde
 ## Current limitation
 
 This is a proposed archival schema. No graph has yet been populated at scale, no retrieval benefit has been measured, and the seed nodes are an initial index proposal rather than evidence of a complete or validated theory.
+
+
+## Hybrid dynamic retrieval — lexical, graph, matrix, and optional AI signals
+
+**Status:** PROPOSED research direction. This section specifies a candidate retrieval architecture, not a measured improvement.
+
+Search should not depend only on exact words or an AI-generated semantic interpretation. A query can be resolved through several complementary channels, including deterministic algorithms and matrix-based representations:
+
+1. **Lexical retrieval:** normalized tokens, exact phrases, aliases, stemming where appropriate, and BM25 or TF-IDF weighting. Preserve exact-ID and exact-phrase lookup as high-precision paths.
+2. **Metadata filtering:** type, status, date, source, branch, version, topic, and evidence status. Filters should be explicit and inspectable.
+3. **Matrix-based retrieval:** represent records as sparse term-feature vectors; use an inverted index or sparse matrix operations to score query-record overlap. A term-document matrix, record-feature matrix, or record-record similarity matrix serves different purposes and must not be conflated.
+4. **Graph traversal:** after retrieving seed nodes, expand through selected edge types and bounded depth (for example, source, derived-from, contradicts, tests, depends-on). Penalize excessive distance and prevent cycles from flooding the result set.
+5. **Structural signals:** use link counts, shared-neighbor overlap, graph neighborhoods, co-occurrence, or transition weights to find related ideas that use different wording. Treat these as relevance clues, not evidence of truth.
+6. **Optional semantic retrieval:** embeddings or an AI reranker may help when wording differs substantially, but must be optional, separately labeled, and never the sole route to a result.
+7. **Dynamic query composition:** identify candidate query facets (terms, concepts, IDs, dates, source constraints, relation types); combine channel scores with configurable weights; use the user's selection or correction as feedback to adjust the next search.
+8. **Explainable result card:** for each hit, show why it appeared (matched terms, matrix score, graph path, metadata filter, semantic match), source/provenance, status, and important contradictions. Keep score and epistemic status separate.
+
+### Candidate scoring model
+
+A bounded first implementation could normalize each available channel score to a comparable range and combine them:
+
+`score(q,n) = w_l L(q,n) + w_m M(q,n) + w_g G(q,n) + w_s S(q,n)`
+
+where `L` is lexical relevance, `M` metadata fit, `G` graph/structural relevance, and `S` optional semantic similarity. Weights must be tuned on a labeled retrieval set, not chosen because the formula looks plausible. If a channel is unavailable, renormalize only under a documented rule; do not silently treat missing evidence as zero relevance. Keep exact-ID lookup as a separate deterministic override.
+
+### Matrix distinction
+
+A sparse term-document matrix answers “which records share query features?” A record-record similarity matrix answers “which records resemble each other under a chosen feature space?” A graph adjacency matrix answers “which explicit relations connect records?” A transition matrix represents weighted movement between states or records under a defined process. These matrices have different semantics; one must not be substituted for another without specifying what the entries mean.
+
+### Minimal retrieval pilot
+
+- Build a small manually labeled set of real queries and relevant source records, including paraphrases, ambiguous wording, contradictory claims, and exact-ID lookups.
+- Compare lexical-only baseline against lexical + metadata, then add graph expansion, then matrix similarity, and only then optional semantic retrieval.
+- Measure Recall@k, Precision@k, reciprocal rank or nDCG where labels permit; also measure provenance correctness, contradiction surfacing, latency, and maintenance cost.
+- Include negative cases where semantically similar records are irrelevant or conflict with the query.
+- Keep a held-out query set. Record queries, expected records, scores, versions, and errors.
+- Treat a better retrieval score as evidence only for this bounded dataset and task. It does not validate the research claims stored in the graph.
+
+### Failure modes to track
+
+- repeated paraphrases falsely counted as independent evidence;
+- popular/high-degree nodes dominating results;
+- relation traversal crossing branches or versions without warning;
+- a semantic match hiding a direct contradiction;
+- sparse lexical features missing genuinely related concepts;
+- opaque or unstable weights;
+- query feedback reinforcing a narrow result loop;
+- relevance ranking being mistaken for truth, authority, or proof.
+
+### Design rule
+
+Use the simplest combination that measurably improves retrieval on a labeled pilot. Deterministic lexical, metadata, sparse-matrix, and graph methods should remain useful without an AI model; AI is an optional channel, not the foundation or arbiter of truth.
