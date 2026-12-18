@@ -158,3 +158,8 @@ This reduces manual work by separating **identical content**, **content conflict
 ## Research graph and stable IDs — 2026-12-18
 
 The proposed cross-chat indexing scheme is documented in [`research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md). It defines stable IDs for thoughts, concepts, hypotheses, questions, experiments, results, artifacts, decisions, sources, and unresolved issues, plus typed relationships and provenance rules. This is an archive schema only: it has not yet been populated at scale or evaluated. Start with a small pilot before bulk migration. See registry entry `GRAPH-001`.
+
+
+## Hybrid dynamic retrieval — 2026-12-18
+
+The research graph schema now includes a proposal for combined lexical, metadata, sparse-matrix, graph-traversal, and optional semantic/AI retrieval. See [`research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md), section “Hybrid dynamic retrieval”. Registry ID: `SEARCH-001`. This is a proposed design; no retrieval benefit has yet been measured.
