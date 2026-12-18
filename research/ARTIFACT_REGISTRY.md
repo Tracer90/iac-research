@@ -149,3 +149,10 @@ The mycelium analogy adds a structural-growth dimension to the dynamic-network i
 ## New conceptual anchor — ADAPT-001
 
 Recent dynamic-graph literature supports treating evolving node memory, topology/feature co-evolution, temporal decay, and higher-order structures as distinct design options. The new note proposes three hypotheses and a small discriminating pilot. These sources motivate the experiment; they do not prove the IAC architecture or cognitive analogy.
+
+
+| MULTI-001 | Multi-branch Cognitive Filter synthesis: dynamic networks, evidence conflicts, inner speech | research/MULTI_BRANCH_COGNITIVE_FILTER_2026-12-18.md, branch research/repository-landscape-audit-dec-2026, commit 3078f60424522371e530d20e48c73a8deaf869a9 | IMPLEMENTED as cross-domain literature synthesis; hypotheses untested | ADAPT-001, MYC-001, MYC-002, GRAPH-001, SEARCH-001, MATH-001 | Shared design principle: keep relation, evidence support, context, time, and update policy separate. Next: schema audit and frozen 12–20-question pilot; no software installation justified yet. |
+
+## New conceptual anchor — MULTI-001
+
+Three branches were reviewed independently: (A) dynamic matrices/networks, (B) provenance-aware retrieval and conflict attribution, and (C) inner speech/cognitive theory. The common technical convergence is temporal/context-aware typed relations with explicit provenance and an unresolved-conflict state. The cognition branch remains a separate hypothesis track and is not treated as evidence for the technical architecture.
