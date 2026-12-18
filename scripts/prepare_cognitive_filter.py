@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Prepare the legacy Cognitive Filter test module from a user-supplied ZIP.
+"""Safely extract a supplied legacy project ZIP for Cognitive Filter regression tests.
 
-This deliberately does not download archives or invent a replacement for skills.py.
-It extracts a supplied project ZIP into .audit/extracted after rejecting unsafe paths,
-then confirms that the expected module exists.
+Accepts either a legacy skills.py module or a skills/ package with __init__.py.
+It never downloads code or fabricates a replacement runtime.
 """
 from __future__ import annotations
 
 import argparse
 import zipfile
 from pathlib import Path, PurePosixPath
+
+
+def is_runtime_path(path: PurePosixPath) -> bool:
+    return path.name == "skills.py" or (
+        path.name == "__init__.py" and len(path.parts) >= 2 and path.parts[-2] == "skills"
+    )
 
 
 def main() -> int:
@@ -40,15 +45,14 @@ def main() -> int:
         if unsafe:
             parser.error("unsafe ZIP paths rejected: " + ", ".join(unsafe[:5]))
 
-        skills_members = [
+        runtime_members = [
             m for m in members
-            if not m.is_dir() and PurePosixPath(m.filename.replace("\\", "/")).name == "skills.py"
+            if not m.is_dir() and is_runtime_path(PurePosixPath(m.filename.replace("\\", "/")))
         ]
-        if not skills_members:
-            parser.error("archive contains no skills.py; no files extracted")
+        if not runtime_members:
+            parser.error("archive contains neither skills.py nor skills/__init__.py; no files extracted")
 
         destination.mkdir(parents=True, exist_ok=True)
-        # Extract the archive while ensuring every resolved target stays in destination.
         for member in members:
             relative = PurePosixPath(member.filename.replace("\\", "/"))
             target = (destination / Path(*relative.parts)).resolve()
@@ -60,18 +64,20 @@ def main() -> int:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(zf.read(member))
 
-    found = list(destination.rglob("skills.py"))
+    found = []
+    for path in destination.rglob("skills.py"):
+        found.append(("module", path, path.parent))
+    for path in destination.rglob("skills/__init__.py"):
+        found.append(("package", path, path.parent.parent))
     print(f"Extracted archive to: {destination}")
-    print(f"Found skills.py candidates: {len(found)}")
-    for path in found:
-        print(f"  {path}")
+    print(f"Found legacy runtime candidates: {len(found)}")
+    for kind, file_path, import_root in found:
+        print(f"  {kind}: {file_path} (import root: {import_root})")
     if len(found) != 1:
-        print("STOP: expected exactly one skills.py; resolve duplicates before running regression tests.")
+        print("STOP: expected exactly one runtime candidate; resolve duplicates before testing.")
         return 2
 
-    expected = (Path(__file__).resolve().parents[1] / ".audit" / "extracted").resolve()
-    if found[0].parent.resolve() != expected:
-        print("NOTE: skills.py is nested in the extracted archive; test import path may need an explicit adjustment.")
+    print("Runtime payload found. The regression tests will verify whether its API matches.")
     print("Next: python -m unittest discover -s tests -v")
     return 0
 
