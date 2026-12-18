@@ -128,3 +128,6 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 - **Key caution:** similarity and ranking are relevance signals, not truth. Term-document, record-similarity, adjacency, and transition matrices have different meanings.
 - **Related:** `GRAPH-001`, `MATH-001`, `MATH-002`, `DEP-001`.
 - **Next decision:** run a small labeled retrieval pilot against a lexical-only baseline and measure retrieval quality, provenance correctness, contradiction surfacing, latency, and maintenance cost.
+
+
+| CORE-001 | AI as optional adapter, not core dependency | research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md, section “Architecture invariant — AI is an optional layer, not the core” | PROPOSED — architectural invariant; end-to-end compliance not audited | GRAPH-001, SEARCH-001, MATH-001, DEP-001 | Define and test one deterministic core workflow with AI disabled; do not claim compliance before the test |
