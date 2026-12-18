@@ -134,3 +134,10 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 
 
 | CORE-002 | System may orchestrate and adapt task-specific AI/algorithms | research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md, section “System-level invariant — AI can be generated, adapted, and replaced by the system” | PROPOSED — conceptual architecture; no autonomous self-modification demonstrated | CORE-001, GRAPH-001, SEARCH-001, MATH-001, DEP-001 | Specify one bounded component-change loop with baseline, constraints, evaluation, provenance, and rollback before implementation |
+
+
+| MYC-001 | Mycelium growth and dynamic relational networks | `research/MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK_2026-12-18.md`, branch `research/repository-landscape-audit-dec-2026`, commit `f11739c4889fd3e9ea14c489f66a14590fb3dfdd` | PROPOSED / UNTESTED conceptual model | CORE-001, CORE-002, GRAPH-001, SEARCH-001, MATH-001 | Distinguish weight adaptation from topology growth; test candidate-node formation on a small labeled, held-out retrieval set before claiming benefit |
+
+## New conceptual anchor — MYC-001
+
+The mycelium analogy adds a structural-growth dimension to the dynamic-network idea: adaptation may change both relation weights and the node/edge topology. The note records a falsifiable retrieval hypothesis and a minimal test. It is not evidence that the mechanism is implemented or effective.
