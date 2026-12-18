@@ -178,3 +178,7 @@ The research graph schema now includes a proposal for combined lexical, metadata
 ## Dynamic relational growth — mycelium analogy
 
 The new conceptual note [research/MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK_2026-12-18.md](MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK_2026-12-18.md) records **MYC-001**: a system may change both relation weights and network topology, with converging paths potentially forming candidate hubs/nodes. Status is **PROPOSED / UNTESTED**. It is linked to the matrix-first, graph, hybrid-retrieval, and optional-AI directions; no implementation or benchmark result is claimed.
+
+## Deep research — mycelium and adaptive networks
+
+The literature synthesis is in [research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md](DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md) (**MYC-002**). It distinguishes weighted graph representation, dynamic fungal growth/fusion, biological hyphal knots, adaptive rewiring, and stigmergic external traces. It records three falsifiable hypotheses and minimal tests; no project benchmark has been run. Read this before extending the mycelium analogy or claiming it is validated.
