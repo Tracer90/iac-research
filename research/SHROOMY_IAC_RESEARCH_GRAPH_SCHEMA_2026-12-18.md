@@ -187,3 +187,18 @@ Keep these levels distinct:
 A component may propose changes to itself or another component, but proposal is not permission to deploy. Changes must be scoped, versioned, testable, attributable, and reversible where feasible. Preserve a stable control path that can evaluate or reject changes; do not allow an unverified component to rewrite the criteria by which its own success is judged. If the required training data, compute, permissions, or validation are absent, record the capability as unavailable rather than implying the system can create or train a model unaided.
 
 This broadens CORE-001: AI is optional and replaceable, while the system can orchestrate AI as one of its possible components. It remains a design hypothesis until a bounded implementation demonstrates the change loop.
+
+
+## New research nodes — mycelium and adaptive relational growth (2026-12-18)
+
+These are indexing candidates linked to the deep-research report; they do not upgrade the underlying claims beyond their stated status.
+
+| ID | Working title | Status | Links / next action |
+|---|---|---|---|
+| `MYC-001` | Mycelium growth and dynamic relational networks | `proposed` | `MYC-002`, `GRAPH-001`, `SEARCH-001`; distinguish weight adaptation from topology growth; run a bounded retrieval comparison |
+| `MYC-002` | Deep literature synthesis: mycelium and adaptive networks | `captured` | `MYC-001`, `CON-003`; literature review recorded in `research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md`; the synthesis is not a benchmark result |
+| `HYP-MYC-001` | Candidate higher-order nodes can improve cross-domain retrieval | `proposed` | Compare fixed topology against candidate-node formation on held-out, source-grounded queries |
+| `HYP-MYC-002` | Weight adaptation and topology adaptation have distinct effects | `proposed` | Factorial comparison of fixed/adaptive weights and fixed/adaptive topology |
+| `HYP-MYC-003` | Persistent provenance-rich traces improve cross-session continuity | `proposed` | Compare transcript-only, lexical/metadata, and trace+graph retrieval on labeled return-to-project tasks |
+
+**Terminology guardrail:** a graph branch/fusion junction, a biological hyphal knot involved in fruiting-body development, and a proposed conceptual cluster in IAC are three different objects. Use `analogy_to`, not equivalence, unless a precise mapping is independently justified.
