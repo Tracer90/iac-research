@@ -190,3 +190,9 @@ The literature synthesis is in [research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORK
 - [Repository inventory and relation audit](REPOSITORY_INVENTORY_RELATION_AUDIT_2026-12-18.md): bounded recursive tree snapshot, source-grounded implementation/schema gap candidates, and branch-scope corrections.
 
 **Current finding:** the inspected repository snapshot has 61 files, 27 Markdown files, and 21 files under `research/`. This is not the complete cross-branch archive. The inspected `memory/evidence_graph.py` has no explicit candidate-edge queue or `not_examined` / `reviewed_no_relation` state; treat this as an implementation-to-proposal gap to review, not proof that no other component implements it. No retrieval benchmark or archive-wide relation scan has run.
+
+
+## Schema/runtime compatibility audit — 2026-12-18
+
+- [Schema ↔ runtime compatibility audit](SCHEMA_RUNTIME_COMPATIBILITY_AUDIT_2026-12-18.md): field-by-field comparison of proposed schema against `memory/evidence_graph.py` and `memory/store.py`; includes legacy relation concepts from `axis_of_transition/sections/06_природа_связей.html` as candidates, not facts.
+- The key structural gap is the lack of an explicit candidate-relation/review-state model in the inspected runtime graph. Keep candidate links separate from accepted evidence edges; no dependency was installed and no runtime test was claimed in this audit.
