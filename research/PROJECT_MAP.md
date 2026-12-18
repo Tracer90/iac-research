@@ -168,3 +168,8 @@ The research graph schema now includes a proposal for combined lexical, metadata
 ## Architecture invariant: AI is an optional layer — 2026-12-18
 
 **CORE-001 (PROPOSED):** AI is an optional adapter/capability layer, not the Shroomy/IAC core. The core should retain its data model, provenance, matrix/graph operations, deterministic retrieval, and rule-based checks when AI is disabled or replaced. AI-specific interpretation/generation is allowed to degrade independently. This is a target invariant, not a verified property of the current repository. See the architecture invariant in the [research graph schema](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md) and registry entry CORE-001. Next minimal test: run a bounded core workflow with AI disabled and record implemented, passing, failing, and missing steps.
+
+
+## System-level adaptation — 2026-12-18
+
+**CORE-002 (PROPOSED):** Shroomy/IAC is the enclosing system and may orchestrate, configure, adapt, or replace task-specific AI models and algorithms when resources and validated procedures permit. AI remains an interaction/analysis channel or component, not the system's identity. Separate system-level control, core mechanisms, adaptive components, and interaction channels. Any proposed self-change must pass a bounded evaluation against a stable baseline and constraints, retain provenance, and be rejectable or reversible where feasible. No autonomous self-modification or model-training capability is claimed as implemented. See the [research graph schema](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md) and registry entry CORE-002.
