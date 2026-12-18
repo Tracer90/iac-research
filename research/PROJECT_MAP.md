@@ -182,3 +182,11 @@ The new conceptual note [research/MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK
 ## Deep research — mycelium and adaptive networks
 
 The literature synthesis is in [research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md](DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORKS_2026-12-18.md) (**MYC-002**). It distinguishes weighted graph representation, dynamic fungal growth/fusion, biological hyphal knots, adaptive rewiring, and stigmergic external traces. It records three falsifiable hypotheses and minimal tests; no project benchmark has been run. Read this before extending the mycelium analogy or claiming it is validated.
+
+## Relation coverage work — 2026-12-18
+
+- [Unmarked relation discovery protocol](UNMARKED_RELATION_DISCOVERY_2026-12-18.md): separates reviewed evidence from unreviewed candidate links.
+- [Relation candidate queue](RELATION_CANDIDATE_QUEUE_2026-12-18.md): provisional cross-artifact candidates with explicit review status.
+- [Repository inventory and relation audit](REPOSITORY_INVENTORY_RELATION_AUDIT_2026-12-18.md): bounded recursive tree snapshot, source-grounded implementation/schema gap candidates, and branch-scope corrections.
+
+**Current finding:** the inspected repository snapshot has 61 files, 27 Markdown files, and 21 files under `research/`. This is not the complete cross-branch archive. The inspected `memory/evidence_graph.py` has no explicit candidate-edge queue or `not_examined` / `reviewed_no_relation` state; treat this as an implementation-to-proposal gap to review, not proof that no other component implements it. No retrieval benchmark or archive-wide relation scan has run.
