@@ -1,6 +1,6 @@
 # IAC Artifact Registry — cleanup index
 
-**Date:** 2026-12-17  
+**Date:** 2026-12-18  
 **Purpose:** Make existing work findable and prevent repeated manual reconstruction. This is a registry of inspected anchors, not a complete repository inventory.
 
 ## Rules
