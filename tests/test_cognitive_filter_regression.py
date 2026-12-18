@@ -1,9 +1,7 @@
-"""Regression contracts for the packaged IAC core.
+"""Regression contracts for the legacy Cognitive Filter runtime.
 
-These tests encode epistemic behavior, not general factual accuracy. The legacy
-runtime is supplied by the original project ZIP and is not vendored here.
-Without that payload, these tests are explicitly skipped rather than reported as
-passed or failing due to an import-path error.
+The original runtime is supplied by a project ZIP and is not vendored here.
+Tests are explicitly skipped when no verified runtime payload is available.
 """
 import json
 import sys
@@ -12,21 +10,24 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXTRACTED = REPO_ROOT / ".audit" / "extracted"
-candidates = list(EXTRACTED.rglob("skills.py")) if EXTRACTED.exists() else []
+candidates = []
+if EXTRACTED.exists():
+    candidates.extend((path, path.parent) for path in EXTRACTED.rglob("skills.py"))
+    candidates.extend((path, path.parent.parent) for path in EXTRACTED.rglob("skills/__init__.py"))
 
 if not candidates:
     raise unittest.SkipTest(
         "Legacy Cognitive Filter runtime missing: run "
         "python scripts/prepare_cognitive_filter.py --archive /path/to/original.zip "
-        "after locating the original project archive."
+        "with an archive containing skills.py or skills/__init__.py."
     )
 if len(candidates) > 1:
     raise unittest.SkipTest(
-        f"Ambiguous legacy runtime: found {len(candidates)} skills.py files under {EXTRACTED}; "
+        f"Ambiguous legacy runtime: found {len(candidates)} candidates under {EXTRACTED}; "
         "keep exactly one verified runtime before regression testing."
     )
 
-sys.path.insert(0, str(candidates[0].parent))
+sys.path.insert(0, str(candidates[0][1]))
 import skills  # noqa: E402
 
 
