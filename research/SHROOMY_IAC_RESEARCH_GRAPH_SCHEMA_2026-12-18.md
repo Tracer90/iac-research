@@ -53,7 +53,7 @@ Use directed edges where direction matters. Suggested types:
 - `derived_from`, `observed_in`, `cites`
 - `tests`, `result_of`, `replicates`, `fails_to_replicate`
 - `depends_on`, `invalidates), `supersedes), `refines)
-- `analogy_to`, `formalizes), `maps_to_candidate`
+- `analogy_to`, `formalizes`, `maps_to_candidate`
 - `same_as_candidate`, `possible_duplicate_of`, `related_to`
 - `alternative_explanation_for`, `open_question_for)
 
