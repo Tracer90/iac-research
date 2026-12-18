@@ -260,3 +260,14 @@ Compatibility constraints:
 - edge type records the relation semantics; it must not replace the node's epistemic status.
 
 **Next validation:** run a small schema pilot against 10–20 source-grounded records, including cross-session project continuity, a time-sensitive claim, an analogy-only link, and an unresolved contradiction. Validate allowed statuses/edge types and source traceability before any bulk backfill.
+
+
+## Unmarked relation discovery addendum — 2026-12-18
+
+**Status:** PROPOSED. See [`UNMARKED_RELATION_DISCOVERY_2026-12-18.md`](UNMARKED_RELATION_DISCOVERY_2026-12-18.md) for the protocol and falsifiable pilot hypotheses.
+
+The evidence graph is incomplete until reviewed; absence of an edge is not a negative label. Keep candidate relations separate from accepted evidence relations. Minimum candidate states: `unreviewed`, `accepted`, `rejected`, `deferred`, `needs_source`; for pair-coverage accounting separately track `not_examined` and `reviewed_no_relation`. Do not infer either from missing edges.
+
+Keep distinct matrices for feature representation `X`, similarity `S`, reviewed typed adjacency `A`, and candidate links `C`. Candidate ranking is not truth probability. Every proposed edge must retain discovery channel(s), source endpoints, context/time compatibility, detector version, rationale, and review provenance. A semantic/embedding dependency is optional and should be introduced only after a deterministic lexical + metadata + sparse-matrix baseline shows a measurable blind spot.
+
+No archive-wide scan or retrieval benchmark has run. The next step is a small held-out pilot, not automatic bulk backfill.
