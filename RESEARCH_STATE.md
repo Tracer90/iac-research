@@ -383,3 +383,26 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+## 25. Termux regression replay — stale legacy runtime confirmed, 2026-12-18
+
+### Observation from user-provided execution output
+On the user's Android/Termux environment, `python -m unittest discover -s tests -v` ran 40 tests and reported five failures in `tests/test_cognitive_filter_regression.py`. Each of the following inputs returned `FALSIFIED` where the contract requires `UNVERIFIED`:
+- subjective preference: `I prefer the color blue.`
+- project metaphor: `Synchronization is life.`
+- explicit uncertainty: `I do not know whether this claim is true.`
+- factual claim without a verifier: water freezing at 0°C under standard atmospheric pressure
+- false claim without evidence: the Moon is made entirely of cheese
+
+### Interpretation
+This reproduces the previously documented `negative_check` defect from the November legacy archive: missing predictions/evidence are treated as proof of falsity. The tests are detecting a real behavior mismatch; changing expected values or skipping these five cases would conceal the defect.
+
+The current repository history records a narrow correction in the newer packaged core: absent predictions without a direct contradiction should yield `UNVERIFIED`, while direct logical contradiction may yield `FALSIFIED`. However, the user ran the full `Shroomy_IAC_updated_2026-11-24.zip`; the observed output shows that this local extracted runtime does not contain the effective correction, regardless of the repository's newer core artifact.
+
+### Status and next gate
+- Observation: **USER-REPORTED / NOT INDEPENDENTLY REPLAYED HERE**.
+- Regression contract: **FAIL — 5 cases**.
+- Root-cause hypothesis: the extracted legacy `skills/negative.py` still maps `no_predictions` to high severity and then to `FALSIFIED`; this exact local file has not yet been inspected in this turn.
+- Do not claim the Termux suite passes. Do not patch by weakening tests.
+- Next implementation step: inspect the exact extracted `skills/negative.py` and apply the smallest source-level fix against its real code, preserving direct-contradiction behavior; then rerun the regression suite and record the full output. The user's old ZIP and the newer repository package must remain distinct artifacts with explicit provenance.
