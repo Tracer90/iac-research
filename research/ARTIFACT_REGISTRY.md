@@ -117,3 +117,14 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 - **Related:** `MAP-001`, `MATH-001`, `MATH-002`, `DEP-001`, `STATE-001`.
 - **Evidence:** file was committed to GitHub. This verifies artifact existence only, not the effectiveness of the proposed graph.
 - **Next decision:** pilot the schema on a small, representative sample of existing research notes and chat-derived ideas; check duplicate IDs, provenance completeness, contradiction handling, and retrieval usefulness before scaling.
+
+
+## SEARCH-001 — Hybrid dynamic retrieval for the research graph
+
+- **Artifact:** `research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`, section “Hybrid dynamic retrieval — lexical, graph, matrix, and optional AI signals”.
+- **Source:** `Tracer90/iac-research`, branch `research/repository-landscape-audit-dec-2026`; section added in commit `480a0b94fa6310c9863d2563d1ae434506f70c09`.
+- **Status:** **PROPOSED** — no retrieval benchmark has been run.
+- **Claim / scope:** combine exact/lexical retrieval, metadata filters, sparse matrix scoring, typed graph traversal and optional semantic/AI retrieval; show provenance and explain why each result matched.
+- **Key caution:** similarity and ranking are relevance signals, not truth. Term-document, record-similarity, adjacency, and transition matrices have different meanings.
+- **Related:** `GRAPH-001`, `MATH-001`, `MATH-002`, `DEP-001`.
+- **Next decision:** run a small labeled retrieval pilot against a lexical-only baseline and measure retrieval quality, provenance correctness, contradiction surfacing, latency, and maintenance cost.
