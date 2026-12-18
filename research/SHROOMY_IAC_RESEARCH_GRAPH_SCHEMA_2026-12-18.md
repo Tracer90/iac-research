@@ -202,3 +202,35 @@ These are indexing candidates linked to the deep-research report; they do not up
 | `HYP-MYC-003` | Persistent provenance-rich traces improve cross-session continuity | `proposed` | Compare transcript-only, lexical/metadata, and trace+graph retrieval on labeled return-to-project tasks |
 
 **Terminology guardrail:** a graph branch/fusion junction, a biological hyphal knot involved in fruiting-body development, and a proposed conceptual cluster in IAC are three different objects. Use `analogy_to`, not equivalence, unless a precise mapping is independently justified.
+
+## Multi-branch filter addendum — temporal provenance and unresolved conflicts (2026-12-18)
+
+This is a proposed schema refinement from the cross-domain filter pass. It does not replace existing fields and does not authorize a bulk migration.
+
+### Gap found in this schema audit
+
+The current schema describes provenance and typed relations, but the inspected version does not explicitly define separate fields named valid time and recorded time, nor a standard unresolved-conflict state. This is a bounded documentation audit, not a claim that every implementation or other project file lacks equivalent fields.
+
+### Proposed minimum additions
+
+- **valid_time** — the interval, date, or condition during which a claim/event applies; unknown is allowed.
+- **recorded_time** — when this archive recorded or learned the item.
+- **context_scope** — domain, population, version, environment, or other scope needed to interpret the item.
+- **support_status** — whether a relation is evidential support, a derived dependency, an analogy, a contradiction, or only a candidate connection.
+- **conflict_status** — resolved by evidence / context-separated / temporally superseded / unresolved / suspected manipulation (use only when evidence warrants it).
+- **revision_reason** — why a record or relation changed, with a pointer to the new evidence or decision.
+- **revises_or_conflicts_with** — stable IDs of earlier records affected by this update.
+
+Do not merge these into one scalar confidence or edge weight. Preserve existing status and provenance fields if they already cover the same function; avoid duplicate representations.
+
+### Compatibility rule
+
+1. Keep old records valid without requiring invented timestamps.
+2. Missing valid time is "unknown", not an inferred date.
+3. Record time does not imply validity time: a claim may be added today but refer to an older period.
+4. A new record does not automatically delete an old one; preserve history and mark the relation between versions.
+5. Similarity, graph reachability, and analogy are retrieval signals, not evidence support by themselves.
+
+### Validation before migration
+
+Test the additions on 10–20 records with at least one dated value change, one same-entity/different-context pair, one unsupported analogy, and one unresolved contradiction. Check that a reviewer can distinguish when a claim applies, when it was recorded, why two items are connected, and whether the connection supports the answer. Only then consider a migration plan.
