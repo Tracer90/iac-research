@@ -32,11 +32,16 @@ Every node should contain only fields applicable to its type:
 - `id`, `type`, `title`
 - `status`: `captured`, `working`, `proposed`, `tested`, `supported_in_scope`, `refuted_in_scope`, `superseded`, `unknown`
 - `summary`: concise statement in its own terms
-- `source_ref`: chat/date/message, document path, commit/blob SHA, dataset, or external URL when available
-- `created_at`, `updated_at`
+- `source_ref`: chat/date/message, document path, commit/blob SHA, dataset, or external URL when available; if absent, record `source_unknown` explicitly
+- `recorded_time`: when the archive captured this record; unknown is allowed
+- `valid_time`: interval/date/condition when the claim or event applies; unknown is allowed and must not be inferred from `recorded_time`
+- `created_at`, `updated_at`: record-maintenance timestamps, distinct from `recorded_time` and `valid_time`
+- `context_scope`: domain, population, version, environment, or other scope needed to interpret the record
 - `scope_and_limits`
 - `confidence_basis`: why the status is assigned, not a free-floating confidence number
 - `version_or_revision` where applicable
+- `conflict_status` where relevant: `unresolved`, `context_separated`, `temporally_superseded`, `resolved_by_evidence`, or `suspected_manipulation`; use the last value only with evidence, and leave the field absent when irrelevant
+- `revision_reason` and `revises_or_conflicts_with` when changing or challenging a prior record
 
 For hypotheses and experiments, also record prediction, assumptions, baseline/comparator, observable outcome, falsification condition, and next minimal test. For results, record raw-data location/hash, method/version, and whether the result was reproduced. Missing fields remain explicitly unknown; do not infer them to complete the schema.
 
@@ -72,7 +77,7 @@ Every edge should have `from`, `type`, `to`, and ideally `source_ref` plus a sho
 | `CON-002` | Preserve provenance and invalidate dependent conclusions when upstream assumptions change | `working` | Relates to `memory/evidence_graph.py`; structural implementation does not prove semantic correctness |
 | `CON-003` | Matrices as primary formal research workstream, philosophy as hypothesis generator | `proposed` | See `MATRIX_FIRST_PHILOSOPHY_BRIDGE_2026-12-18.md` on mathematical radar branch |
 | `HYP-001` | Some novel thought content may arise from reconfiguration of relations/weights/context among familiar representations | `proposed` | Competing explanations include new input, internal/body state, retrieval, stochastic association, retrospective interpretation; not a universal cognition claim |
-| `QST-001` | What does each representation (vector, matrix, graph, tensor) preserve or lose for the same bounded system? | `open` | Next minimal comparison for the matrix-first program |
+| `QST-001` | What does each representation (vector, matrix, graph, tensor) preserve or lose for the same bounded system? | `working` | Next minimal comparison for the matrix-first program |
 | `DEC-001` | Current stage is archive assembly and preparation for writing, not theory validation | `working` | Use minimal checks to sort and characterize material, not to imply the whole architecture is proven |
 
 These IDs are introduced by this document only. They are not yet propagated into all older files or chats. Before bulk backfilling, test the schema on a small representative set and review collisions.
@@ -234,3 +239,24 @@ Do not merge these into one scalar confidence or edge weight. Preserve existing 
 ### Validation before migration
 
 Test the additions on 10–20 records with at least one dated value change, one same-entity/different-context pair, one unsupported analogy, and one unresolved contradiction. Check that a reviewer can distinguish when a claim applies, when it was recorded, why two items are connected, and whether the connection supports the answer. Only then consider a migration plan.
+
+
+## Schema consistency pass — 2026-12-18
+
+**Status:** DOCUMENTATION CORRECTION; no records migrated and no runtime graph validator executed.
+
+Corrections made:
+- repaired malformed edge-type spellings in the suggested vocabulary;
+- aligned the seed question's status with the declared status vocabulary;
+- made `recorded_time`, `valid_time`, and record-maintenance timestamps explicitly distinct;
+- added `context_scope`, bounded conflict-state vocabulary, and revision trace fields to the minimum schema;
+- clarified explicit `source_unknown` handling when provenance is unavailable.
+
+Compatibility constraints:
+- these fields are optional when inapplicable or genuinely unknown; do not fabricate historical dates;
+- `resolved_by_evidence` requires a source or recorded decision explaining the resolution;
+- `temporally_superseded` does not mean the earlier record was false during its own valid interval;
+- `suspected_manipulation` is a high-risk interpretation, not a default explanation for disagreement;
+- edge type records the relation semantics; it must not replace the node's epistemic status.
+
+**Next validation:** run a small schema pilot against 10–20 source-grounded records, including cross-session project continuity, a time-sensitive claim, an analogy-only link, and an unresolved contradiction. Validate allowed statuses/edge types and source traceability before any bulk backfill.
