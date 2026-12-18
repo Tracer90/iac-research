@@ -163,3 +163,8 @@ The proposed cross-chat indexing scheme is documented in [`research/SHROOMY_IAC_
 ## Hybrid dynamic retrieval — 2026-12-18
 
 The research graph schema now includes a proposal for combined lexical, metadata, sparse-matrix, graph-traversal, and optional semantic/AI retrieval. See [`research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md), section “Hybrid dynamic retrieval”. Registry ID: `SEARCH-001`. This is a proposed design; no retrieval benefit has yet been measured.
+
+
+## Architecture invariant: AI is an optional layer — 2026-12-18
+
+**CORE-001 (PROPOSED):** AI is an optional adapter/capability layer, not the Shroomy/IAC core. The core should retain its data model, provenance, matrix/graph operations, deterministic retrieval, and rule-based checks when AI is disabled or replaced. AI-specific interpretation/generation is allowed to degrade independently. This is a target invariant, not a verified property of the current repository. See the architecture invariant in the [research graph schema](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md) and registry entry CORE-001. Next minimal test: run a bounded core workflow with AI disabled and record implemented, passing, failing, and missing steps.
