@@ -105,3 +105,15 @@ This is a candidate architecture map synthesized from the artifacts, not proof t
 - **Conflicts with:** none identified in this bounded pass.
 - **Evidence:** files were committed and re-fetched from GitHub; no tests, benchmarks, or external mathematical claims were newly verified in this update.
 - **Next decision:** build the minimal vector/matrix/graph comparison and record what each representation preserves or loses before making cognitive/IAC transfer claims.
+
+
+## GRAPH-001 — Shroomy/IAC research graph and stable ID schema
+
+- **Artifact:** `research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md`
+- **Source:** `Tracer90/iac-research`, branch `research/repository-landscape-audit-dec-2026`, commit `2f7b8d575082fdc07db4d940f92c94013f772173`
+- **Status:** **PROPOSED** — archival schema; no large-scale graph population or retrieval evaluation.
+- **Purpose:** connect thoughts and research objects across chats, documents, code, experiments, and decisions using permanent IDs and typed edges with provenance.
+- **Scope:** initial namespaces for thoughts, concepts, hypotheses, questions, experiments, results, artifacts, decisions, sources, and issues; minimal record schema; edge vocabulary; promotion and revision workflow; acceptance checks.
+- **Related:** `MAP-001`, `MATH-001`, `MATH-002`, `DEP-001`, `STATE-001`.
+- **Evidence:** file was committed to GitHub. This verifies artifact existence only, not the effectiveness of the proposed graph.
+- **Next decision:** pilot the schema on a small, representative sample of existing research notes and chat-derived ideas; check duplicate IDs, provenance completeness, contradiction handling, and retrieval usefulness before scaling.
