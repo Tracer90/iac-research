@@ -168,3 +168,22 @@ The Shroomy/IAC core must not depend on an AI model to exist or to perform its b
 - **Evaluation rule:** test core behavior with AI disabled, then evaluate any AI adapter as a separate optional channel against the same bounded tasks and baselines.
 
 This invariant does not claim the current repository already satisfies it. Next minimal test: define a small core workflow (load records, exact/lexical/matrix/graph retrieval, provenance display, dependency/rule checks), run it with AI disabled, and record which steps pass, fail, or are not implemented.
+
+
+## System-level invariant — AI can be generated, adapted, and replaced by the system
+
+**Status:** PROPOSED conceptual invariant; no implementation or autonomous self-modification capability is implied.
+
+The system is the enclosing architecture; AI is a possible interaction, analysis, and transformation channel within it, not the definition of the system itself. The system may select, compose, configure, train, or replace task-specific models and algorithms when suitable tools, data, and resources exist. It may also use deterministic procedures without AI.
+
+Keep these levels distinct:
+
+1. **System-level control:** goals, constraints, state, memory, provenance, resource limits, change policy, evaluation, and rollback.
+2. **Core mechanisms:** data structures, matrices, graphs, algorithms, explicit rules, retrieval, dependency tracking, and verification.
+3. **Adaptive/task-specific components:** parameters or weights, models, heuristics, and algorithms tuned or selected for a bounded task.
+4. **Interaction/analysis channels:** language models and other interfaces that interpret, generate, summarize, or propose changes.
+5. **Change loop:** observe outcome → detect discrepancy → propose bounded change → test against baseline and constraints → accept, reject, or roll back → record provenance.
+
+A component may propose changes to itself or another component, but proposal is not permission to deploy. Changes must be scoped, versioned, testable, attributable, and reversible where feasible. Preserve a stable control path that can evaluate or reject changes; do not allow an unverified component to rewrite the criteria by which its own success is judged. If the required training data, compute, permissions, or validation are absent, record the capability as unavailable rather than implying the system can create or train a model unaided.
+
+This broadens CORE-001: AI is optional and replaceable, while the system can orchestrate AI as one of its possible components. It remains a design hypothesis until a bounded implementation demonstrates the change loop.
