@@ -403,3 +403,55 @@ Artifacts:
 - Deliberately weak keyword baseline accepted unsupported or overbroad claims in 5 cases.
 
 **Interpretation limit:** the cases and labels were authored together and the rule encodes assumptions similar to the labels. This is a sanity check of the toy implementation, not an LLM benchmark, independent evaluation, or evidence that the full Cognitive Filter improves reasoning. The next step is independent review and a frozen, blinded held-out set; do not expand the rules based on this result alone.
+
+
+## Research direction update — 2026-12-18: matrices as the formal core, philosophy as the hypothesis horizon
+
+**Status:** research direction / proposed framework. No new empirical result is claimed.
+
+The current conversation clarified the intended relationship between mathematical and philosophical work: matrices and related structures are a primary formal workstream; broad philosophical abstractions are not a substitute for mathematics, but a source of questions, candidate invariants, and cross-domain hypotheses.
+
+### Working principle
+
+A system change should be analyzed by separating:
+1. what remains invariant;
+2. what changes in the elements or their internal state;
+3. what changes in relations among elements;
+4. what changes in the system's context and observer/measurement frame.
+
+Do not reduce every change to relations alone. The state of an element can change while its external relations remain approximately fixed. Conversely, relations can change while component properties remain fixed. Some cases involve both.
+
+### Matrix research ladder
+
+1. **Representation:** vectors, matrices, adjacency/dependency matrices, transition matrices, and typed zero values. Ask what information is preserved or discarded by each representation.
+2. **Linear structure:** rank, null space, basis changes, eigenvalues/eigenvectors, invariant subspaces, and low-rank approximation. Ask which patterns persist under transformations and which are artifacts of representation.
+3. **Composition and order:** matrix products, non-commutativity, operator composition, and state transitions. Test when order changes outcomes and when a cycle returns to the same state versus a changed state.
+4. **Beyond linear matrices:** tensors, multilinear maps, graph operators, nonlinear state updates, and time-varying operators. Use these when a simple matrix cannot faithfully encode higher-order or context-dependent relations.
+5. **Algorithmic transfer:** connect formal properties to IAC only through explicit mappings, bounded experiments, and counterexamples. A mathematical analogy is not implementation evidence.
+
+### Philosophy-to-mathematics protocol
+
+For each broad idea (e.g. change and persistence, whole/part, opposition, zero/transition, observer/context, cycle/spiral):
+- state the idea in plain language;
+- identify a candidate mathematical object or transformation;
+- specify what the representation cannot express;
+- derive a discriminating prediction or counterexample;
+- test it on a simple known system before proposing a cognitive/IAC application;
+- preserve negative results and distinguish formal truth from empirical transfer.
+
+### Candidate hypothesis: thought as relational reconfiguration
+
+A possible research lens is that new thought content can sometimes arise when the relations, weights, or contextual roles among existing representations change, even if the represented elements themselves are familiar. This is a hypothesis, not a universal account of cognition. It must be compared against alternatives such as genuinely new input, changed internal state, retrieval, noise, and post-hoc interpretation.
+
+### First bounded study
+
+Compare three representations of one small system:
+- a vector of element states;
+- a matrix of pairwise relations or transitions;
+- a graph/tensor representation when pairwise relations are insufficient.
+
+For each, record what can be reconstructed, what is lost, how the representation changes under a basis/label change, and whether predicted transitions match a simple reference process. Do not start with subjective cognition data; establish the formal distinctions first.
+
+### Stop rule
+
+Do not restart general debates already covered in prior cycles. Continue only when the new pass yields a formal distinction, a testable prediction, a counterexample, or an evidence-backed correction. Keep the spiral metaphor as a navigation aid, not as proof that all systems share one law.
