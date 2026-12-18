@@ -1,19 +1,33 @@
-"""Regression contracts for the packaged IAC core.
+"""Regression contracts for the legacy Cognitive Filter runtime.
 
-These tests encode epistemic behavior, not general factual accuracy:
-without evidence or predictions, a claim must remain UNVERIFIED rather than
-being labelled FALSIFIED. A detected direct logical contradiction may be
-labelled FALSIFIED. The runtime patch is applied only in the isolated CI branch
-until the packaged ZIP and all regression checks pass.
+The original runtime is supplied by a project ZIP and is not vendored here.
+Tests are explicitly skipped when no verified runtime payload is available.
 """
 import json
 import sys
 import unittest
 from pathlib import Path
 
-EXTRACTED = Path(__file__).resolve().parents[1] / ".audit" / "extracted"
-sys.path.insert(0, str(EXTRACTED))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+EXTRACTED = REPO_ROOT / ".audit" / "extracted"
+candidates = []
+if EXTRACTED.exists():
+    candidates.extend((path, path.parent) for path in EXTRACTED.rglob("skills.py"))
+    candidates.extend((path, path.parent.parent) for path in EXTRACTED.rglob("skills/__init__.py"))
 
+if not candidates:
+    raise unittest.SkipTest(
+        "Legacy Cognitive Filter runtime missing: run "
+        "python scripts/prepare_cognitive_filter.py --archive /path/to/original.zip "
+        "with an archive containing skills.py or skills/__init__.py."
+    )
+if len(candidates) > 1:
+    raise unittest.SkipTest(
+        f"Ambiguous legacy runtime: found {len(candidates)} candidates under {EXTRACTED}; "
+        "keep exactly one verified runtime before regression testing."
+    )
+
+sys.path.insert(0, str(candidates[0][1]))
 import skills  # noqa: E402
 
 
@@ -82,8 +96,10 @@ class TestNegativeCheckRegression(unittest.TestCase):
         result = negative_result("Это утверждение не является истинным и является истинным.")
         self.assertEqual(result.get("verdict"), "FALSIFIED")
         self.assertTrue(
-            any(f.get("subtype") == "affirmation_negation_mix"
-                for f in result.get("findings", []))
+            any(
+                f.get("subtype") == "affirmation_negation_mix"
+                for f in result.get("findings", [])
+            )
         )
 
 

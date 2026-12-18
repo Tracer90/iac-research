@@ -205,3 +205,11 @@ The literature synthesis is in [research/DEEP_RESEARCH_MYCELIUM_ADAPTIVE_NETWORK
 ## Self-application reconciliation — 2026-12-18
 
 The current bounded audit is in [`research/SELF_APPLICATION_RECONCILIATION_AUDIT_2026-12-18.md`](SELF_APPLICATION_RECONCILIATION_AUDIT_2026-12-18.md). Confirmed defects: literal Markdown escape sequences in the map, stale current blob pointers in the registry, and a missing dedicated registry row for the schema/runtime audit. The ten-record schema pilot is manual, not a runtime validator. Next: refresh the recursive tree at the current branch tip, reconcile every artifact against the registry, then run deterministic schema/ID checks before any migration.
+
+
+## Phone-first implementation — 2026-12-18
+
+- [Termux guide](../mobile/README_TERMUX.md): local-first Android workflow with standard-library Python.
+- [Infrastructure architecture and staged bridges](PHONE_FIRST_INFRASTRUCTURE_PLAN_2026-12-18.md): capture → provenance-aware records → candidate/evidence relation layers → integrity log → validation → evaluation.
+- Runtime scaffold: `iac_core/`; tests: `tests/test_core.py`; synthetic fixtures: `examples/`; CI workflow: `.github/workflows/python-tests.yml`.
+- **Status:** files added to `feature/termux-local-infrastructure-dec-2026`; phone execution and GitHub Actions results are not yet verified. No archive import or retrieval benchmark has run.
