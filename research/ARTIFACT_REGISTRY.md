@@ -156,3 +156,6 @@ Recent dynamic-graph literature supports treating evolving node memory, topology
 ## New conceptual anchor — MULTI-001
 
 Three branches were reviewed independently: (A) dynamic matrices/networks, (B) provenance-aware retrieval and conflict attribution, and (C) inner speech/cognitive theory. The common technical convergence is temporal/context-aware typed relations with explicit provenance and an unresolved-conflict state. The cognition branch remains a separate hypothesis track and is not treated as evidence for the technical architecture.
+
+
+| SCHEMA-002 | Temporal provenance and unresolved-conflict schema addendum | research/SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md, branch research/repository-landscape-audit-dec-2026, commit 669729dd5cf79c0b76a67201412332bef7ab2d71, blob a99a5148a61c872eb85601eec69e00f3513cf57e | IMPLEMENTED as documentation proposal; no migration or runtime test | GRAPH-001, SEARCH-001, MULTI-001, ADAPT-001 | Adds valid_time, recorded_time, context_scope, support_status, conflict_status, revision_reason and revision links as candidate fields; audit found these not explicitly specified in the inspected schema version. Validate on 10–20 records before migration. |
