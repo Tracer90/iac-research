@@ -173,3 +173,8 @@ The research graph schema now includes a proposal for combined lexical, metadata
 ## System-level adaptation — 2026-12-18
 
 **CORE-002 (PROPOSED):** Shroomy/IAC is the enclosing system and may orchestrate, configure, adapt, or replace task-specific AI models and algorithms when resources and validated procedures permit. AI remains an interaction/analysis channel or component, not the system's identity. Separate system-level control, core mechanisms, adaptive components, and interaction channels. Any proposed self-change must pass a bounded evaluation against a stable baseline and constraints, retain provenance, and be rejectable or reversible where feasible. No autonomous self-modification or model-training capability is claimed as implemented. See the [research graph schema](SHROOMY_IAC_RESEARCH_GRAPH_SCHEMA_2026-12-18.md) and registry entry CORE-002.
+
+
+## Dynamic relational growth — mycelium analogy
+
+The new conceptual note [research/MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK_2026-12-18.md](MYCELIUM_GROWTH_AND_DYNAMIC_RELATIONAL_NETWORK_2026-12-18.md) records **MYC-001**: a system may change both relation weights and network topology, with converging paths potentially forming candidate hubs/nodes. Status is **PROPOSED / UNTESTED**. It is linked to the matrix-first, graph, hybrid-retrieval, and optional-AI directions; no implementation or benchmark result is claimed.
