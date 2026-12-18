@@ -171,3 +171,10 @@ Three branches were reviewed independently: (A) dynamic matrices/networks, (B) p
 - `RELINV-001`: `research/REPOSITORY_INVENTORY_RELATION_AUDIT_2026-12-18.md`, added from recursive tree at commit `814dfaff10542258b1e50315b823e5f8485a995f`; observed snapshot contains 61 files, including 21 under `research/`. This is not a full cross-branch or chat archive inventory.
 - Candidate gap for review: proposed schema vs `memory/evidence_graph.py` candidate-edge/open-world states. See REL-CAND-011 in the inventory audit. Status: **unreviewed structural difference**, not a feature-completeness claim.
 - Cross-branch rule: `research/FORMAL_VERIFICATION_FAILURE_MODES.md` belongs to `research/mathematical-radar-dec-2026`; do not represent it as present in this branch.
+
+
+## Schema/runtime compatibility audit — 2026-12-18
+
+- `SCHEMA-RUNTIME-001`: `research/SCHEMA_RUNTIME_COMPATIBILITY_AUDIT_2026-12-18.md` — source-grounded proposed-schema/runtime comparison. Status: audit note; no code migration or runtime tests performed.
+- `RELINV-001`: `research/REPOSITORY_INVENTORY_RELATION_AUDIT_2026-12-18.md` — bounded snapshot at tree commit `814dfaff10542258b1e50315b823e5f8485a995f`: 61 blobs, 27 Markdown files, 21 under `research/`. Not a complete cross-branch/chat inventory.
+- `RELCAND-001`: `research/RELATION_CANDIDATE_QUEUE_2026-12-18.md` — provisional queue; candidate links remain unreviewed unless explicitly promoted with source spans and rationale.
