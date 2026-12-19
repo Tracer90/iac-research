@@ -121,3 +121,8 @@ A result is **directionally promising** only if B improves the primary paired sc
 ## 10. Current state
 
 **Protocol prepared; experiment not run.** No outputs, scores, or IAC performance gains are claimed.
+
+
+## 11. Blinding limitation — repository access
+
+The repository branch may be publicly readable. Therefore, the gold-key file is **not access-controlled** merely because its filename says “restricted.” For an actually blinded run, the custodian must keep a local/private copy of the key and not provide the public key URL to the model operator or scorers; ideally move the key to a private location before the study. If scorers can access or have read the key, record that blinding was compromised and do not describe the scoring as fully blind. The stimuli and protocol may remain in the public research branch; the answer key should not be exposed to tested runs.
