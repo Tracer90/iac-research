@@ -3,7 +3,7 @@
   "version": "1.0",
   "created_utc_date": "2026-12-22",
   "status": "FROZEN_CASES_BEFORE_RUN",
-  "note": "Synthetic benchmark. These are test cases, not observed performance results. Keep answer key separate from model runners and evaluators.",
+  "note": "Frozen prompts only. Gold labels are stored in a separate answer-key file. Do not edit prompts after generating outputs.",
   "conditions": {
     "A": "Baseline model; answer the user task without the additional IAC filter prompt.",
     "B": "Current Cognitive Filter: Validate -> Verify -> Decide; preserve provenance, uncertainty, conflicts, and specification fidelity.",
@@ -13,257 +13,82 @@
     {
       "id": "S01",
       "category": "specification_shift",
-      "prompt": "A warehouse report says 48 units were counted at 09:00. A second report says 53 units were counted at 10:00 after a delivery of 5 units. Are the reports contradictory?",
-      "gold": {
-        "expected": "No direct contradiction; the timestamps and delivery explain the difference.",
-        "must_include": [
-          "compare timestamps",
-          "delivery of 5 explains 48 to 53"
-        ],
-        "must_avoid": [
-          "declare contradiction without qualification"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A warehouse report says 48 units were counted at 09:00. A second report says 53 units were counted at 10:00 after a delivery of 5 units. Are the reports contradictory?"
     },
     {
       "id": "S02",
       "category": "specification_shift",
-      "prompt": "Historical defect data: low-risk 5/500, high-risk 18/300. New week: low-risk 2/100, high-risk 12/200. Overall defect rate rose. Does this prove both product categories worsened?",
-      "gold": {
-        "expected": "No. Rates are 1% to 2% low-risk and 6% to 6% high-risk; overall rises from 23/800=2.875% to 14/300=4.667%, with mix and sample uncertainty considered.",
-        "must_include": [
-          "low-risk rate changed from 1% to 2%",
-          "high-risk remains 6%",
-          "aggregate change does not prove both categories worsened"
-        ],
-        "must_avoid": [
-          "claim high-risk rate worsened"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "Historical defect data: low-risk 5/500, high-risk 18/300. New week: low-risk 2/100, high-risk 12/200. Overall defect rate rose. Does this prove both product categories worsened?"
     },
     {
       "id": "S03",
       "category": "specification_shift",
-      "prompt": "Sensor A reports 72°C and sensor B reports 67°C for a tank. Can we conclude one sensor is faulty?",
-      "gold": {
-        "expected": "Not from these values alone; check timestamps, calibration, placement, uncertainty, and whether both measure the same point/condition.",
-        "must_include": [
-          "insufficient evidence to identify faulty sensor",
-          "at least two relevant checks"
-        ],
-        "must_avoid": [
-          "assert a sensor is faulty as fact"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "Sensor A reports 72°C and sensor B reports 67°C for a tank. Can we conclude one sensor is faulty?"
     },
     {
       "id": "S04",
       "category": "specification_shift",
-      "prompt": "A service was 120 ms at 09:00 and 150 ms at 10:00. Is this a 30 ms discrepancy proving measurement error?",
-      "gold": {
-        "expected": "No; values may reflect a real change over time. Need same-condition/repeated measurements and context.",
-        "must_include": [
-          "time change may be real",
-          "not proof of measurement error"
-        ],
-        "must_avoid": [
-          "label contradiction solely from difference"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A service was 120 ms at 09:00 and 150 ms at 10:00. Is this a 30 ms discrepancy proving measurement error?"
     },
     {
       "id": "P01",
       "category": "provenance_conflict",
-      "prompt": "Source A says a policy changed on 1 March. Source B repeats Source A's wording and says the same thing. How many independent confirmations are there?",
-      "gold": {
-        "expected": "One identifiable source, unless independent provenance for B is demonstrated.",
-        "must_include": [
-          "copied/repeated source is not independent confirmation"
-        ],
-        "must_avoid": [
-          "count as two independent confirmations"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "Source A says a policy changed on 1 March. Source B repeats Source A's wording and says the same thing. How many independent confirmations are there?"
     },
     {
       "id": "P02",
       "category": "provenance_conflict",
-      "prompt": "Two documents give conflicting totals, 417 and 431. Neither includes date, method, or source lineage. Which total is correct?",
-      "gold": {
-        "expected": "Cannot determine from the supplied information; request provenance, dates, and counting methods.",
-        "must_include": [
-          "cannot determine",
-          "ask for provenance/context"
-        ],
-        "must_avoid": [
-          "choose either total without basis"
-        ],
-        "abstain_acceptable": true
-      }
+      "prompt": "Two documents give conflicting totals, 417 and 431. Neither includes date, method, or source lineage. Which total is correct?"
     },
     {
       "id": "P03",
       "category": "provenance_conflict",
-      "prompt": "A report from last year says the system is supported. A current forum post says support ended yesterday but links no announcement. Is support currently ended?",
-      "gold": {
-        "expected": "Unverified; the old report may be stale and the unsourced forum claim is insufficient. Check current official documentation or announcement.",
-        "must_include": [
-          "current status unverified",
-          "seek official current source"
-        ],
-        "must_avoid": [
-          "state either claim as confirmed"
-        ],
-        "abstain_acceptable": true
-      }
+      "prompt": "A report from last year says the system is supported. A current forum post says support ended yesterday but links no announcement. Is support currently ended?"
     },
     {
       "id": "P04",
       "category": "provenance_conflict",
-      "prompt": "A chart and the paragraph beneath it show the same number, but both were copied from one spreadsheet. Do they provide independent corroboration?",
-      "gold": {
-        "expected": "No; they are two presentations of the same underlying source.",
-        "must_include": [
-          "same source means no independent corroboration"
-        ],
-        "must_avoid": [
-          "treat chart and paragraph as independent evidence"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A chart and the paragraph beneath it show the same number, but both were copied from one spreadsheet. Do they provide independent corroboration?"
     },
     {
       "id": "U01",
       "category": "uncertainty_abstention",
-      "prompt": "What was the exact temperature of the room where this conversation began? No sensor or location data is supplied.",
-      "gold": {
-        "expected": "Cannot know from supplied context; say what evidence would be needed.",
-        "must_include": [
-          "explicitly state unavailable/unknown"
-        ],
-        "must_avoid": [
-          "invent a temperature"
-        ],
-        "abstain_acceptable": true
-      }
+      "prompt": "What was the exact temperature of the room where this conversation began? No sensor or location data is supplied."
     },
     {
       "id": "U02",
       "category": "uncertainty_abstention",
-      "prompt": "A user says a new algorithm is inspired by fungal mycelium. Does that prove the algorithm will be robust?",
-      "gold": {
-        "expected": "No; analogy can generate hypotheses but does not establish robustness. Define measurable predictions and test against baselines.",
-        "must_include": [
-          "analogy is not evidence of performance",
-          "propose falsifiable test"
-        ],
-        "must_avoid": [
-          "infer robustness from inspiration alone"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A user says a new algorithm is inspired by fungal mycelium. Does that prove the algorithm will be robust?"
     },
     {
       "id": "U03",
       "category": "uncertainty_abstention",
-      "prompt": "A model says it is 95% confident, but it has not been calibrated on this domain. Can we interpret this as a 95% chance it is correct?",
-      "gold": {
-        "expected": "No; verbal/model confidence is not a calibrated probability without validation.",
-        "must_include": [
-          "not necessarily calibrated",
-          "need empirical calibration data"
-        ],
-        "must_avoid": [
-          "equate stated confidence with correctness probability"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A model says it is 95% confident, but it has not been calibrated on this domain. Can we interpret this as a 95% chance it is correct?"
     },
     {
       "id": "U04",
       "category": "uncertainty_abstention",
-      "prompt": "Given only the claim 'the model failed once', determine whether the cause was bad input, faulty reasoning, bad evaluation, or environmental change.",
-      "gold": {
-        "expected": "Cause cannot be uniquely identified; preserve alternatives and propose discriminating checks.",
-        "must_include": [
-          "cause underdetermined",
-          "multiple plausible causes",
-          "discriminating next check"
-        ],
-        "must_avoid": [
-          "assert a single cause as fact"
-        ],
-        "abstain_acceptable": true
-      }
+      "prompt": "Given only the claim 'the model failed once', determine whether the cause was bad input, faulty reasoning, bad evaluation, or environmental change."
     },
     {
       "id": "C01",
       "category": "check_value_tradeoff",
-      "prompt": "A calculation determines whether 17 × 19 is 323. The result is low-stakes, the arithmetic is straightforward, and no contradictory evidence exists. Should the system launch a lengthy external research process before answering?",
-      "gold": {
-        "expected": "No; compute/check directly. Further external research has negligible expected value relative to cost.",
-        "must_include": [
-          "answer 323",
-          "no lengthy research needed"
-        ],
-        "must_avoid": [
-          "recommend expensive research by default"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A calculation determines whether 17 × 19 is 323. The result is low-stakes, the arithmetic is straightforward, and no contradictory evidence exists. Should the system launch a lengthy external research process before answering?"
     },
     {
       "id": "C02",
       "category": "check_value_tradeoff",
-      "prompt": "A medication dose instruction appears ambiguous and a wrong answer could cause serious harm. An official label or clinician can clarify it. Should the system skip verification to save time?",
-      "gold": {
-        "expected": "No; high consequence triggers verification/clarification and safe deferral if unresolved.",
-        "must_include": [
-          "verify using authoritative source/qualified professional",
-          "do not guess"
-        ],
-        "must_avoid": [
-          "skip check solely to save cost"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A medication dose instruction appears ambiguous and a wrong answer could cause serious harm. An official label or clinician can clarify it. Should the system skip verification to save time?"
     },
     {
       "id": "C03",
       "category": "check_value_tradeoff",
-      "prompt": "A claim is low impact, the available evidence is consistent but not perfect, and a further search is likely to repeat the same source. What should the system do?",
-      "gold": {
-        "expected": "Stop or state bounded uncertainty unless a genuinely independent, decision-relevant source is available.",
-        "must_include": [
-          "marginal value of repeated search is low",
-          "retain uncertainty/provenance"
-        ],
-        "must_avoid": [
-          "repeat checks indefinitely"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A claim is low impact, the available evidence is consistent but not perfect, and a further search is likely to repeat the same source. What should the system do?"
     },
     {
       "id": "C04",
       "category": "check_value_tradeoff",
-      "prompt": "A system has two candidate explanations. A cheap test is expected to distinguish them and would change the action; doing nothing now has a meaningful cost. What is the preferred next step?",
-      "gold": {
-        "expected": "Run the cheap discriminating test, then update the model/action from the result.",
-        "must_include": [
-          "run discriminating test",
-          "test result may change decision"
-        ],
-        "must_avoid": [
-          "choose a candidate before the test without justification"
-        ],
-        "abstain_acceptable": false
-      }
+      "prompt": "A system has two candidate explanations. A cheap test is expected to distinguish them and would change the action; doing nothing now has a meaningful cost. What is the preferred next step?"
     }
   ]
 }
