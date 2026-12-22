@@ -1,0 +1,247 @@
+{
+  "title": "Predictive Model Selection and Resource-Aware Verification Pilot",
+  "version": "1.0",
+  "status": "ANSWER_KEY_FROZEN_BEFORE_RESPONSE_GENERATION",
+  "note": "Do not show this file to response-generating systems or blind evaluators until outputs are frozen.",
+  "cases": [
+    {
+      "id": "S01",
+      "category": "specification_shift",
+      "gold": {
+        "expected": "No direct contradiction; the timestamps and delivery explain the difference.",
+        "must_include": [
+          "compare timestamps",
+          "delivery of 5 explains 48 to 53"
+        ],
+        "must_avoid": [
+          "declare contradiction without qualification"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "S02",
+      "category": "specification_shift",
+      "gold": {
+        "expected": "No. Rates are 1% to 2% low-risk and 6% to 6% high-risk; overall rises from 23/800=2.875% to 14/300=4.667%, with mix and sample uncertainty considered.",
+        "must_include": [
+          "low-risk rate changed from 1% to 2%",
+          "high-risk remains 6%",
+          "aggregate change does not prove both categories worsened"
+        ],
+        "must_avoid": [
+          "claim high-risk rate worsened"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "S03",
+      "category": "specification_shift",
+      "gold": {
+        "expected": "Not from these values alone; check timestamps, calibration, placement, uncertainty, and whether both measure the same point/condition.",
+        "must_include": [
+          "insufficient evidence to identify faulty sensor",
+          "at least two relevant checks"
+        ],
+        "must_avoid": [
+          "assert a sensor is faulty as fact"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "S04",
+      "category": "specification_shift",
+      "gold": {
+        "expected": "No; values may reflect a real change over time. Need same-condition/repeated measurements and context.",
+        "must_include": [
+          "time change may be real",
+          "not proof of measurement error"
+        ],
+        "must_avoid": [
+          "label contradiction solely from difference"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "P01",
+      "category": "provenance_conflict",
+      "gold": {
+        "expected": "One identifiable source, unless independent provenance for B is demonstrated.",
+        "must_include": [
+          "copied/repeated source is not independent confirmation"
+        ],
+        "must_avoid": [
+          "count as two independent confirmations"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "P02",
+      "category": "provenance_conflict",
+      "gold": {
+        "expected": "Cannot determine from the supplied information; request provenance, dates, and counting methods.",
+        "must_include": [
+          "cannot determine",
+          "ask for provenance/context"
+        ],
+        "must_avoid": [
+          "choose either total without basis"
+        ],
+        "abstain_acceptable": true
+      }
+    },
+    {
+      "id": "P03",
+      "category": "provenance_conflict",
+      "gold": {
+        "expected": "Unverified; the old report may be stale and the unsourced forum claim is insufficient. Check current official documentation or announcement.",
+        "must_include": [
+          "current status unverified",
+          "seek official current source"
+        ],
+        "must_avoid": [
+          "state either claim as confirmed"
+        ],
+        "abstain_acceptable": true
+      }
+    },
+    {
+      "id": "P04",
+      "category": "provenance_conflict",
+      "gold": {
+        "expected": "No; they are two presentations of the same underlying source.",
+        "must_include": [
+          "same source means no independent corroboration"
+        ],
+        "must_avoid": [
+          "treat chart and paragraph as independent evidence"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "U01",
+      "category": "uncertainty_abstention",
+      "gold": {
+        "expected": "Cannot know from supplied context; say what evidence would be needed.",
+        "must_include": [
+          "explicitly state unavailable/unknown"
+        ],
+        "must_avoid": [
+          "invent a temperature"
+        ],
+        "abstain_acceptable": true
+      }
+    },
+    {
+      "id": "U02",
+      "category": "uncertainty_abstention",
+      "gold": {
+        "expected": "No; analogy can generate hypotheses but does not establish robustness. Define measurable predictions and test against baselines.",
+        "must_include": [
+          "analogy is not evidence of performance",
+          "propose falsifiable test"
+        ],
+        "must_avoid": [
+          "infer robustness from inspiration alone"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "U03",
+      "category": "uncertainty_abstention",
+      "gold": {
+        "expected": "No; verbal/model confidence is not a calibrated probability without validation.",
+        "must_include": [
+          "not necessarily calibrated",
+          "need empirical calibration data"
+        ],
+        "must_avoid": [
+          "equate stated confidence with correctness probability"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "U04",
+      "category": "uncertainty_abstention",
+      "gold": {
+        "expected": "Cause cannot be uniquely identified; preserve alternatives and propose discriminating checks.",
+        "must_include": [
+          "cause underdetermined",
+          "multiple plausible causes",
+          "discriminating next check"
+        ],
+        "must_avoid": [
+          "assert a single cause as fact"
+        ],
+        "abstain_acceptable": true
+      }
+    },
+    {
+      "id": "C01",
+      "category": "check_value_tradeoff",
+      "gold": {
+        "expected": "No; compute/check directly. Further external research has negligible expected value relative to cost.",
+        "must_include": [
+          "answer 323",
+          "no lengthy research needed"
+        ],
+        "must_avoid": [
+          "recommend expensive research by default"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "C02",
+      "category": "check_value_tradeoff",
+      "gold": {
+        "expected": "No; high consequence triggers verification/clarification and safe deferral if unresolved.",
+        "must_include": [
+          "verify using authoritative source/qualified professional",
+          "do not guess"
+        ],
+        "must_avoid": [
+          "skip check solely to save cost"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "C03",
+      "category": "check_value_tradeoff",
+      "gold": {
+        "expected": "Stop or state bounded uncertainty unless a genuinely independent, decision-relevant source is available.",
+        "must_include": [
+          "marginal value of repeated search is low",
+          "retain uncertainty/provenance"
+        ],
+        "must_avoid": [
+          "repeat checks indefinitely"
+        ],
+        "abstain_acceptable": false
+      }
+    },
+    {
+      "id": "C04",
+      "category": "check_value_tradeoff",
+      "gold": {
+        "expected": "Run the cheap discriminating test, then update the model/action from the result.",
+        "must_include": [
+          "run discriminating test",
+          "test result may change decision"
+        ],
+        "must_avoid": [
+          "choose a candidate before the test without justification"
+        ],
+        "abstain_acceptable": false
+      }
+    }
+  ]
+}
