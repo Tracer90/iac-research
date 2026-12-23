@@ -84,3 +84,11 @@ This incident gives a concrete test case for the project's proposed distinction 
 
 A result at one layer must not be promoted to a claim at a higher layer. This mapping is a useful operationalization of the project's specification-fidelity idea; one incident illustrates it but does not validate the general theory.
 
+### CI rerun result — 2026-12-23
+
+- Run: [Research benchmark tests #51291600148](https://github.com/Tracer90/iac-research/actions/runs/51291600148), triggered by repair commit `921bf7955c80c6a60d64e8959da8a64f41a4d15c`.
+- **Observed:** safe extraction passed; all **73 unit tests passed**; deterministic smoke benchmark completed; job conclusion **success**.
+- Smoke benchmark emitted 80 synthetic cases per condition and reported recall: A (aggregate) **0.0429**, B (multichannel) **0.8571**, C (bounded active probe) **1.0**. Its own output labels the result `synthetic_only` and says detectors/cases are hand-designed, not real-world prevalence.
+- **Interpretation boundary:** this confirms the CI harness now runs and the expected toy benchmark behaves as coded. It does not show real-world anomaly detection gains, validate thresholds, or establish that the approach improves LLM reasoning. The high recall of C is partly a property of the constructed case generator and detector oracle; independent review and held-out cases remain necessary.
+- **State transition:** import/setup failure = corrected on PR #23 branch; workflow = passed on this revision; external validity = unknown. Main branch remains unchanged.
+
