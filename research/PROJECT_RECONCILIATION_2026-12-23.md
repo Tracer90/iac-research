@@ -105,3 +105,14 @@ Inspection of `experiments/multisensory_radar_benchmark.py` found a further limi
 
 **Theory update:** the project’s own layered validation distinction now has a concrete pair of examples: a setup failure can prevent code execution, while a test suite can pass on a benchmark whose detector has privileged access to a generator flag. Both require provenance and dependency checks, but they are different failure classes. This supports the usefulness of the distinction as an engineering checklist; it does not yet validate the broader cognitive theory.
 
+### Probe-oracle repair and CI result — 2026-12-23
+
+- Replaced the privileged boolean `probe_reveals` with a simulated numeric probe response. Condition C now applies a fixed threshold to that response after spending one probe.
+- Added a `normal_but_unusual` control: its initial channels appear normal and its probe response is as high as the hidden anomaly's, but its ground-truth label is normal. This exposes the current threshold's false-alarm cost rather than silently giving the detector the answer.
+- Added regression test `test_probe_response_is_not_anomaly_label` and updated documentation for nine case families.
+- CI run [#51291890292](https://github.com/Tracer90/iac-research/actions/runs/51291890292), commit `1cb8dadb07a4ffa15a760c7563f5d0a2836cac53`: **74 unit tests passed**, deterministic smoke test passed, job conclusion **success**.
+- Smoke metrics on 90 generated cases (10 seeds × 9 families): A recall **0.0714**, false-alarm rate **0.0**; B recall **0.8571**, false-alarm rate **0.0**; C recall **1.0**, false-alarm rate **0.5**. Status remains `synthetic_only`.
+- **Interpretation:** C's recall rose at a substantial false-alarm cost in this constructed control. This is a more informative trade-off than the previous oracle-assisted 1.0 recall, but still not external evidence. The probe response distributions are hand-authored; the benchmark does not yet test noisy probe measurements, calibration, or generalization to real sensors/LLMs.
+
+**Decision:** retain the old result as a superseded baseline, use this version for future development, and do not claim a general advantage from these scores. The next minimal improvement is to add predeclared noisy probe distributions and held-out parameter ranges, reviewed independently before score comparison.
+
