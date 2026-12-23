@@ -80,3 +80,12 @@ Next:
 
 ## Decision
 The next valuable action is reproducibility and explicit handling of uncertainty, not adding more benchmark families. Preserve the default branch unchanged until review and evidence justify integration.
+
+
+### Visible-abstention CI verification — 2026-12-23
+
+- Latest PR #23 head tested: `6749ffbf9ffaf03f1e5099a48bd9bab46ed1ceac`.
+- Workflow run [#51292748558](https://github.com/Tracer90/iac-research/actions/runs/51292748558) completed with conclusion **success**. The guarded core extraction, unit-test step, and deterministic benchmark smoke step all completed successfully.
+- This run verifies the newly added `experiments/abstention_policy.py` and `tests/test_abstention_policy.py` are included in a successful CI test run. The available job summary confirms the unit-test step passed; no independent local execution or external evaluation was performed.
+- Interpretation: ambiguous high probe responses are now represented as visible `review`; missing probe values as `undetermined`. This prevents these states from being silently reported as normal in this toy policy. It does not prove that the policy reduces real-world false alarms or that its thresholds are calibrated.
+- The PR remains open and targets `research/multisensory-anomaly-radar-dec-2026`, not `main`. No merge was performed.
