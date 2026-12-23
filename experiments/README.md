@@ -16,6 +16,8 @@ Each seed generates the same nine case families for all conditions (1,800 cases 
 - **B — multichannel:** channel extremes, missingness, quality, temporal drift.
 - **C — bounded probe:** B plus one probe for the deliberately hidden contextual anomaly.
 
+Case families: normal, normal-but-unusual control, single spike, slow drift, cross-channel conflict, missing signal, sensor corruption, aggregate cancellation, and contextual hidden anomaly. The normal-but-unusual control returns the same high probe value as the hidden anomaly but is labelled normal; this intentionally exposes a false alarm in C rather than giving C the truth label.
+
 ## What this experiment can and cannot tell us
 
 It can verify that the harness is deterministic, that aggregate cancellation can hide a signal, that missing data is not silently treated as a normal value, and that C obeys a one-probe budget. It can compare these hand-designed rules on their own generated cases.
