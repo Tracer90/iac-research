@@ -9,6 +9,8 @@ python experiments/multisensory_radar_benchmark.py --seeds 200
 python experiments/multisensory_radar_benchmark.py --seeds 200 --json
 python -m unittest tests.test_multisensory_radar_benchmark -v
 python -m unittest tests.test_abstention_policy -v
+python -m unittest tests.test_noisy_probe_sensitivity -v
+python -c "from experiments.noisy_probe_sensitivity import run; import json; print(json.dumps(run(200), indent=2))"
 ```
 
 Each seed generates the same nine case families for all conditions (1,800 cases at 200 seeds):
@@ -19,21 +21,29 @@ Each seed generates the same nine case families for all conditions (1,800 cases 
 
 Case families: normal, normal-but-unusual control, single spike, slow drift, cross-channel conflict, missing signal, sensor corruption, aggregate cancellation, and contextual hidden anomaly. The normal-but-unusual control returns the same high probe value as the hidden anomaly but is labelled normal; this intentionally exposes a false alarm in C rather than giving C the truth label.
 
-## Visible abstention / triage (new, synthetic-only)
+## Visible abstention / triage (synthetic-only)
+
+The module `experiments/abstention_policy.py` returns four visible states: **signal**, **review**, **no_anomaly**, and **undetermined**. If the probe response is unusual but cannot distinguish a hidden anomaly from a normal-but-unusual case, it returns **review** rather than silently asserting either outcome. If the probe is missing, it returns **undetermined**. Review is not counted as a confirmed signal, but it is also not hidden as a clean result. Metrics report false confirmed signals, reviews, anomaly visibility, and cases sent to review.
+
+This is a policy prototype, not a calibrated detector. A high probe value is deliberately shared by one anomalous and one normal family, so the correct conclusion is ambiguity—not certainty. Review burden and missed anomalies must be reported alongside false alarms; abstention must not be used to inflate accuracy by quietly dropping hard cases.
+
+## Noisy probe sensitivity (synthetic-only)
+
+Run the predeclared sweep with:
 
 ```bash
-python -c "from experiments.abstention_policy import run; import json; print(json.dumps(run(20), indent=2))"
+python -c "from experiments.noisy_probe_sensitivity import run; import json; print(json.dumps(run(200), indent=2))"
 ```
 
-The triage policy returns four visible states: **signal**, **review**, **no_anomaly**, and **undetermined**. If the probe response is unusual but cannot distinguish a hidden anomaly from a normal-but-unusual case, it returns **review** rather than silently asserting either outcome. If the probe is missing, it returns **undetermined**. Review is not counted as a confirmed signal, but it is also not hidden as a clean result. Metrics report false confirmed signals, reviews, anomaly visibility, and cases sent to review.
+The sweep adds deterministic, zero-mean Gaussian noise to probe measurements at fixed sigma values `0.0, 0.25, 0.5, 1.0, 1.5`. It reports false confirmed signals, review burden, anomaly visibility, and unflagged anomalies separately. Sigma values are declared in code before evaluation; do not select a best sigma after inspecting results and then report it as independent validation.
 
-This is a policy prototype, not a calibrated detector. In the current toy data, a high probe value is deliberately shared by one anomalous and one normal family, so the correct conclusion is ambiguity—not certainty. Review burden and missed anomalies must be reported alongside false alarms; abstention must not be used to inflate accuracy by quietly dropping hard cases.
+This is a **sensitivity analysis**, not a held-out real-world test. The noise distribution is artificial and not estimated from physical sensors. The normal-but-unusual and contextual-hidden cases remain observationally indistinguishable at the probe level. No model can reliably separate identical evidence without an additional discriminating measurement or prior information that is itself justified.
 
 ## What this experiment can and cannot tell us
 
-It can verify that the harness is deterministic, that aggregate cancellation can hide a signal, that missing data is not silently treated as a normal value, and that C obeys a one-probe budget. It can compare these hand-designed rules on their own generated cases.
+It can verify deterministic handling of a hand-designed toy generator, demonstrate aggregate cancellation, and test that ambiguous/missing evidence remains visible. It can compare hand-designed rules on their own generated cases.
 
-It cannot estimate real-world anomaly prevalence, validate the thresholds, establish statistical generalization, or prove an advantage for IAC/LLMs. The benchmark is intentionally transparent and somewhat constructed; the next step after tests pass is an independent review of the generator and detectors, then held-out parameter ranges and normal-but-unusual controls. Do not tune and report on the same cases as if they were independent.
+It cannot estimate real-world anomaly prevalence, validate thresholds, establish statistical generalization, or prove an advantage for IAC/LLMs. The benchmark is intentionally transparent and constructed. An independent review of the generator and detectors, realistic noise estimates, and genuinely held-out parameter ranges are still needed.
 
 ## Predeclared interpretation
 
