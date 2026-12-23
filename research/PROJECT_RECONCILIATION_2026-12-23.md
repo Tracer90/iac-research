@@ -55,3 +55,13 @@ The existing `research/ARCHIVE_RECONCILIATION_2026-12-17.md` states that:
 
 ## Decision
 The next valuable action is reconciliation and reproducibility, not expanding the architecture. Preserve the current default branch unchanged until review and evidence justify integration.
+
+
+## CI follow-up inspected after initial draft
+Workflow-run metadata and the failing job log were subsequently inspected:
+- PR #23 head `a7658165ceeee399f6421708e1e9c3ac0c0f5ec2`: workflow `Research benchmark tests` failed. The unit-test step ran 65 tests and errored while importing `tests/test_cognitive_filter_regression.py`: `ModuleNotFoundError: No module named 'skills'`. The deterministic benchmark smoke test was skipped because the preceding step failed. This is a concrete packaging/import-path issue to diagnose; it is not evidence that the benchmark's scientific hypothesis failed.
+- PR #24 head `fa31661ecfbc2b8b2651b6ac5f297830e29b81fc`: no pull-request workflow run was returned for this SHA by the inspected endpoint. Treat CI as unknown, not passing.
+- PR #25 head `7b42a19c92e565431300ba05208b7b4f41c5a57a`: observed runs `IAC reproducibility audit` and `Python tests` both completed successfully. This validates those CI jobs for that revision only; the PR description still says the real archive has not been imported and Termux execution remains outstanding.
+- PR #18 head `e44382e9f5bfe3ac9028ffa400f4b3627137db1c`: observed `Memory architecture prototype` workflow completed successfully. This is a CI result for the prototype workflow, not evidence that the mathematical transfer hypotheses or the broader assistant-behaviour claims are validated.
+
+Updated immediate priority: fix and rerun PR #23's missing `skills` import in its CI environment, then inspect the full CI history for PR #24. Do not start a new benchmark family before these integration/reproducibility gaps are resolved.
