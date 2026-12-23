@@ -89,3 +89,12 @@ The next valuable action is reproducibility and explicit handling of uncertainty
 - This run verifies the newly added `experiments/abstention_policy.py` and `tests/test_abstention_policy.py` are included in a successful CI test run. The available job summary confirms the unit-test step passed; no independent local execution or external evaluation was performed.
 - Interpretation: ambiguous high probe responses are now represented as visible `review`; missing probe values as `undetermined`. This prevents these states from being silently reported as normal in this toy policy. It does not prove that the policy reduces real-world false alarms or that its thresholds are calibrated.
 - The PR remains open and targets `research/multisensory-anomaly-radar-dec-2026`, not `main`. No merge was performed.
+
+
+### Noisy-probe sensitivity extension — 2026-12-23
+
+- Added `experiments/noisy_probe_sensitivity.py` and `tests/test_noisy_probe_sensitivity.py` on PR #23's head branch.
+- Noise levels are predeclared as `0.0, 0.25, 0.5, 1.0, 1.5`; perturbations are deterministic per case and sigma. The sweep reports false confirmed signals, reviews, anomaly visibility, and unflagged anomalies separately.
+- Updated `experiments/README.md` with run instructions and the limitations of this sensitivity analysis.
+- Latest observed PR head: `19d81f7eb3e707fd24906c3365ce3143c7eb7d76`. At the time of this note, no Actions run was listed for that exact SHA and its commit status was pending with zero reported statuses. Therefore the new noisy-sensitivity tests are **not yet verified by CI**. The earlier CI success for abstention remains valid only for the earlier tested SHA.
+- Expected interpretation: increasing measurement noise can move cases across the fixed threshold, changing review burden and visibility. This does not tell us what noise levels are realistic; Gaussian noise is only a stress-test placeholder until grounded in a real measurement process.
