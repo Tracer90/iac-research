@@ -17,6 +17,7 @@ CHANNELS = 4
 PROBE_BUDGET = 1
 FAMILIES = (
     "normal",
+    "normal_but_unusual",
     "single_spike",
     "slow_drift",
     "cross_channel_conflict",
@@ -35,15 +36,15 @@ class Case:
     history: tuple[tuple[Optional[float], ...], ...]
     qualities: tuple[float, ...]
     truth: bool
-    probe_reveals: bool = False
+    probe_value: Optional[float] = 0.0
 
 
 def make_case(rng: random.Random, seed: int, family: str, index: int) -> Case:
     values: list[Optional[float]] = [rng.gauss(0, 0.22) for _ in range(CHANNELS)]
     history = [[rng.gauss(0, 0.18) for _ in range(CHANNELS)] for _ in range(5)]
     qualities = [1.0] * CHANNELS
-    truth = family != "normal"
-    probe_reveals = False
+    truth = family not in {"normal", "normal_but_unusual"}
+    probe_value: Optional[float] = 0.0
 
     if family == "single_spike":
         values[index % CHANNELS] += rng.choice((-1, 1)) * 3.2
@@ -62,11 +63,14 @@ def make_case(rng: random.Random, seed: int, family: str, index: int) -> Case:
         qualities[ch] = 0.05
     elif family == "aggregate_cancellation":
         values = [3.0, -3.0, 0.08, -0.08]
+    elif family == "normal_but_unusual":
+        # The probe response is unusual but the case is not anomalous.
+        probe_value = 3.0
     elif family == "contextual_hidden":
-        # The anomaly is not observable in the initial channels.
-        probe_reveals = True
+        # The anomaly is not observable initially; the probe returns a measurement.
+        probe_value = 3.0
     return Case(f"{seed}:{family}:{index}", family, tuple(values),
-                tuple(tuple(row) for row in history), tuple(qualities), truth, probe_reveals)
+                tuple(tuple(row) for row in history), tuple(qualities), truth, probe_value)
 
 
 def generate_cases(seeds: int) -> list[Case]:
@@ -108,12 +112,13 @@ def detect_b(case: Case) -> bool:
 
 
 def detect_c(case: Case) -> tuple[bool, int]:
-    """C: B plus at most one active probe for an otherwise hidden, relevant uncertainty."""
+    """C: B plus one simulated measurement; detector sees the response, not the label."""
     initial = detect_b(case)
     probes = 0
-    if not initial and case.probe_reveals and PROBE_BUDGET > 0:
+    if not initial and PROBE_BUDGET > 0:
         probes = 1
-        return True, probes
+        response = case.probe_value
+        return (response is not None and abs(response) > 2.0), probes
     return initial, probes
 
 
