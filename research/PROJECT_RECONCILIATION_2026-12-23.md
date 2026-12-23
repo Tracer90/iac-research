@@ -92,3 +92,16 @@ A result at one layer must not be promoted to a claim at a higher layer. This ma
 - **Interpretation boundary:** this confirms the CI harness now runs and the expected toy benchmark behaves as coded. It does not show real-world anomaly detection gains, validate thresholds, or establish that the approach improves LLM reasoning. The high recall of C is partly a property of the constructed case generator and detector oracle; independent review and held-out cases remain necessary.
 - **State transition:** import/setup failure = corrected on PR #23 branch; workflow = passed on this revision; external validity = unknown. Main branch remains unchanged.
 
+### Second-pass Cognitive Filter: synthetic benchmark has oracle-assisted probe
+
+Inspection of `experiments/multisensory_radar_benchmark.py` found a further limitation not captured by CI success:
+
+- `make_case()` sets `probe_reveals = True` for the `contextual_hidden` family.
+- `detect_c()` then returns `True` whenever `case.probe_reveals` is true, without simulating a probe measurement or evaluating an observed response.
+- Because this flag is assigned by the generator from the hidden case family, condition C is effectively given an oracle bit for the specific hidden anomaly class. The reported recall of 1.0 for C is therefore **not evidence that active probing can discover a hidden anomaly in a realistic setting**. It confirms the hand-coded branch works as authored.
+- This is not a CI failure: all tests can pass while a benchmark leaks its answer. It is a benchmark-validity/design issue, separate from the import/setup issue.
+
+**Next minimal repair/test:** replace the boolean oracle with a simulated probe observation available only after spending the one-probe budget. Define response distributions for anomalous and normal-but-unusual controls, set the detection threshold before running, and report false-alarm rate and per-family metrics. Add a test proving the detector receives only the probe response—not the hidden family label or truth field. Keep the existing benchmark result archived as the baseline; label any repaired benchmark as a new version. Do not compare the new score as a clean improvement until the two versions' assumptions and case distributions are aligned.
+
+**Theory update:** the project’s own layered validation distinction now has a concrete pair of examples: a setup failure can prevent code execution, while a test suite can pass on a benchmark whose detector has privileged access to a generator flag. Both require provenance and dependency checks, but they are different failure classes. This supports the usefulness of the distinction as an engineering checklist; it does not yet validate the broader cognitive theory.
+
