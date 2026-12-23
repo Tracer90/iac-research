@@ -1,0 +1,65 @@
+name: Research benchmark tests
+
+on:
+  pull_request:
+    paths:
+      - "experiments/**"
+      - "tests/**"
+      - ".github/workflows/research-benchmarks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Safely extract packaged IAC core for regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import stat
+
+          archive = Path("axis_of_transition/iac_core_v8.zip")
+          target = Path(".audit/extracted").resolve()
+          if not archive.is_file():
+              raise SystemExit("FAIL: packaged IAC core ZIP is missing")
+          with ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise SystemExit(f"FAIL: corrupt ZIP member: {bad}")
+              members = zf.infolist()
+              for info in members:
+                  member = PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if member.is_absolute() or ".." in member.parts or (mode and stat.S_ISLNK(mode)):
+                      raise SystemExit(f"FAIL: unsafe ZIP member: {info.filename}")
+              target.mkdir(parents=True, exist_ok=True)
+              for info in members:
+                  dest = (target / info.filename).resolve()
+                  if dest != target and target not in dest.parents:
+                      raise SystemExit(f"FAIL: ZIP path escapes extraction directory: {info.filename}")
+                  if info.is_dir():
+                      dest.mkdir(parents=True, exist_ok=True)
+                  else:
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, dest.open("wb") as dst:
+                          dst.write(src.read())
+          if not (target / "skills" / "__init__.py").is_file():
+              raise SystemExit("FAIL: extracted core does not contain skills/__init__.py")
+          print(f"PASS: extracted core to {target}")
+          PY
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run deterministic benchmark smoke test
+        run: python experiments/multisensory_radar_benchmark.py --seeds 10 --json
