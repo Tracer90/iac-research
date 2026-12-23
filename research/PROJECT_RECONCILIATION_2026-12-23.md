@@ -65,3 +65,22 @@ Workflow-run metadata and the failing job log were subsequently inspected:
 - PR #18 head `e44382e9f5bfe3ac9028ffa400f4b3627137db1c`: observed `Memory architecture prototype` workflow completed successfully. This is a CI result for the prototype workflow, not evidence that the mathematical transfer hypotheses or the broader assistant-behaviour claims are validated.
 
 Updated immediate priority: fix and rerun PR #23's missing `skills` import in its CI environment, then inspect the full CI history for PR #24. Do not start a new benchmark family before these integration/reproducibility gaps are resolved.
+
+## Follow-up: CI import failure diagnosis and bounded repair
+
+- **Observed failure:** PR #23 workflow ran 65 tests; 64 completed normally and one test module failed during import with `ModuleNotFoundError: No module named 'skills'`. The benchmark smoke step was skipped after the unit-test step failed.
+- **Root cause found in workflow configuration:** `.github/workflows/research-benchmarks.yml` ran `python -m unittest discover -s tests -v` without creating the `.audit/extracted` directory that `tests/test_cognitive_filter_regression.py` explicitly adds to `sys.path`. The repository does contain `axis_of_transition/iac_core_v8.zip`, and the separate reproducibility workflow has a guarded extraction procedure.
+- **Repair committed to the PR #23 branch only:** commit `921bf7955c80c6a60d64e8959da8a64f41a4d15c` adds a ZIP integrity check, rejects absolute/traversal/symlink entries, extracts into `.audit/extracted`, and asserts that `skills/__init__.py` exists before running tests. Main branch remains unchanged.
+- **Validation state:** the commit is verified in the repository; no workflow run was returned for this new commit at the time of this note. Therefore the repair is **implemented, CI rerun pending/unverified**. Do not describe the failure as resolved until a new run passes the import step and deterministic smoke test.
+- **Filter-derived classification:** this is a harness/setup failure, not a negative result for the anomaly-radar hypothesis. The other 64 test cases are useful structural evidence but do not validate real-world generalization. Keep these verdicts separate.
+
+## Research implication from self-application
+
+This incident gives a concrete test case for the project's proposed distinction between:
+1. **specification fidelity** — does the workflow establish the preconditions that the test expects?
+2. **execution validity** — did the test actually load and execute?
+3. **behavioral validity** — did the implementation behave correctly on the defined cases?
+4. **external validity** — does the result transfer beyond the synthetic fixture?
+
+A result at one layer must not be promoted to a claim at a higher layer. This mapping is a useful operationalization of the project's specification-fidelity idea; one incident illustrates it but does not validate the general theory.
+
