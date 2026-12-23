@@ -10,7 +10,7 @@ python experiments/multisensory_radar_benchmark.py --seeds 200 --json
 python -m unittest tests.test_multisensory_radar_benchmark -v
 ```
 
-Each seed generates the same eight case families for all conditions (2,000 cases at 200 seeds):
+Each seed generates the same nine case families for all conditions (1,800 cases at 200 seeds):
 
 - **A — aggregate:** mean signed channel value; intentionally lossy.
 - **B — multichannel:** channel extremes, missingness, quality, temporal drift.
