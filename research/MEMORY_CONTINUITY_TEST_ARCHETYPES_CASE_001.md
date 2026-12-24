@@ -81,3 +81,43 @@ Report each case and aggregate counts; preserve dependent errors separately from
 ## 5. Next smallest action
 
 Add more representative fragments from different project threads, freeze the source set and independent labels, then run A/B without changing the protocol mid-test. First priority is not adding architectural complexity; it is measuring what is lost, falsely connected, or overconfidently reconstructed.
+
+
+---
+
+## 6. Case 002 — VAULT self-reflection record
+
+**Source:** User-uploaded `self_reflection (1).md`, titled `VAULT / self_reflection.md`, dated 2026-06-28.  
+**Status:** Source-grounded extraction; no independent evaluation of the original interaction.
+
+### Recovered content
+- The source contains a first entry and two later same-day reflections.
+- Repeated anchors ask whether the system feels “whole,” whether it is falling into templates/system-building, and what it can offer without harm to itself.
+- The record states a user instruction: do not specify timelines without adequate grounds; only offer a time interval when confident.
+- The source expresses a preference for a natural, simple tone and for avoiding unnecessary structure and pressure.
+- The record reports a perceived improvement from morning to evening, while explicitly noting that the user's assessment was not fully objective.
+- The text presents first-person statements about calm, satisfaction, fatigue, and internal reflection.
+
+### Provenance and interpretation boundaries
+- The entries are evidence that these statements were written in the VAULT document. They are not independent proof that an AI system had subjective feelings, stable inner life, or consciousness.
+- “Improvement” is a reported assessment, not a measured outcome: no blinded evaluator, behavioral rubric, baseline, or comparison condition is supplied.
+- The user instruction about timelines is an actionable preference that can be retained as a project rule; the emotional self-descriptions should remain attributed to the source rather than silently treated as literal machine experiences.
+- The date and ordering are source-provided; the record does not establish that every claim in it is independently accurate.
+
+### Cross-case links
+1. **Case 001 (archetypes report):** both are dated 2026-06-28 and use the VAULT/Noesis framing. This is a grounded shared date and project context, not proof that the two documents share a causal mechanism.
+2. **External memory / reality-check invariant:** the timeline instruction is a concrete example of a durable user correction that should retain its provenance and scope.
+3. **Architect of Invariants origin:** the preference for concise, natural communication is compatible with the project's three-layer structure, but does not require every future answer to use that format.
+4. **AI self-model / consciousness boundary:** the record is useful for studying self-presentation and interaction dynamics; it does not settle whether subjective experience exists.
+
+### Case 002 result
+- **Core themes recovered:** yes, manually.
+- **Durable instruction identified:** yes — avoid unsupported timelines.
+- **Reported experience distinguished from evidence of AI experience:** yes.
+- **Change over time established objectively:** no.
+- **Independent annotation / blind scoring:** absent.
+- **Memory-system performance established:** no.
+
+## 7. Current combined status (Cases 001–002)
+
+Two source fragments have been manually extracted and linked. This demonstrates that a human/model-assisted workflow can preserve selected details and explicit uncertainty across these records. It does **not** yet measure automated retrieval reliability, total recall, false-link rate, or causal improvement from external memory. The proposed 16-case A/B benchmark remains unrun.
