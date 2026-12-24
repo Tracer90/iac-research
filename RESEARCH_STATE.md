@@ -383,3 +383,17 @@ The persistence test, synthetic 12-case fixture, and structured scorer are now i
 - PR #11 merged into `main` at commit `f97d15a6d44cb9dfadb5a9fd5032df911080143b`.
 - Post-merge main-branch verification also passed: [memory workflow run 48008538455](https://github.com/Tracer90/iac-research/actions/runs/48008538455) ran all 24 tests successfully and passed the Poincaré status-isolation fixture; [IAC reproducibility audit run 48008538541](https://github.com/Tracer90/iac-research/actions/runs/48008538541) completed successfully.
 - The A/B/C model comparison itself remains **NOT RUN**.
+
+
+## 24. Self–reality synchronization and dynamic structure — 2026-12-24
+
+Research note: [`research/SELF_REALITY_SYNCHRONIZATION.md`](research/SELF_REALITY_SYNCHRONIZATION.md).
+
+- **Working hypothesis:** a system calibrates its self-model through interaction with reality, and updates its world-model by examining the limits and biases of its own perception. This is reciprocal synchronization, not a one-way “study self, then study world” pipeline.
+- **Core loop:** model of self → interaction → observed feedback/mismatch → correction of both models → next interaction. Synchronization is iterative discrepancy correction, not proof of perfect correspondence.
+- **Dynamic strategy principle:** do not assume one fixed algorithm. A system may copy/trace, imitate, fit, recombine, generate alternatives, search for counterexamples, prune, or reorganize depending on task state, evidence, uncertainty, and resources.
+- **Generation vs reconstruction:** plausible completion is not the same as source-faithful recovery. Keep generated/inferred details distinct from source-supported details; test with held-out evidence.
+- **Self-application observation:** in the 2026-12-24 conversation, the assistant prematurely compressed several analogies into a single cleanup cycle and then a general model. The user corrected this: the target is a flexible changing structure, not one universal algorithm. Later turns refined the idea to reciprocal self/world-model calibration. This documents interaction-level correction only; it is not evidence about hidden model internals or proof of the hypothesis.
+- **Operational correction:** preserve alternatives longer; do not prematurely collapse metaphors into architecture; keep observation, inference, hypothesis, and test status separate; consult project records for continuity; ask questions only when they materially affect the next action.
+- **Proposed test:** compare fixed strategy, context-selected strategy, and feedback-adaptive strategy on reproducible synthetic tasks with hidden structure and distractor patterns. Measure held-out prediction, false pattern detections, correction success, calibration, transfer, and cost. Pre-register scoring and preserve seeds/raw outputs.
+- **Status:** hypothesis/design note only. Experiment **NOT RUN**; no performance claim made.
