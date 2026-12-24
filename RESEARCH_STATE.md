@@ -1,6 +1,6 @@
 # IAC Research State — recovery and reproducibility log
 
-**Last updated:** 2026-12-08  
+**Last updated:** 2026-12-24  
 **Purpose:** Preserve project invariants across conversations and prevent plans, claims, code, and verified results from being conflated.
 
 ## 1. Working rules
