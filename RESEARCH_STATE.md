@@ -397,3 +397,16 @@ Research note: [`research/SELF_REALITY_SYNCHRONIZATION.md`](research/SELF_REALIT
 - **Operational correction:** preserve alternatives longer; do not prematurely collapse metaphors into architecture; keep observation, inference, hypothesis, and test status separate; consult project records for continuity; ask questions only when they materially affect the next action.
 - **Proposed test:** compare fixed strategy, context-selected strategy, and feedback-adaptive strategy on reproducible synthetic tasks with hidden structure and distractor patterns. Measure held-out prediction, false pattern detections, correction success, calibration, transfer, and cost. Pre-register scoring and preserve seeds/raw outputs.
 - **Status:** hypothesis/design note only. Experiment **NOT RUN**; no performance claim made.
+
+
+## 25. Concept-to-results architecture synthesis — 2026-12-24
+
+Added [research/CONCEPT_ARCHITECTURE_TO_RESULTS.md](research/CONCEPT_ARCHITECTURE_TO_RESULTS.md).
+
+- Integrated recent discussions into nine complex concepts: reciprocal self–reality synchronization; structure from partial signals; adaptive strategy selection; reconstruction vs generation; biological/cultural evolution; resource/cognitive trade-offs; invariants vs representation; external memory/provenance graph; human–AI review.
+- Derived ten operational principles and processes for intake, candidate generation, verification, dependency review, human review, and memory maintenance.
+- Recorded the 3–6–9 / ABC connection narrowly: digital roots relate to residues modulo 9; no additional relation to ABC quality has been demonstrated.
+- Specified a proposed comparison of fixed, context-selected, and feedback-adaptive strategies, with held-out accuracy, false pattern rate, correction after contradiction, calibration/abstention, transfer, and cost as outcomes.
+- Reviewer labels: ACCEPT, CORRECT, REJECT, NEEDS_EVIDENCE, OUT_OF_SCOPE, DEFER.
+- Self-audit warning: the common architecture may be a useful organizational abstraction, not a shared causal mechanism across evolution, cognition, generative models, and mathematics.
+- **Status:** documentation added on research branch. The adaptive-strategy experiment is **NOT RUN**; no new performance claim is made. Main branch remains unchanged.
