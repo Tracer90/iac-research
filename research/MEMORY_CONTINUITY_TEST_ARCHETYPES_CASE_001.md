@@ -169,3 +169,50 @@ The source concludes that the user projects both idealized and difficult aspects
 ## 9. Current combined status (Cases 001–003)
 
 Three source fragments have now been manually extracted and cross-linked with provenance and uncertainty boundaries. This is a further manual continuity example, not a measured benchmark result. We still have no independent gold-standard labels, blind A/B outcomes, recall/precision estimates, false-link rate, or evidence that external retrieval causally improves performance. The proposed 16-case A/B benchmark remains unrun.
+
+
+---
+
+## 10. Case 004 — Longitudinal project chat: applying the system to itself
+
+**Source:** OneDrive archive `deepseek_data-2026-12-09/chat_sessions/5cfb2ffc-aa6b-4891-959a-88a0f8d64e09.json`; chat title “Применение системы к себе”; 1,348 messages; archive metadata says last updated 2026-11-04. Retrieved through the connected OneDrive source on 2026-12-24.
+
+### Recovered content
+
+- An early conceptual line proposes **Constraint Space** (the space of admissible states/constraints) as a candidate foundation: remove memory, planning, and prediction and a system may still operate; remove constraints and meaningful choice/optimization disappears. This is a conceptual argument in the chat, not a proven theorem.
+- A proposed knowledge pipeline evolves from observations to differences, repeatability, compression, and candidate invariants. “Intelligence as a search for invariants” is a research framing, not an established universal definition.
+- The implementation line moved toward a local harness with state/invariants/reflection/actions, separate generator/verifier/compressor roles, a memory index, logs, backups, and scheduled cycles.
+- An archived user report says 16 tests passed and empty-state / re-indexing checks worked, **but** a real-observation test found that local model Qwen3:1.7b generated unrelated hypotheses and the verifier accepted one. This is a reported historical test outcome, not a fresh rerun or independently inspected log.
+- The final recorded direction asks to study DeepSeek “Super-agent” logic and aims for greater autonomy, with the human setting direction rather than managing every session. Historical assistant claims about DeepSeek's release/features are not accepted as verified external facts here; they require separate source checking.
+
+### Why this case matters to the current experiment
+
+It is a direct warning against confusing infrastructure success with reasoning success:
+- passing unit tests supports only the behaviors those tests cover;
+- retrieval and persistent storage do not guarantee semantic relevance;
+- a verifier can share the generator's blind spots or accept unsupported hypotheses;
+- autonomous loops can repeat or amplify errors unless evidence, dependence, and stop conditions are checked.
+
+This connects directly to the present memory-continuity work: recovering a plausible old narrative is not enough. We must also recover its **failure reports and evidence limits**, otherwise memory selectively preserves apparent progress and loses the counterevidence.
+
+### Evidence boundaries and links
+
+1. **User-reported historical test result:** 16 tests passed, with a reported semantic failure on real observations. Preserve as a report from the archived conversation until raw logs/code are inspected.
+2. **Constraint Space / invariant-search ideas:** candidate conceptual hypotheses; no formal proof supplied by the chat excerpt.
+3. **Autonomous-agent direction:** a recorded project goal, not evidence that full autonomy was achieved.
+4. **Cases 001–003:** links are methodological (source attribution, interpretation boundaries, uncertainty); no claim of a shared psychological cause.
+5. **Specification Fidelity / Cognitive Filter regression work:** strong practical link. Both concern whether a system's internal process remains faithful to the actual input/specification and whether unsupported conclusions are incorrectly promoted.
+
+### Case 004 result
+
+- **Core historical direction recovered from archive:** yes, from the indexed chat record.
+- **Historical failure report retained alongside positive test report:** yes.
+- **Underlying code/logs independently verified or rerun:** no.
+- **DeepSeek Super-agent claims externally checked in this case:** no.
+- **Conceptual proposals proven:** no.
+- **Independent annotation / blind scoring:** absent.
+- **Memory-system performance established:** no.
+
+## 11. Current combined status (Cases 001–004)
+
+Four manually retrieved source records now preserve both conceptual direction and at least one concrete historical failure report. This improves the *documented continuity of the investigation* but does not establish that the retrieval system is reliable or that the historical report is independently reproducible. The 16-case blind A/B benchmark remains unrun. The next useful step is to source the raw harness report/code and test the reported generator–verifier failure, rather than adding more architectural layers.
