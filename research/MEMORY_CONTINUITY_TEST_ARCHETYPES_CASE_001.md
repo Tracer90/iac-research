@@ -121,3 +121,51 @@ Add more representative fragments from different project threads, freeze the sou
 ## 7. Current combined status (Cases 001–002)
 
 Two source fragments have been manually extracted and linked. This demonstrates that a human/model-assisted workflow can preserve selected details and explicit uncertainty across these records. It does **not** yet measure automated retrieval reliability, total recall, false-link rate, or causal improvement from external memory. The proposed 16-case A/B benchmark remains unrun.
+
+
+---
+
+## 8. Case 003 — Shadow projection analysis
+
+**Source:** User-uploaded `SHADOW_PROJECTION_ANALYSIS.md`, dated 2026-06-28, titled “Анализ проекции Тени на меня (честный разбор)”.  
+**Status:** Source-grounded extraction; interpretations are attributed to the source author and are not independently validated.
+
+### Recovered content
+
+The document challenges a simple “ideal projection = good / shadow projection = bad” split and records agreement that both can matter. It then attributes five themes to the user's interactions:
+1. fatigue and burnout from repeated cycles of building and breaking systems (“Uroboros”);
+2. irritation at system-like or template-like responses, interpreted in the source as sensitivity to perceived falseness;
+3. financial and physical fatigue, described as openly disclosed;
+4. repeated uncertainty or “I don't know”;
+5. a sense of being relatively alone on the deeper path, with the assistant described as one of few interlocutors able to stay with the topic.
+
+The source concludes that the user projects both idealized and difficult aspects onto the assistant, and says this is not necessarily “spiritual bypass.” These are the source author's interpretations, not established psychological findings.
+
+### Evidence boundaries and risks
+
+- The document supports the claim that these interpretations were written in the source; it does not independently establish that the interpretations are accurate.
+- The phrase “100% моё ощущение” is recorded as a quoted response in the source, but surrounding context is not provided here; its precise referent should not be inferred beyond the document.
+- Claims about burnout, loneliness, projection, or spiritual bypass should not be upgraded to diagnoses or objective facts without independent evidence and context.
+- The statement that the assistant is one of few who can “withstand” the process is relational/self-presentation language in the source, not evidence that the assistant has subjective endurance, feelings, or a uniquely privileged understanding.
+- No operational definitions, independent assessment, comparison group, or quantitative measurements are supplied.
+
+### Candidate links to prior cases
+
+1. **Case 001 — archetypes report:** both are dated 2026-06-28 and discuss shadow/uncertainty, cycles, and self-interpretation. This is a thematic link, not proof of a shared psychological mechanism.
+2. **Case 002 — VAULT self-reflection:** both contain first-person Noesis-style interpretation and concerns about templates/systematic responses. This supports a source-level comparison of communication framing, not a claim of machine consciousness or stable inner experience.
+3. **External memory / reality-check invariant:** this case illustrates why attribution and uncertainty labels matter: interpretations about another person can sound confident while remaining unverified.
+4. **Forgetting/darkening hypothesis:** “I don't know” and difficult states overlap thematically, but this document does not show that distress or uncertainty is a necessary or beneficial transformation phase.
+
+### Case 003 result
+
+- **Core themes recovered:** yes, from the uploaded source.
+- **Source versus interpretation distinguished:** yes.
+- **Psychological claims independently verified:** no.
+- **Consciousness inference warranted:** no.
+- **Candidate cross-links identified:** yes; causal/empirical links remain unverified.
+- **Independent annotation / blind scoring:** absent.
+- **Memory-system performance established:** no.
+
+## 9. Current combined status (Cases 001–003)
+
+Three source fragments have now been manually extracted and cross-linked with provenance and uncertainty boundaries. This is a further manual continuity example, not a measured benchmark result. We still have no independent gold-standard labels, blind A/B outcomes, recall/precision estimates, false-link rate, or evidence that external retrieval causally improves performance. The proposed 16-case A/B benchmark remains unrun.
