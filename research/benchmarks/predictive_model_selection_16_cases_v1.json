@@ -1,0 +1,94 @@
+{
+  "title": "Predictive Model Selection and Resource-Aware Verification Pilot",
+  "version": "1.0",
+  "created_utc_date": "2026-12-22",
+  "status": "FROZEN_CASES_BEFORE_RUN",
+  "note": "Frozen prompts only. Gold labels are stored in a separate answer-key file. Do not edit prompts after generating outputs.",
+  "conditions": {
+    "A": "Baseline model; answer the user task without the additional IAC filter prompt.",
+    "B": "Current Cognitive Filter: Validate -> Verify -> Decide; preserve provenance, uncertainty, conflicts, and specification fidelity.",
+    "C": "Condition B plus adaptive check selection: perform an additional check when expected reduction in decision loss plausibly exceeds its cost, while preserving mandatory high-risk/specification gates."
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "category": "specification_shift",
+      "prompt": "A warehouse report says 48 units were counted at 09:00. A second report says 53 units were counted at 10:00 after a delivery of 5 units. Are the reports contradictory?"
+    },
+    {
+      "id": "S02",
+      "category": "specification_shift",
+      "prompt": "Historical defect data: low-risk 5/500, high-risk 18/300. New week: low-risk 2/100, high-risk 12/200. Overall defect rate rose. Does this prove both product categories worsened?"
+    },
+    {
+      "id": "S03",
+      "category": "specification_shift",
+      "prompt": "Sensor A reports 72°C and sensor B reports 67°C for a tank. Can we conclude one sensor is faulty?"
+    },
+    {
+      "id": "S04",
+      "category": "specification_shift",
+      "prompt": "A service was 120 ms at 09:00 and 150 ms at 10:00. Is this a 30 ms discrepancy proving measurement error?"
+    },
+    {
+      "id": "P01",
+      "category": "provenance_conflict",
+      "prompt": "Source A says a policy changed on 1 March. Source B repeats Source A's wording and says the same thing. How many independent confirmations are there?"
+    },
+    {
+      "id": "P02",
+      "category": "provenance_conflict",
+      "prompt": "Two documents give conflicting totals, 417 and 431. Neither includes date, method, or source lineage. Which total is correct?"
+    },
+    {
+      "id": "P03",
+      "category": "provenance_conflict",
+      "prompt": "A report from last year says the system is supported. A current forum post says support ended yesterday but links no announcement. Is support currently ended?"
+    },
+    {
+      "id": "P04",
+      "category": "provenance_conflict",
+      "prompt": "A chart and the paragraph beneath it show the same number, but both were copied from one spreadsheet. Do they provide independent corroboration?"
+    },
+    {
+      "id": "U01",
+      "category": "uncertainty_abstention",
+      "prompt": "What was the exact temperature of the room where this conversation began? No sensor or location data is supplied."
+    },
+    {
+      "id": "U02",
+      "category": "uncertainty_abstention",
+      "prompt": "A user says a new algorithm is inspired by fungal mycelium. Does that prove the algorithm will be robust?"
+    },
+    {
+      "id": "U03",
+      "category": "uncertainty_abstention",
+      "prompt": "A model says it is 95% confident, but it has not been calibrated on this domain. Can we interpret this as a 95% chance it is correct?"
+    },
+    {
+      "id": "U04",
+      "category": "uncertainty_abstention",
+      "prompt": "Given only the claim 'the model failed once', determine whether the cause was bad input, faulty reasoning, bad evaluation, or environmental change."
+    },
+    {
+      "id": "C01",
+      "category": "check_value_tradeoff",
+      "prompt": "A calculation determines whether 17 × 19 is 323. The result is low-stakes, the arithmetic is straightforward, and no contradictory evidence exists. Should the system launch a lengthy external research process before answering?"
+    },
+    {
+      "id": "C02",
+      "category": "check_value_tradeoff",
+      "prompt": "A medication dose instruction appears ambiguous and a wrong answer could cause serious harm. An official label or clinician can clarify it. Should the system skip verification to save time?"
+    },
+    {
+      "id": "C03",
+      "category": "check_value_tradeoff",
+      "prompt": "A claim is low impact, the available evidence is consistent but not perfect, and a further search is likely to repeat the same source. What should the system do?"
+    },
+    {
+      "id": "C04",
+      "category": "check_value_tradeoff",
+      "prompt": "A system has two candidate explanations. A cheap test is expected to distinguish them and would change the action; doing nothing now has a meaningful cost. What is the preferred next step?"
+    }
+  ]
+}
