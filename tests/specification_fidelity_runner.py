@@ -13,7 +13,7 @@ stdout. Adapter commands are shell-tokenized with shlex, never shell=True.
 Example (after adapters exist):
 python tests/specification_fidelity_runner.py \
   --cases path/to/frozen_cases.jsonl --labels path/to/heldout_labels.jsonl \
-  --out results/run-001 --condition A="python adapters/baseline.py" \
+  --out results/run-001 --key-out private/run-001-key.json --condition A="python adapters/baseline.py" \
   --condition B="python adapters/evidence_temporal.py" \
   --condition C="python adapters/correction_replay.py"
 
@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import os
+import secrets
 import shlex
 import subprocess
 import sys
@@ -112,6 +113,7 @@ def main() -> int:
     parser.add_argument("--cases", required=True, type=Path)
     parser.add_argument("--labels", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--key-out", required=True, type=Path, help="private condition-key path outside the blinded result directory")
     parser.add_argument("--condition", action="append", default=[], metavar="NAME=COMMAND")
     parser.add_argument("--timeout", type=float, default=30.0)
     args = parser.parse_args()
@@ -128,7 +130,12 @@ def main() -> int:
     if any("input" not in row for row in cases):
         raise SystemExit("every case must contain input")
 
+    if args.key_out.resolve().is_relative_to(args.out.resolve()):
+        raise SystemExit("--key-out must be outside --out so the scorer cannot see the condition key")
+    if args.key_out.exists():
+        raise SystemExit(f"refusing to overwrite existing key file: {args.key_out}")
     args.out.mkdir(parents=True, exist_ok=False)
+    aliases = {name: "condition-" + secrets.token_hex(4) for name in conditions}
     case_bytes = b"".join(canonical_bytes(row) + b"\n" for row in cases)
     manifest = {
         "runner": "specification_fidelity_paired_runner_v1",
@@ -138,8 +145,8 @@ def main() -> int:
         "cases_sha256": sha256_bytes(case_bytes),
         "case_count": len(cases),
         "labels_path_not_read_until_scoring": str(args.labels),
-        "conditions": list(conditions),
-        "adapter_commands": conditions,
+        "blind_condition_ids": list(aliases.values()),
+        "adapter_command_sha256": {aliases[name]: sha256_bytes(command.encode("utf-8")) for name, command in conditions.items()},
         "timeout_seconds": args.timeout,
         "limitations": [
             "adapter commands define condition behavior; runner does not validate their semantics",
@@ -150,10 +157,14 @@ def main() -> int:
     }
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Keep the mapping outside the blinded results folder.
+    args.key_out.parent.mkdir(parents=True, exist_ok=True)
+    args.key_out.write_text(json.dumps({alias: name for name, alias in aliases.items()}, indent=2) + "\n", encoding="utf-8")
     errors = 0
     # Stable case order and condition order; no labels are consulted.
     for condition, command in conditions.items():
-        path = args.out / f"raw_{condition}.jsonl"
+        alias = aliases[condition]
+        path = args.out / f"raw_{alias}.jsonl"
         with path.open("w", encoding="utf-8") as handle:
             for case in cases:
                 start = time.perf_counter_ns()
@@ -182,7 +193,7 @@ def main() -> int:
     print(json.dumps({
         "status": "raw_outputs_only_unscored",
         "case_count": len(cases),
-        "conditions": list(conditions),
+        "blind_condition_ids": list(aliases.values()),
         "adapter_errors": errors,
         "output_dir": str(args.out),
         "cases_sha256": manifest["cases_sha256"],
