@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import secrets
 import shlex
 import subprocess
@@ -116,6 +117,7 @@ def main() -> int:
     parser.add_argument("--key-out", required=True, type=Path, help="private condition-key path outside the blinded result directory")
     parser.add_argument("--condition", action="append", default=[], metavar="NAME=COMMAND")
     parser.add_argument("--timeout", type=float, default=30.0)
+    parser.add_argument("--seed", type=int, default=20261225, help="frozen seed for reproducible paired execution order")
     args = parser.parse_args()
 
     if args.timeout <= 0:
@@ -148,6 +150,7 @@ def main() -> int:
         "blind_condition_ids": list(aliases.values()),
         "adapter_command_sha256": {aliases[name]: sha256_bytes(command.encode("utf-8")) for name, command in conditions.items()},
         "timeout_seconds": args.timeout,
+        "schedule_seed": args.seed,
         "limitations": [
             "adapter commands define condition behavior; runner does not validate their semantics",
             "labels are not loaded or scored in this run",
@@ -161,31 +164,53 @@ def main() -> int:
     args.key_out.parent.mkdir(parents=True, exist_ok=True)
     args.key_out.write_text(json.dumps({alias: name for name, alias in aliases.items()}, indent=2) + "\n", encoding="utf-8")
     errors = 0
-    # Stable case order and condition order; no labels are consulted.
-    for condition, command in conditions.items():
-        alias = aliases[condition]
-        path = args.out / f"raw_{alias}.jsonl"
-        with path.open("w", encoding="utf-8") as handle:
-            for case in cases:
-                start = time.perf_counter_ns()
-                try:
-                    output = run_adapter(command, {"case_id": case["case_id"], "input": case["input"]}, args.timeout)
-                except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
-                    output = {"runner_error": type(exc).__name__, "message": str(exc)}
-                elapsed_ns = time.perf_counter_ns() - start
-                if "runner_error" in output:
-                    errors += 1
-                row = {
-                    "case_id": case["case_id"],
-                    "output": output,
-                    "elapsed_ns": elapsed_ns,
-                    "output_sha256": sha256_bytes(canonical_bytes(output)),
-                }
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-        # Save digest immediately, before any scoring or label read.
-        manifest["raw_output_sha256"] = manifest.get("raw_output_sha256", {})
-        manifest["raw_output_sha256"][path.name] = sha256_bytes(path.read_bytes())
-        (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Randomize case order and condition order within each pair. The fixed seed
+    # makes the schedule reproducible; labels are never consulted.
+    rng = random.Random(args.seed)
+    shuffled_cases = list(cases)
+    rng.shuffle(shuffled_cases)
+    schedule: list[tuple[str, str, dict[str, Any]]] = []
+    for case in shuffled_cases:
+        pair = list(conditions.items())
+        rng.shuffle(pair)
+        for condition, command in pair:
+            schedule.append((condition, command, case))
+    manifest["execution_schedule"] = [
+        {"blind_condition_id": aliases[condition], "case_id": case["case_id"]}
+        for condition, _command, case in schedule
+    ]
+    handles = {
+        condition: (args.out / f"raw_{aliases[condition]}.jsonl").open("w", encoding="utf-8")
+        for condition in conditions
+    }
+    try:
+        for condition, command, case in schedule:
+            alias = aliases[condition]
+            start = time.perf_counter_ns()
+            try:
+                output = run_adapter(command, {"case_id": case["case_id"], "input": case["input"]}, args.timeout)
+            except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+                output = {"runner_error": type(exc).__name__, "message": str(exc)}
+            elapsed_ns = time.perf_counter_ns() - start
+            if "runner_error" in output:
+                errors += 1
+            row = {
+                "case_id": case["case_id"],
+                "output": output,
+                "elapsed_ns": elapsed_ns,
+                "output_sha256": sha256_bytes(canonical_bytes(output)),
+            }
+            handles[condition].write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    finally:
+        for handle in handles.values():
+            handle.close()
+
+    # Save raw-output digests before scoring or label access.
+    manifest["raw_output_sha256"] = {}
+    for condition in conditions:
+        output_path = args.out / f"raw_{aliases[condition]}.jsonl"
+        manifest["raw_output_sha256"][output_path.name] = sha256_bytes(output_path.read_bytes())
+    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     (args.out / "RUN_COMPLETE_UNSCORED").write_text(
         "Raw outputs captured. No labels read; no scores computed.\n", encoding="utf-8"
