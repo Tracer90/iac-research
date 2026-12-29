@@ -26,6 +26,32 @@ class ClaimLedgerTests(unittest.TestCase):
         self.assertEqual(self.ledger.claims["uncertain"].status, "unknown_impact")
         self.assertEqual(self.ledger.decision("result"), "ABSTAIN")
 
+    def test_source_version_change_marks_root_and_dependents_stale(self):
+        self.ledger.claims["spec"] = Claim(
+            "spec", "source premise", "source-v1", "task-A",
+            source_version="v1", status="supported",
+        )
+        events = self.ledger.revise_source_version("spec", "v2", "official source updated")
+        self.assertEqual(self.ledger.claims["spec"].source_version, "v2")
+        self.assertEqual(self.ledger.claims["spec"].status, "stale")
+        self.assertEqual(self.ledger.claims["lemma"].status, "stale")
+        self.assertEqual(self.ledger.claims["result"].status, "stale")
+        self.assertEqual(self.ledger.claims["unrelated"].status, "supported")
+        self.assertTrue(any("v1 -> v2" in event.reason for event in events))
+
+    def test_same_source_version_is_noop(self):
+        self.ledger.claims["spec"] = Claim(
+            "spec", "source premise", "source-v1", "task-A",
+            source_version="v2", status="supported",
+        )
+        events = self.ledger.revise_source_version("spec", "v2", "same version")
+        self.assertEqual(events, [])
+        self.assertEqual(self.ledger.claims["spec"].status, "supported")
+
+    def test_empty_source_version_rejected(self):
+        with self.assertRaises(ValueError):
+            self.ledger.revise_source_version("spec", "  ", "bad input")
+
     def test_ambiguous_dependency_is_not_treated_as_independent(self):
         self.ledger.revise_status("spec", "stale", "source specification changed")
         self.assertEqual(self.ledger.claims["uncertain"].status, "unknown_impact")
