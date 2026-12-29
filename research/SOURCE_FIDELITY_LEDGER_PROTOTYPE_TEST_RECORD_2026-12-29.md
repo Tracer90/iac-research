@@ -27,7 +27,7 @@ It also includes a transparent heuristic that selects a candidate test by the nu
 
 ## Tests executed
 
-Seven unit tests passed in an isolated local harness using the same module and test source committed here:
+Ten unit tests passed in an isolated local harness using the same module and test source committed here:
 
 1. unsupported/unknown state abstains;
 2. upstream source mismatch invalidates known descendants only;
@@ -35,9 +35,12 @@ Seven unit tests passed in an isolated local harness using the same module and t
 4. missing dependency links create unknown impact in the same scope;
 5. the test-selection heuristic prefers stronger separation per cost;
 6. independently contradicted descendants retain their status while downstream claims are stale;
-7. invalid claim/test inputs are rejected.
+7. dangling dependency IDs are treated as unknown impact;
+8. explicitly linked dependencies are invalidated across scopes;
+9. dependency cycles terminate without an infinite loop;
+10. invalid claim/test inputs are rejected.
 
-**Result:** 7 passed, 0 failed.
+**Result:** 10 passed, 0 failed.
 
 ## What this does not prove
 
@@ -52,4 +55,4 @@ Seven unit tests passed in an isolated local harness using the same module and t
 
 ## Next bounded step
 
-Add adversarial unit cases for cycles/missing IDs and explicit source-version/scope mismatch, then implement a small frozen evaluation adapter that compares baseline vs ledger-assisted review on independently labelled cases. Do not call it blind unless labels are concealed from the model and a separate custodian controls the key. Do not merge this branch until repository-wide checks and an integration review pass.
+Next, add explicit source-version-change handling and then implement a small frozen evaluation adapter that compares baseline vs ledger-assisted review on independently labelled cases. Do not call it blind unless labels are concealed from the model and a separate custodian controls the key. Do not merge this branch until repository-wide checks and an integration review pass.
