@@ -55,7 +55,7 @@ class TestOption:
 
 
 class ClaimLedger:
-    """Minimal versioned claim ledger with conservative dependency propagation."""
+    """Minimal claim ledger with conservative dependency propagation."""
 
     def __init__(self) -> None:
         self.claims: dict[str, Claim] = {}
@@ -65,6 +65,11 @@ class ClaimLedger:
         if claim.claim_id in self.claims:
             raise ValueError(f"duplicate claim_id: {claim.claim_id}")
         self.claims[claim.claim_id] = claim
+
+    def _dependency_map_complete(self, claim: Claim) -> bool:
+        return claim.dependency_state == "complete" and all(
+            dependency_id in self.claims for dependency_id in claim.dependencies
+        )
 
     def _set_status(self, claim_id: str, status: str, reason: str) -> None:
         old = self.claims[claim_id]
@@ -80,10 +85,11 @@ class ClaimLedger:
     def revise_status(self, claim_id: str, status: str, reason: str) -> list[LedgerEvent]:
         """Revise a claim and conservatively update known descendants.
 
-        Known dependency paths become stale. Claims with incomplete dependency
-        declarations in the same scope become unknown_impact. Unrelated scopes
-        remain unchanged. An independently contradicted descendant stays
-        contradicted, while its descendants are still traversed.
+        Known dependency paths become stale. Claims with ambiguous, missing, or
+        dangling dependency declarations in the same scope become unknown-impact.
+        Explicitly linked descendants are invalidated across scopes. Unrelated
+        claims remain unchanged. An independently contradicted descendant keeps
+        its status, while its descendants are still traversed.
         """
         if claim_id not in self.claims:
             raise KeyError(claim_id)
@@ -113,12 +119,12 @@ class ClaimLedger:
                     progress = True
 
         for cid, claim in list(self.claims.items()):
-            if cid in changed or claim.dependency_state == "complete":
+            if cid in changed or self._dependency_map_complete(claim):
                 continue
             if claim.scope == old.scope and claim.status not in {"contradicted", "stale"}:
                 self._set_status(
                     cid, "unknown_impact",
-                    f"dependency links {claim.dependency_state}; upstream change in same scope",
+                    f"dependency map incomplete ({claim.dependency_state}); upstream change in same scope",
                 )
         return self.events[start:]
 
