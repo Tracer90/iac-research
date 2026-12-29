@@ -99,7 +99,7 @@ class ClaimLedger:
         start = len(self.events)
         old = self.claims[claim_id]
         self._set_status(claim_id, status, reason)
-        invalidating = status in {"contradicted", "stale"} and old.status != status
+        invalidating = status in {"contradicted", "stale"} and (old.status != status or "source version changed" in reason)
         if not invalidating:
             return self.events[start:]
 
