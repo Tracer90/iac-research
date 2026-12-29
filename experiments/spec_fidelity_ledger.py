@@ -18,6 +18,7 @@ class Claim:
     text: str
     source_ref: str
     scope: str
+    source_version: str = ""
     dependencies: tuple[str, ...] = ()
     dependency_state: str = "complete"
     status: str = "unverified"
@@ -77,7 +78,7 @@ class ClaimLedger:
             return
         self.claims[claim_id] = Claim(
             claim_id=old.claim_id, text=old.text, source_ref=old.source_ref,
-            scope=old.scope, dependencies=old.dependencies,
+            scope=old.scope, source_version=old.source_version, dependencies=old.dependencies,
             dependency_state=old.dependency_state, status=status,
         )
         self.events.append(LedgerEvent(claim_id, old.status, status, reason))
@@ -126,6 +127,34 @@ class ClaimLedger:
                     cid, "unknown_impact",
                     f"dependency map incomplete ({claim.dependency_state}); upstream change in same scope",
                 )
+        return self.events[start:]
+
+    def revise_source_version(self, claim_id: str, new_version: str, reason: str) -> list[LedgerEvent]:
+        """Record a source-version change and invalidate claims grounded in it.
+
+        A changed version is not automatically false; it makes the prior claim
+        stale until rechecked. Descendants are then invalidated conservatively.
+        Repeating the current version is a no-op.
+        """
+        if claim_id not in self.claims:
+            raise KeyError(claim_id)
+        if not new_version.strip():
+            raise ValueError("new source version must not be empty")
+        claim = self.claims[claim_id]
+        if claim.source_version == new_version:
+            return []
+        start = len(self.events)
+        self.claims[claim_id] = Claim(
+            claim_id=claim.claim_id, text=claim.text, source_ref=claim.source_ref,
+            scope=claim.scope, source_version=new_version,
+            dependencies=claim.dependencies, dependency_state=claim.dependency_state,
+            status=claim.status,
+        )
+        self.events.append(LedgerEvent(
+            claim_id, claim.status, claim.status,
+            f"source version changed: {claim.source_version or '<unspecified>'} -> {new_version}; {reason}",
+        ))
+        self.revise_status(claim_id, "stale", f"source version changed; recheck against {new_version}: {reason}")
         return self.events[start:]
 
     def decision(self, claim_id: str) -> str:
