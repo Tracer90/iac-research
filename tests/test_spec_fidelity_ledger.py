@@ -35,6 +35,23 @@ class ClaimLedgerTests(unittest.TestCase):
         self.ledger.revise_status("spec", "contradicted", "source mismatch")
         self.assertEqual(self.ledger.claims["missing"].status, "unknown_impact")
 
+    def test_dangling_dependency_id_creates_unknown_impact(self):
+        self.ledger.add(Claim("dangling", "claim refers to absent dependency", "answer", "task-A", dependencies=("absent-id",), status="supported"))
+        self.ledger.revise_status("spec", "contradicted", "source mismatch")
+        self.assertEqual(self.ledger.claims["dangling"].status, "unknown_impact")
+
+    def test_explicit_dependency_invalidates_across_scopes(self):
+        self.ledger.add(Claim("cross-scope", "derived under another scope", "answer", "task-B", dependencies=("spec",), status="supported"))
+        self.ledger.revise_status("spec", "contradicted", "source mismatch")
+        self.assertEqual(self.ledger.claims["cross-scope"].status, "stale")
+
+    def test_cycle_does_not_loop_forever(self):
+        self.ledger.add(Claim("cycle-a", "a", "s", "cycle", dependencies=("cycle-b",), status="supported"))
+        self.ledger.add(Claim("cycle-b", "b", "s", "cycle", dependencies=("cycle-a",), status="supported"))
+        self.ledger.revise_status("cycle-a", "contradicted", "cycle probe")
+        self.assertEqual(self.ledger.claims["cycle-a"].status, "contradicted")
+        self.assertEqual(self.ledger.claims["cycle-b"].status, "stale")
+
     def test_discriminating_test_prefers_separation_per_cost(self):
         options = [
             TestOption("weak-expensive", 10, {"H1": "yes", "H2": "no"}),
