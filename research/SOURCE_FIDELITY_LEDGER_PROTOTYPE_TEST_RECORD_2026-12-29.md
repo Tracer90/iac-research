@@ -56,3 +56,15 @@ Ten unit tests passed in an isolated local harness using the same module and tes
 ## Next bounded step
 
 Next, add explicit source-version-change handling and then implement a small frozen evaluation adapter that compares baseline vs ledger-assisted review on independently labelled cases. Do not call it blind unless labels are concealed from the model and a separate custodian controls the key. Do not merge this branch until repository-wide checks and an integration review pass.
+
+
+## Follow-up implementation — source versions and paired evaluation adapter
+
+Added after the initial record:
+
+- Claim.source_version and ClaimLedger.revise_source_version(...): a changed source version marks the affected claim stale and propagates invalidation to known dependents. Repeating the same version is a no-op; an empty version is rejected.
+- experiments/evaluate_spec_fidelity.py: post-hoc paired metrics for externally prepared cases, reporting false accepts, false rejects, abstentions, coverage, accuracy on decided cases and selective error rate separately.
+- tests/test_evaluate_spec_fidelity.py: tests for paired metric accounting and invalid/duplicate inputs.
+- Additional tests in tests/test_spec_fidelity_ledger.py cover source-version changes, unchanged-version no-op, and empty-version rejection.
+
+**Verification status for this follow-up:** code and tests were committed to the branch, but these new tests have **not yet been executed** in a runnable repository checkout. No benchmark or A/B results are available. The evaluator does not create labels, hide the gold key, execute either system, or guarantee blinding; those must be provided by a separate evaluation protocol.
